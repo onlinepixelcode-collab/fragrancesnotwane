@@ -140,21 +140,7 @@ section { position: relative; }
 .frost.sheen:hover::after { opacity: 1; }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .frost { background: var(--frost-solid); } }
 
-/* ---------- Loader ---------- */
-.loader { position: fixed; inset: 0; z-index: 10000; background: #0A0908; display: grid; place-items: center; transition: opacity .9s var(--ease), visibility .9s; }
-.loader.done { opacity: 0; visibility: hidden; }
-.loader-in { display: grid; justify-items: center; gap: 26px; color: #F2CDBE; }
-.loader-mono { width: 132px; height: 132px; position: relative; }
-.loader-mono svg { width: 100%; height: 100%; overflow: visible; }
-.loader-mono .ring { fill: none; stroke: url(#fnMetal); stroke-width: 1.2; stroke-dasharray: 380; stroke-dashoffset: 380; animation: ldraw 1.8s var(--ease-lux) forwards; }
-.loader-mono .fnl { font: 400 64px var(--f-display); fill: none; stroke: #D9A0A0; stroke-width: .8; stroke-dasharray: 220; stroke-dashoffset: 220; animation: ldraw 2s .3s var(--ease-lux) forwards, lfill .8s 1.6s forwards; }
-.loader-drop { position: absolute; left: 50%; top: -38px; width: 7px; height: 10px; margin-left: -3.5px; background: #F2CDBE; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; animation: ldrop 1.6s .6s var(--ease-lux) infinite; }
-.loader-ripple { position: absolute; left: 50%; bottom: -26px; width: 70px; height: 14px; margin-left: -35px; border: 1px solid rgba(232, 194, 181, .7); border-radius: 50%; opacity: 0; animation: lrip 1.6s .6s ease-out infinite; }
-.loader-pct { font: 400 .72rem/1 var(--f-mono); letter-spacing: .3em; color: #A89A92; }
-@keyframes ldraw { to { stroke-dashoffset: 0; } }
-@keyframes lfill { to { fill: #D9A0A0; stroke-width: 0; } }
-@keyframes ldrop { 0% { transform: translateY(0) scale(.6); opacity: 0; } 15% { opacity: 1; } 70% { transform: translateY(176px) scale(1); opacity: 1; } 72%, 100% { opacity: 0; transform: translateY(176px); } }
-@keyframes lrip { 0%, 68% { opacity: 0; transform: scale(.2); } 72% { opacity: 1; } 100% { opacity: 0; transform: scale(1.6); } }
+/* ---------- Loader: see fn-glass.css ---------- */
 
 /* ---------- Mist overlay (theme switch / page transition) ---------- */
 .mist-veil { position: fixed; inset: 0; z-index: 9000; pointer-events: none; opacity: 0;

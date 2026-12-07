@@ -10,24 +10,30 @@
   FN.pages.worlds = function () {
     const wrap = $('#worlds'), nav = $('#w-nav');
     const atmo = FN.atmo($('#w-canvas'), 'floral');
+    const sc = k => (FN.spotColor && FN.spotColor[k]) || ['#1A1512', '#4A3A2E'];
+    const inStock = k => FN.products.filter(p => p.f === k && p.k).length;
     wrap.innerHTML = FN.famOrder.map((k, i) => {
-      const f = FN.families[k];
-      const prods = FN.pick(p => p.f === k && !p.x, 3, 'pop');
-      return `<section class="world" id="${k}" data-world="${k}" aria-labelledby="w-h-${k}">
-        <div class="wrap world-in">
-          <div class="world-txt">
-            <span class="mono world-n">World Nº 0${i + 1} / 08</span>
-            <h2 class="world-h" id="w-h-${k}">${f.name.replace('&', '&amp;').replace(/^(\S+)/, '<em>$1</em>')}</h2>
-            <p class="note-it world-line">${f.line}</p>
-            <p class="world-desc">${f.desc}</p>
-            <div class="row">${f.notes.slice(0, 5).map(FN.noteChip).join('')}</div>
-            <div class="row mt-s"><a class="btn solid" href="family.html?f=${k}">Shop this world</a><button class="btn" type="button" data-open-concierge data-ask="I love ${esc(f.name.toLowerCase())} scents">Ask the Concierge</button></div>
+      const f = FN.families[k], c = sc(k);
+      const prods = FN.pick(p => p.f === k && !p.x && p.k && p.i, 3, 'pop');
+      const word = f.name.split(/\s|&/)[0].toUpperCase();
+      return `<section class="world wx" id="${k}" data-world="${k}" aria-labelledby="w-h-${k}" style="--wa:${c[0]};--wb:${c[1]}">
+        <span class="wx-word" aria-hidden="true">${esc(word)}</span>
+        <div class="wrap wx-in">
+          <div class="wx-txt">
+            <span class="wx-n" aria-hidden="true">0${i + 1}</span>
+            <span class="wx-kicker">World ${i + 1} of 8 · ${inStock(k)} in stock</span>
+            <h2 class="wx-h" id="w-h-${k}">${f.name.replace('&', '&amp;').replace(/^(\S+)/, '<em>$1</em>')}</h2>
+            <p class="wx-line">${f.line}</p>
+            <p class="wx-desc">${f.desc}</p>
+            <p class="wx-notes"><span>Key notes</span>${f.notes.slice(0, 5).map(n => esc(typeof n === 'string' ? n : n.n || n.name || '')).filter(Boolean).join(' · ')}</p>
+            <div class="wx-cta"><a class="pill wx-shop" href="family.html?f=${k}">Shop ${esc(f.name)}<svg aria-hidden="true"><use href="#i-arrow"/></svg></a><button class="wx-ask" type="button" data-open-concierge data-ask="I love ${esc(f.name.toLowerCase())} scents">Ask the Concierge</button></div>
           </div>
-          <div class="world-art">${FN.art(f.art, 'world-bot')}</div>
-          <div class="world-bottles">${prods.map((p, j) => `<a class="wb" href="${FN.url(p)}" style="--j:${j}" data-cursor="Discover"><img src="${FN.img(p, 600)}" alt="${esc(p.b + ' ' + p.n)}" loading="lazy"><span class="brand">${esc(p.b)}</span><b>${esc(p.n)}</b>${FN.priceHTML(p)}</a>`).join('')}</div>
+          <div class="wx-art">${prods.map((p, j) => `<a class="wx-b wx-b${j}" href="${FN.url(p)}" aria-label="${esc(p.b + ' ' + p.n)}, ${FN.money(p.p)}"><span class="wx-medal"><img src="${FN.img(p, j ? 400 : 600)}" alt="" loading="lazy"></span><span class="wx-cap"><b>${esc(p.b)}</b><span>${esc(p.n)}</span><em>${FN.money(p.p)}</em></span></a>`).join('')}</div>
         </div>
       </section>`;
     }).join('');
+    const intro = $('.w-intro .wrap');
+    if (intro) intro.insertAdjacentHTML('beforeend', `<ol class="wx-index">${FN.famOrder.map((k, i) => { const c = sc(k); return `<li><a href="#${k}" style="--wa:${c[0]};--wb:${c[1]}"><span class="wx-sw" aria-hidden="true"></span><span class="wx-ix-n">0${i + 1}</span><b>${esc(FN.families[k].name)}</b><span class="wx-ix-l">${FN.families[k].line}</span><span class="wx-ix-c">${inStock(k)} in stock</span></a></li>`; }).join('')}</ol>`);
     nav.innerHTML = FN.famOrder.map((k, i) => `<a href="#${k}" data-w="${k}" aria-label="${FN.families[k].name}"><i style="background:${FN.worldColor[k]}"></i><span>${FN.families[k].name}</span></a>`).join('');
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return; const k = e.target.dataset.world;
@@ -37,6 +43,8 @@
       const fn = $('[data-formula-name]'); if (fn) fn.textContent = `Formula · ${FN.families[k].name}`;
     }), { threshold: .45 });
     $$('.world', wrap).forEach(s => io.observe(s));
+    const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }), { threshold: .15 });
+    $$('.world', wrap).forEach(s => rv.observe(s));
     if (location.hash && $(location.hash)) setTimeout(() => $(location.hash).scrollIntoView(), 300);
   };
 

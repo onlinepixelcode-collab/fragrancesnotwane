@@ -466,8 +466,8 @@
     const L = $('#loader'); if (!L) return;
     if (html.classList.contains('seen')) { L.remove(); return; }
     const pctEl = $('#loader-pct'); let p = 0, done = false; const start = performance.now();
-    const finish = () => { if (done) return; done = true; clearInterval(iv); pctEl.textContent = 100; L.classList.add('done'); setTimeout(() => L.remove(), 900); try { sessionStorage.setItem('fn-seen', '1'); } catch (e) { /* blocked */ } };
-    const iv = setInterval(() => { const t = performance.now() - start; const target = document.readyState === 'complete' ? 100 : Math.min(92, t / 18); p += (target - p) * .18; pctEl.textContent = Math.round(p); if (p > 99 && t > 1300) finish(); }, 40);
+    const finish = () => { if (done) return; done = true; clearInterval(iv); pctEl.textContent = 100; L.style.setProperty('--p', 1); setTimeout(() => L.classList.add('done'), 260); setTimeout(() => L.remove(), 1400); try { sessionStorage.setItem('fn-seen', '1'); } catch (e) { /* blocked */ } };
+    const iv = setInterval(() => { const t = performance.now() - start; const target = document.readyState === 'complete' ? 100 : Math.min(92, t / 18); p += (target - p) * .18; pctEl.textContent = Math.round(p); L.style.setProperty('--p', (p / 100).toFixed(3)); if (p > 99 && t > 1300) finish(); }, 40);
     setTimeout(finish, 4500);
   }
 

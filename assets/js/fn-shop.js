@@ -168,11 +168,30 @@
     $('#c-title').innerHTML = C.t; $('#c-mono').textContent = C.mono; $('#c-lede').textContent = C.lede;
     $('#c-stats').innerHTML = `<div><b>${all.length}</b><span>fragrances</span></div><div><b>${brands}</b><span>${brands === 1 ? 'house' : 'houses'}</span></div><div><b>${all.filter(p => p.k).length}</b><span>in stock</span></div>`;
     const cv = $('#c-canvas'); if (cv) FN.atmo(cv, C.world);
+    banner(key, C, all);
     feature(key, all);
     const root = $('#shop-root'); root.innerHTML = FN.shopHTML('shop');
     FN.shop($('#shop'), { base: C.base, sort: C.sort, coll: key, giftsOnly: key === 'gifts', lock: key === 'her' || key === 'him' || key === 'unisex' ? ['g'] : [], keep: [] });
     if (key === 'gifts') giftsExtra();
   };
+
+
+  /* Collection banner: mood photo, a shelf of real bottles from the collection, quick links between collections */
+  const MOOD = { store: 'stone', her: 'velvetRed', him: 'velvetBrown', unisex: 'satinTeal', new: 'jasmine', bestsellers: 'velvetBrown', niche: 'rock', sale: 'velvetRed', gifts: 'smoke' };
+  const JUMP = [['store', 'store.html', 'All'], ['her', 'her.html', 'For Her'], ['him', 'him.html', 'For Him'], ['unisex', 'unisex.html', 'Unisex'], ['niche', 'niche.html', 'Niche'], ['new', 'new.html', 'New'], ['gifts', 'gifts.html', 'Gifts'], ['sale', 'sale.html', 'Sale']];
+  function banner(key, C, all) {
+    const hero = $('#c-hero'); if (!hero || !FN.moodUrl) return;
+    hero.classList.add('c-hero2');
+    hero.insertAdjacentHTML('afterbegin', `<span class="c-photo" style="--img:url('${FN.moodUrl(MOOD[key] || 'stone', 1800)}')" aria-hidden="true"></span>`);
+    const wrap = $('.wrap', hero), grid = $('.phero-grid', hero);
+    if (key !== 'bestsellers' && key !== 'new') {
+      const seen = new Set();
+      const picks = FN.pick(p => C.base(p) && p.k && p.i && !p.x && p.pop, 12).concat(FN.pick(p => C.base(p) && p.k && p.i, 12))
+        .filter(p => { const k = p.b + p.n; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 5);
+      if (picks.length >= 3) grid.insertAdjacentHTML('afterend', `<div class="c-shelf" role="list" aria-label="From this collection">${picks.map((p, i) => `<a class="c-bottle" role="listitem" href="${FN.url(p)}" style="--i:${i}"><span class="c-medal"><img src="${FN.img(p, 400)}" alt="" loading="lazy"></span><span class="c-cap"><b>${esc(p.b)}</b><span>${esc(p.n)}</span></span></a>`).join('')}</div>`);
+    }
+    wrap.insertAdjacentHTML('beforeend', `<nav class="c-jump" aria-label="Collections">${JUMP.map(([k, h, l]) => `<a href="${h}"${k === key ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>`);
+  }
 
   function feature(key, all) {
     const el = $('#c-feature'); if (!el) return;
