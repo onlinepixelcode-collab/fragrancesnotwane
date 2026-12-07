@@ -1204,7 +1204,7 @@ body[data-page="worlds"] .world-art, body[data-page="worlds"] .world-bottles { d
 .head .logo img.wm, [data-theme="light"] .head .logo img.wm,
 body[data-page="home"] .head.at-top .logo img.wm, [data-theme="light"] body[data-page="home"] .head.at-top .logo img.wm,
 body[data-collection] .head.at-top .logo img.wm, [data-theme="light"] body[data-collection] .head.at-top .logo img.wm {
-  filter: url(#fx-rg) drop-shadow(0 1px 0 rgba(90, 30, 36, .18)); }
+  filter: url(#fx-rg); }
 .mm-open { display: inline-flex; align-items: center; gap: 6px; }
 .mm-car { width: 12px; height: 12px; transition: transform .35s var(--ease); }
 .mm-open[aria-expanded="true"] .mm-car { transform: rotate(180deg); }
