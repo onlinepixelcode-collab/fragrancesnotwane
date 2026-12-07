@@ -94,6 +94,7 @@
     const alex = FN.products.find(p => /alexandria ii/i.test(p.n) && p.k && p.i);
     const pool = uniq(FN.pick(p => !p.x && p.k && p.i && p.nt && (p.ni || p.pop) && (!alex || p.b !== alex.b), 60), 12);
     const cut = p => new Promise(res => {
+      const own = FN.localImg(p); if (own && !/\.jpe?g$/i.test(own)) { res(own); return; }
       const im = new Image(); im.crossOrigin = 'anonymous'; im.src = FN.img(p, 800);
       const t = setTimeout(() => res(null), 6000);
       im.onerror = () => { clearTimeout(t); res(null); };
@@ -224,7 +225,7 @@
     const shUniq = list => list.filter(p => { const k = p.b + '|' + p.n; if (shSeen.has(k)) return false; shSeen.add(k); return true; });
     const rankEl = $('#g-rank');
     if (rankEl) {
-      const top = shUniq(FN.products.filter(p => p.k && p.pop && !p.x && p.i).sort((x, y) => x.pop - y.pop)).slice(0, 7);
+      const top = shUniq(FN.products.filter(p => p.k && p.pop && !p.x && p.i).sort((x, y) => x.pop - y.pop)).slice(0, 5);
       const e = FN.esc, alt = p => e(p.b + ' ' + p.n);
       const [one, ...rest] = top;
       if (one) rankEl.innerHTML = `<article class="rk-one" data-pid="${one.id}">
@@ -303,7 +304,19 @@
         const j = e.key === 'ArrowRight' ? (i + 1) % bs.length : e.key === 'ArrowLeft' ? (i - 1 + bs.length) % bs.length : -1;
         if (j > -1) { e.preventDefault(); setFam(bs[j].dataset.fam, true); }
       });
-      setFam('woody');
+      // start on Floral, then move through the families on a loop
+      let famCur = 'floral', famTimer = 0, famHold = false, famSeen = false;
+      const famNext = () => { const o = FN.famOrder, k = o[(o.indexOf(famCur) + 1) % o.length]; famCur = k; setFam(k); };
+      const famRun = () => { clearInterval(famTimer); if (!reduce() && !famHold && famSeen) famTimer = setInterval(famNext, 4500); };
+      fams.addEventListener('click', e => { const bt = e.target.closest('[data-fam]'); if (bt) { famCur = bt.dataset.fam; famRun(); } });
+      fams.addEventListener('keydown', () => { const on = $('[aria-selected="true"]', fams); if (on) famCur = on.dataset.fam; });
+      spot.addEventListener('pointerenter', () => { famHold = true; famRun(); });
+      spot.addEventListener('pointerleave', () => { famHold = false; famRun(); });
+      spot.addEventListener('focusin', () => { famHold = true; famRun(); });
+      spot.addEventListener('focusout', e => { if (!spot.contains(e.relatedTarget)) { famHold = false; famRun(); } });
+      if ('IntersectionObserver' in window) new IntersectionObserver(es => { famSeen = es[0].isIntersecting; famRun(); }, { threshold: .25 }).observe(spot);
+      else { famSeen = true; famRun(); }
+      setFam('floral');
     }
 
     /* Houses ticker */

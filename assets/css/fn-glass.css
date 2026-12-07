@@ -1540,3 +1540,17 @@ html:not([data-theme="light"]) .at-quiz { background: radial-gradient(80% 60% at
 .at-quiz:hover .at-cta { background: var(--metal); color: #2A1418; }
 @media (max-width: 900px) { .at-grid { grid-template-columns: 1fr; } .at-card { min-height: 0; } .at-stage { min-height: 170px; } }
 @media (prefers-reduced-motion: reduce) { .at-b, .at-list a, .at-cta { transition: none; } }
+
+/* Footer: houses we carry, endless wordmark strip (first row of the footer) */
+.foot-brands { overflow: hidden; padding: clamp(22px, 3vw, 36px) 0; border-bottom: 1px solid rgba(246, 201, 196, .14); -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.fb-track { display: flex; width: max-content; animation: fwSlide 55s linear infinite; }
+.foot-brands:hover .fb-track { animation-play-state: paused; }
+.fb-grp { display: flex; align-items: center; flex: none; }
+.fb-w { display: inline-flex; align-items: center; min-height: 44px; padding: 0 clamp(22px, 2.6vw, 40px); white-space: nowrap; color: rgba(246, 230, 227, .62); transition: color .3s; }
+.fb-w:hover { color: #fff; }
+.fb-s0 { font: 500 clamp(1rem, 1.5vw, 1.25rem)/1 var(--f-display, serif); letter-spacing: .28em; text-transform: uppercase; }
+.fb-s1 { font: 400 italic clamp(1.4rem, 2.1vw, 1.8rem)/1 var(--f-display, serif); }
+.fb-s2 { font: 700 clamp(.95rem, 1.4vw, 1.15rem)/1 var(--f-sans, sans-serif); letter-spacing: .14em; text-transform: uppercase; }
+.fb-s3 { font: 300 clamp(1.2rem, 1.8vw, 1.5rem)/1 var(--f-sans, sans-serif); letter-spacing: .04em; }
+@media (prefers-reduced-motion: reduce) { .fb-track { animation: none; } }
+.reduce .fb-track { animation: none; }

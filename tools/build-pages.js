@@ -10,6 +10,12 @@ const footer = read('src/partials/footer.html');
 const SITE = 'https://demo.pixelcode.co.za/fragrancesnotwane/';
 const OG = 'https://fragrancesnotwane.com/wp-content/uploads/2026/10/FN-Logo-Circle.jpg';
 const V = Date.now().toString(36);
+// Sharper product photos: drop files in assets/img/products named by the product slug
+// (e.g. libre-90ml.png). Transparent PNG/WebP works best. They replace the shop's small photos.
+const imgDir = path.join(root, 'assets/img/products');
+const localImg = {};
+if (fs.existsSync(imgDir)) for (const f of fs.readdirSync(imgDir)) { const m = f.match(/^(.+)\.(png|webp|avif|jpe?g)$/i); if (m) localImg[m[1]] = f; }
+const localImgTag = `<script>window.FN_LOCAL_IMG=${JSON.stringify(localImg)};</script>`;
 
 const business = {
   '@context': 'https://schema.org', '@type': 'Store', name: 'Fragrances Notwane',
@@ -69,6 +75,7 @@ ${header}
 ${src}
 </main>
 ${footer}
+${localImgTag}
 <script src="assets/js/catalogue.js?v=${V}" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>

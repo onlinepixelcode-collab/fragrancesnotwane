@@ -30,8 +30,10 @@
   C.products.forEach(p => { if (p.x) return; const k = lineKey(p); if (!FN.lines.has(k)) FN.lines.set(k, []); FN.lines.get(k).push(p); });
   FN.lines.forEach(a => a.sort((x, y) => (+x.z || 0) - (+y.z || 0)));
   FN.variants = p => (p.x ? [p] : FN.lines.get(lineKey(p)) || [p]);
-  FN.img = (p, w = 600) => p && p.i ? `${C.imgBase}${p.i}?w=${w}&ssl=1` : '';
-  FN.srcset = p => p && p.i ? `${FN.img(p, 300)} 300w, ${FN.img(p, 600)} 600w, ${FN.img(p, 900)} 900w` : '';
+  const LOCAL = window.FN_LOCAL_IMG || {};
+  FN.localImg = p => p && LOCAL[p.s] ? 'assets/img/products/' + encodeURIComponent(LOCAL[p.s]) : '';
+  FN.img = (p, w = 600) => FN.localImg(p) || (p && p.i ? `${C.imgBase}${p.i}?w=${w}&ssl=1` : '');
+  FN.srcset = p => FN.localImg(p) ? '' : p && p.i ? `${FN.img(p, 300)} 300w, ${FN.img(p, 600)} 600w, ${FN.img(p, 900)} 900w` : '';
   FN.money = n => 'P' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   FN.esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   FN.gender = { f: 'For Her', m: 'For Him', u: 'Unisex' };
@@ -530,6 +532,13 @@
     initLenis(); initHeader(); initCursor(); initSheen(); initFormula(); initTransitions(); initCookie();
     syncCounts(); renderCart();
     $$('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
+    // footer: houses we carry, an endless strip of wordmarks (names as text, no logo artwork)
+    const fb = $('#fb-track');
+    if (fb && FN.brands) {
+      const top = FN.brands.slice().sort((a, b) => b.c - a.c).slice(0, 24);
+      const grp = hide => `<div class="fb-grp"${hide ? ' aria-hidden="true"' : ''}>${top.map((b, i) => `<a class="fb-w fb-s${i % 4}" href="${FN.brandUrl(b.n)}"${hide ? ' tabindex="-1"' : ''}>${FN.esc(b.n)}</a>`).join('')}</div>`;
+      fb.innerHTML = grp(false) + grp(true);
+    }
     const page = document.body.dataset.page;
     try { FN.pages[page] && FN.pages[page](); } catch (err) { console.error('[FN] page init failed', err); }
     FN.reveal();
