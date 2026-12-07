@@ -266,7 +266,24 @@
   // Chip aliases
   const ALIAS = { 'For her': 'gift for her', 'For him': 'gift for him', 'For anyone': 'gift for anyone', 'Feminine': 'for her', 'Masculine': 'for him', 'Either': 'unisex either', 'Show me more': '__more', 'Show bestsellers': 'bestsellers', 'Similar to this': '__similar', 'Notify me': '__notify', 'Book a consultation': 'book consultation', 'Concentrations explained': 'difference between edt edp', 'Continue on WhatsApp': 'whatsapp', 'Sweet vanilla': 'vanilla sweet', 'Woody and oud': 'woody oud', 'Warm amber': 'amber warm', 'Ocean breeze': 'ocean aquatic', 'Fresh and citrus': 'fresh citrus', 'Fresh and clean': 'fresh clean', 'Sweet and cosy': 'sweet cosy', 'Woody and bold': 'woody bold', 'Florals': 'floral', 'Floral': 'floral', 'Find my signature scent': 'find my signature', 'A gift for someone': 'gift', 'Similar to a perfume I love': 'similar', 'Long-lasting picks': 'long-lasting', 'Layering ideas': 'layering', 'Track my order': 'track my order', 'Visit the boutique': 'visit the boutique' };
   const _respond = respond;
+  const QF = () => ['who', 'mem', 'mood', 'budget'].map(k => FN.QUIZ_Q.find(q => q.k === k));
+  const plain = h => h.replace(/<[^>]+>/g, '');
+  const qfAsk = pre => { const q = QF()[ctx.qs]; return bot(`${pre ? pre + '<br>' : ''}<span class="cg-qn">Question ${ctx.qs + 1} of 4</span>${plain(q.q)}`, q.a.map(x => x[1])); };
   respond = function (text) {
+    if (FN.QUIZ_Q && (text === 'Find my signature scent' || /\b(scent finder|find my signature|signature scent|help me choose)\b/i.test(text)) && ctx.flow !== 'qf') { ctx.flow = 'qf'; ctx.qs = 0; ctx.qa = {}; saveCtx(); return qfAsk('Let’s find it together. Four quick questions, just tap an answer.'); }
+    if (ctx.flow === 'qf' && FN.QUIZ_Q) {
+      const q = QF()[ctx.qs], low = text.toLowerCase().trim();
+      const hit = q.a.find(x => x[1].toLowerCase() === low) || q.a.find(x => low.length > 2 && x[1].toLowerCase().includes(low));
+      if (hit) {
+        ctx.qa[q.k] = hit[0]; ctx.qs++; saveCtx();
+        if (ctx.qs < 4) return qfAsk();
+        ctx.flow = null; const r = FN.quizMatch(ctx.qa); ctx.recos = r.map(o => o.p.id); saveCtx();
+        if (!r.length) return bot('Nothing in stock matches all of that right now. Shall I widen the search?', ['Show bestsellers', 'Continue on WhatsApp']);
+        return bot('Here are your three matches, all in stock:', ['Show me more', 'Start the finder again', 'Continue on WhatsApp'], cards(r.map(o => o.p), r.map(o => `${esc(o.p.n)}: ${o.pct}% match`).join(' · ')));
+      }
+      ctx.flow = null; saveCtx();
+    }
+    if (text === 'Start the finder again') return respond('Find my signature scent');
     const a = ALIAS[text];
     if (a === '__more') { const ps = recommend({ g: ctx.g, fams: ctx.fam || [], bud: ctx.budget, exclude: ctx.recos, n: 3 }); if (!ps.length) return bot('That’s everything that matches in stock right now.', ['Continue on WhatsApp']); ctx.recos = ctx.recos.concat(ps.map(p => p.id)); saveCtx(); return bot('A few more:', ['Show me more', 'Continue on WhatsApp'], cards(ps)); }
     const last = ctx.recos && ctx.recos.length && FN.byId.get(ctx.recos[ctx.recos.length - 1]);
