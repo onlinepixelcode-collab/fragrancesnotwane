@@ -43,6 +43,9 @@
   FN.title = p => p.n;
   FN.meta = p => [p.c && (FN.concName[p.c] || p.c), p.z && (p.z + ' ml')].filter(Boolean).join(' · ');
   FN.brandSlug = b => b.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  // brand logo files live in assets/img/brands/<name>.svg|png, e.g. lancome.svg, dolce-gabbana.svg
+  FN.logoSlug = b => String(b || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  FN.brandLogo = b => { const m = window.FN_BRAND_LOGO || {}, f = m[FN.logoSlug(b)]; return f ? 'assets/img/brands/' + f : null; };
 
   // Fragrance families: original copy, atmosphere, typical notes
   FN.families = {
@@ -536,7 +539,7 @@
     const fb = $('#fb-track');
     if (fb && FN.brands) {
       const top = FN.brands.slice().sort((a, b) => b.c - a.c).slice(0, 24);
-      const grp = hide => `<div class="fb-grp"${hide ? ' aria-hidden="true"' : ''}>${top.map((b, i) => `<a class="fb-w fb-s${i % 4}" href="${FN.brandUrl(b.n)}"${hide ? ' tabindex="-1"' : ''}>${FN.esc(b.n)}</a>`).join('')}</div>`;
+      const grp = hide => `<div class="fb-grp"${hide ? ' aria-hidden="true"' : ''}>${top.map((b, i) => { const lg = FN.brandLogo(b.n); return lg ? `<a class="fb-w fb-logo" href="${FN.brandUrl(b.n)}"${hide ? ' tabindex="-1"' : ''}><img src="${lg}" alt="${FN.esc(b.n)}" loading="lazy"></a>` : `<a class="fb-w fb-s${i % 4}" href="${FN.brandUrl(b.n)}"${hide ? ' tabindex="-1"' : ''}>${FN.esc(b.n)}</a>`; }).join('')}</div>`;
       fb.innerHTML = grp(false) + grp(true);
     }
     const page = document.body.dataset.page;

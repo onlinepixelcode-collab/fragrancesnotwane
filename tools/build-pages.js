@@ -15,7 +15,10 @@ const V = Date.now().toString(36);
 const imgDir = path.join(root, 'assets/img/products');
 const localImg = {};
 if (fs.existsSync(imgDir)) for (const f of fs.readdirSync(imgDir)) { const m = f.match(/^(.+)\.(png|webp|avif|jpe?g)$/i); if (m) localImg[m[1]] = f; }
-const localImgTag = `<script>window.FN_LOCAL_IMG=${JSON.stringify(localImg)};</script>`;
+const logoDir = path.join(root, 'assets/img/brands');
+const brandLogo = {};
+if (fs.existsSync(logoDir)) for (const f of fs.readdirSync(logoDir)) { const m = f.match(/^(.+)\.(svg|png|webp)$/i); if (m) brandLogo[m[1].toLowerCase()] = f; }
+const localImgTag = `<script>window.FN_LOCAL_IMG=${JSON.stringify(localImg)};window.FN_BRAND_LOGO=${JSON.stringify(brandLogo)};</script>`;
 
 const business = {
   '@context': 'https://schema.org', '@type': 'Store', name: 'Fragrances Notwane',

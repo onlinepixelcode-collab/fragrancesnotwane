@@ -259,8 +259,14 @@
     $('#b-mono').textContent = niche ? 'Niche house' : 'Designer house';
     $('#b-stats').innerHTML = `<div><b>${prods.length}</b><span>fragrances</span></div><div><b>${prods.filter(p => p.k).length}</b><span>in stock</span></div><div><b>${FN.money(Math.min(...prods.map(p => p.p)))}</b><span>from</span></div>`;
     $('#b-fams').innerHTML = fams.length ? `<span class="label">Signature families</span><div class="fam-bars">${fams.slice(0, 5).map(([k, n]) => `<a href="family.html?f=${k}" class="fam-bar"><span>${FN.families[k].name}</span><i style="--w:${Math.round(n / prods.length * 100)}%;--c:${FN.worldColor[k]}"></i><small>${n}</small></a>`).join('')}</div><p class="muted" style="font-size:.8rem;margin-top:10px">Family groupings are indicative.</p>` : '';
-    const hero = FN.pick(p => p.b === b.n && !p.x, 1)[0] || prods[0];
-    if (hero) $('#b-hero').innerHTML = `<a href="${FN.url(hero)}" class="b-hero-img" data-cursor="Discover"><img src="${FN.img(hero, 900)}" alt="${esc(hero.b + ' ' + hero.n)}"></a>`;
+    // premium banner: the house's logo (or its name as a wordmark) and three of its best bottles
+    const lg = FN.brandLogo(b.n);
+    $('#b-name').innerHTML = lg ? `<span class="sr-only">${esc(b.n)}</span><img class="b-logo" src="${lg}" alt="" aria-hidden="true">` : `<span class="b-word">${esc(b.n)}</span>`;
+    document.querySelector('.b-hero-sec').classList.add('b-prem');
+    const seen = new Set();
+    const tops = FN.pick(p => p.b === b.n && !p.x && p.k && p.i, 12, 'pop').concat(FN.pick(p => p.b === b.n && !p.x && p.i, 12))
+      .filter(p => { const k = p.n; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 3);
+    if (tops.length) $('#b-hero').innerHTML = `<div class="b-trio" role="list" aria-label="Best of ${esc(b.n)}">${tops.map((p, i) => `<a role="listitem" class="b-trio-it" style="--i:${i}" href="${FN.url(p)}"><span class="b-trio-img"><img src="${FN.img(p, 500)}" alt="" loading="lazy"></span><span class="b-trio-cap"><b>${esc(p.n)}</b><span>${FN.money(p.p)}</span></span></a>`).join('')}</div>`;
     FN.atmo($('#b-canvas'), dom);
     $('#shop-root').innerHTML = FN.shopHTML('shop');
     FN.shop($('#shop'), { base: p => p.b === b.n, lock: ['b'], keep: ['b'] });
@@ -313,6 +319,21 @@
   const PAIR = FN.PAIR;
 
   FN.pages.product = function () {
+    // size buttons swap the bottle in place instead of reloading the page
+    const swap = FN._pSwap; FN._pSwap = false;
+    if (!FN._pSwapBound) {
+      FN._pSwapBound = true;
+      const go = (href, push) => {
+        const u = new URL(href, location.href); if (!FN.bySlug.get(u.searchParams.get('p'))) { location.href = href; return; }
+        if (push) history.pushState({ p: u.searchParams.get('p') }, '', u.pathname.split('/').pop() + u.search);
+        FN._pSwap = true; FN.pages.product();
+      };
+      document.addEventListener('click', e => {
+        const a = e.target.closest('a.pd-size'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+        e.preventDefault(); if (a.classList.contains('on')) return; go(a.href, true);
+      });
+      addEventListener('popstate', () => { if (document.body.dataset.page === 'product' || $('#p-info')) go(location.href, false); });
+    }
     const p = FN.bySlug.get(qs().get('p'));
     if (!p) return notFound('This scent has evaporated.', 'We couldn’t find that fragrance. It may have sold out or moved. Let us find you something close.', 'store.html', 'Shop the collection');
     const fam = p.f ? FN.families[p.f] : null;
@@ -334,6 +355,25 @@
         <button class="pd-zoom" type="button" id="p-zoom" aria-haspopup="dialog" aria-label="Zoom image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M11 8v6M8 11h6"/></svg></button>
       </div>`;
     const tierRows = p.nt ? [['Top', 0], ['Heart', 1], ['Base', 2]].map(([t, i]) => `<div><dt>${t}</dt><dd>${p.nt[i].map(esc).join(', ')}</dd></div>`).join('') : '';
+    // Shop photos often have wide white margins: crop to the bottle so it fills the frame
+    {
+      const pimg = $('#p-img'), src = FN.img(p, 900);
+      const t = new Image(); t.crossOrigin = 'anonymous';
+      t.onload = () => {
+        try {
+          const W = t.naturalWidth, H = t.naturalHeight, c = document.createElement('canvas'); c.width = W; c.height = H;
+          const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(t, 0, 0);
+          const d = x.getImageData(0, 0, W, H).data; let l = W, r = 0, tp = H, bt = 0;
+          for (let yy = 0; yy < H; yy += 2) for (let xx = 0; xx < W; xx += 2) { const k = (yy * W + xx) * 4; if (d[k + 3] > 20 && (d[k] < 236 || d[k + 1] < 236 || d[k + 2] < 236)) { if (xx < l) l = xx; if (xx > r) r = xx; if (yy < tp) tp = yy; if (yy > bt) bt = yy; } }
+          if (r <= l || bt <= tp) return;
+          const bw = r - l, bh = bt - tp; if (bw * bh > W * H * .72) return; // already fills the photo
+          const pad = Math.round(Math.max(bw, bh) * .05), sx = Math.max(0, l - pad), sy = Math.max(0, tp - pad), sw = Math.min(W, r + pad) - sx, sh = Math.min(H, bt + pad) - sy;
+          const o = document.createElement('canvas'); o.width = sw; o.height = sh; const ox = o.getContext('2d'); ox.fillStyle = '#fff'; ox.fillRect(0, 0, sw, sh); ox.drawImage(c, sx, sy, sw, sh, 0, 0, sw, sh);
+          pimg.removeAttribute('srcset'); pimg.src = o.toDataURL('image/jpeg', .92); pimg.classList.add('trimmed');
+        } catch (e) { /* image not readable: keep the original */ }
+      };
+      if (pimg && src && !/^data:/.test(src)) t.src = src;
+    }
     $('#p-info').innerHTML = `<div class="pd-head">
         <a class="pd-brand" href="${FN.brandUrl(p.b)}">${esc(p.b)}</a>
         <h1 class="pd-name">${esc(p.n)}</h1>
@@ -364,17 +404,16 @@
     if (sb) {
       sb.innerHTML = `<img src="${FN.img(p, 120)}" alt="" aria-hidden="true"><div><b>${esc(p.n)}</b><span>${FN.money(p.p)}</span></div>${p.k ? `<button class="btn solid sm" type="button" data-add="${p.id}">Add to bag</button>` : `<button class="btn sm" type="button" data-notify="${p.id}">Notify me</button>`}`;
       const target = $('.p-buy');
-      new IntersectionObserver(([e]) => sb.classList.toggle('on', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(target);
+      if (FN._pObs) FN._pObs.disconnect();
+      FN._pObs = new IntersectionObserver(([e]) => sb.classList.toggle('on', !e.isIntersecting && e.boundingClientRect.top < 0)); FN._pObs.observe(target);
     }
     // Some store photos are tiny: never upscale past ~2.2x so they stay crisp
-    const img = $('#p-img');
-    const fit = () => { if (img.naturalWidth && img.naturalWidth < 420) img.style.maxWidth = Math.round(img.naturalWidth * 2.2) + 'px'; };
-    img.complete ? fit() : img.addEventListener('load', fit, { once: true });
     // Zoom
     $('#p-zoom').addEventListener('click', () => {
       $('#p-zoom-img').src = FN.img(p, 1600); $('#p-zoom-img').alt = label; FN.openPanel('#p-zoom-m', '[data-close-qv]');
     });
     const zw = $('#p-zoom-wrap');
+    if (swap) { const sz = $('.pd-size.on'); if (sz) sz.focus({ preventScroll: true }); return; }
     zw.addEventListener('pointermove', e => { const r = zw.getBoundingClientRect(); $('#p-zoom-img').style.transformOrigin = `${(e.clientX - r.left) / r.width * 100}% ${(e.clientY - r.top) / r.height * 100}%`; });
     zw.addEventListener('click', () => zw.classList.toggle('z'));
 
