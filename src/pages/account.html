@@ -1,0 +1,33 @@
+<!--{"title":"My Scent Wardrobe","desc":"Your Fragrances Notwane account: orders, saved fragrances, quiz results and Scent Studio designs.","page":"account","formula":"Formula · My wardrobe","scripts":["fn-shop.js","fn-commerce.js"],"ld":false}-->
+<section class="pad-s acc-page">
+  <div class="phero-bg"></div>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">My account</span></nav>
+    <div id="acc-auth" class="two top">
+      <div><h1 class="h1">My Scent <em>Wardrobe</em></h1><p class="lede mt-s">Keep your orders, saved fragrances, quiz results and gift designs in one place.</p><p class="mt-s"><span class="todo">Demo accounts are stored in this browser only. The live site connects to the store’s customer accounts.</span></p></div>
+      <div class="card">
+        <div class="st-tabs" role="tablist" aria-label="Account"><button role="tab" type="button" data-auth="login" aria-selected="true">Sign in</button><button role="tab" type="button" data-auth="register" aria-selected="false">Create account</button></div>
+        <form class="auth-f mt" id="f-login" novalidate><div class="field"><label for="l-em">Email</label><input id="l-em" name="email" type="email" required autocomplete="email"><span class="err">Please enter a valid email.</span></div><div class="field mt-s"><label for="l-pw">Password</label><input id="l-pw" name="pw" type="password" required minlength="6" autocomplete="current-password"><span class="err">At least 6 characters.</span></div><button class="btn solid block mt-s" type="submit">Sign in</button><p class="center mt-s"><button class="link-u" type="button" data-auth="reset">Forgot your password?</button></p></form>
+        <form class="auth-f mt" id="f-register" novalidate hidden><div class="field"><label for="r-nm">Full name</label><input id="r-nm" name="name" required autocomplete="name"><span class="err">Please enter your name.</span></div><div class="field mt-s"><label for="r-em">Email</label><input id="r-em" name="email" type="email" required autocomplete="email"><span class="err">Please enter a valid email.</span></div><div class="field mt-s"><label for="r-ph">Mobile (optional)</label><input id="r-ph" name="phone" type="tel" autocomplete="tel"></div><div class="field mt-s"><label for="r-pw">Password</label><input id="r-pw" name="pw" type="password" required minlength="8" autocomplete="new-password"><span class="err">At least 8 characters.</span></div><label class="check mt-s"><input type="checkbox" name="age" required> I am 18 or older and accept the <a href="terms.html" style="text-decoration:underline">terms</a></label><label class="check mt-s"><input type="checkbox" name="marketing"> Send me the Notwane letter</label><button class="btn solid block mt-s" type="submit">Create account</button></form>
+        <form class="auth-f mt" id="f-reset" novalidate hidden><p>Enter your email and we’ll send a link to reset your password.</p><div class="field"><label for="p-em">Email</label><input id="p-em" name="email" type="email" required autocomplete="email"><span class="err">Please enter a valid email.</span></div><button class="btn solid block mt-s" type="submit">Send reset link</button><p class="form-ok mt-s" id="reset-ok" hidden role="status">If an account exists for that email, a reset link is on its way. (Demo: no email is sent.)</p><p class="center mt-s"><button class="link-u" type="button" data-auth="login">Back to sign in</button></p></form>
+      </div>
+    </div>
+    <div id="acc-dash" hidden>
+      <div class="sec-head split"><div><span class="vial-label mono"><b>FN</b> My Scent Wardrobe</span><h1 class="h1 mt-s">Hello, <em id="acc-hello"></em></h1></div><button class="btn sm" type="button" id="acc-out">Sign out</button></div>
+      <div class="c-stats acc-stats" id="acc-stats"></div>
+      <div class="acc-layout mt">
+        <div class="acc-tabs" id="acc-tabs" role="tablist" aria-label="Account sections" aria-orientation="vertical">
+          <button role="tab" type="button" aria-controls="ap-overview">Orders</button><button role="tab" type="button" aria-controls="ap-wardrobe">Wardrobe</button><button role="tab" type="button" aria-controls="ap-quiz">Quiz results</button><button role="tab" type="button" aria-controls="ap-studio">Gift designs</button><button role="tab" type="button" aria-controls="ap-alerts">Stock alerts</button><button role="tab" type="button" aria-controls="ap-details">Details</button>
+        </div>
+        <div>
+          <div class="acc-panel" id="ap-overview" role="tabpanel"><h2 class="h3">Orders</h2><ul class="acc-orders" id="acc-orders"></ul></div>
+          <div class="acc-panel" id="ap-wardrobe" role="tabpanel" hidden><h2 class="h3">Saved fragrances</h2><div id="acc-wish" class="mt-s"></div><a class="link-u" href="studio.html#wardrobe">View on the vanity shelf</a></div>
+          <div class="acc-panel" id="ap-quiz" role="tabpanel" hidden><h2 class="h3">Your signature matches</h2><div id="acc-quiz" class="mt-s"></div></div>
+          <div class="acc-panel" id="ap-studio" role="tabpanel" hidden><h2 class="h3">Scent Studio designs</h2><div id="acc-studio" class="mt-s"></div></div>
+          <div class="acc-panel" id="ap-alerts" role="tabpanel" hidden><h2 class="h3">Back-in-stock alerts</h2><div id="acc-alerts" class="mt-s"></div></div>
+          <div class="acc-panel" id="ap-details" role="tabpanel" hidden><h2 class="h3">Your details</h2><form class="form-grid mt-s" id="acc-details" novalidate><div class="field"><label for="d-nm">Full name</label><input id="d-nm" name="name" required autocomplete="name"><span class="err">Please enter your name.</span></div><div class="field"><label for="d-em">Email</label><input id="d-em" name="email" type="email" required autocomplete="email"><span class="err">Please enter a valid email.</span></div><div class="field"><label for="d-ph">Mobile</label><input id="d-ph" name="phone" type="tel" autocomplete="tel"></div><div class="full"><button class="btn solid" type="submit">Save details</button></div></form></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

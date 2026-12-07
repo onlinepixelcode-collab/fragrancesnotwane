@@ -1,0 +1,47 @@
+<!--{"title":"Checkout","desc":"Secure checkout at Fragrances Notwane.","page":"checkout","formula":"Formula · Checkout","scripts":["fn-shop.js","fn-commerce.js"],"ld":false}-->
+<section class="pad-s co-page">
+  <div class="wrap" id="co">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="cart.html">Bag</a><span aria-hidden="true">/</span><span aria-current="page">Checkout</span></nav>
+    <div class="co-demo"><span class="todo">Demo checkout: no payment is taken and no order is sent. Payment gateways are connected on the live site.</span></div>
+    <form class="co-grid" id="co-form" novalidate>
+      <div class="co-main">
+        <h1 class="h2">Checkout</h1>
+        <fieldset class="co-sec"><legend class="h3"><span class="mono">01</span> Your details</legend>
+          <p class="muted" style="font-size:.88rem">Have an account? <a class="link-u" href="account.html">Sign in</a> · Or continue as a guest.</p>
+          <div class="form-grid">
+            <div class="field full"><label for="co-name">Full name</label><input id="co-name" name="name" required autocomplete="name"><span class="err">Please enter your name.</span></div>
+            <div class="field"><label for="co-email">Email</label><input id="co-email" name="email" type="email" required autocomplete="email"><span class="err">Please enter a valid email.</span></div>
+            <div class="field"><label for="co-phone">Mobile (WhatsApp)</label><input id="co-phone" name="phone" type="tel" required autocomplete="tel" placeholder="+267 7X XXX XXX"><span class="err">Please enter a phone number.</span></div>
+          </div>
+        </fieldset>
+        <fieldset class="co-sec"><legend class="h3"><span class="mono">02</span> Delivery</legend>
+          <div class="co-opts" id="co-deliv"></div>
+          <div class="form-grid mt-s" id="co-addr">
+            <div class="field full"><label for="co-a1">Street address (physical address, ideally a place of work)</label><input id="co-a1" name="addr1" data-req="1" autocomplete="address-line1"><span class="err">Please enter a street address.</span></div>
+            <div class="field"><label for="co-area">Area / plot</label><input id="co-area" name="area" autocomplete="address-line2"></div>
+            <div class="field"><label for="co-town">Town or village</label><input id="co-town" name="town" data-req="1" autocomplete="address-level2" list="bw-towns"><span class="err">Please enter your town.</span></div>
+            <datalist id="bw-towns"><option>Gaborone</option><option>Francistown</option><option>Maun</option><option>Kasane</option><option>Palapye</option><option>Serowe</option><option>Molepolole</option><option>Mogoditshane</option><option>Tlokweng</option><option>Lobatse</option><option>Kanye</option><option>Mahalapye</option><option>Jwaneng</option><option>Selebi-Phikwe</option></datalist>
+            <p class="muted full" style="font-size:.82rem;margin:0">We deliver to physical addresses in Botswana only, not PO boxes. Orders over P2,500 deliver free.</p>
+          </div>
+        </fieldset>
+        <fieldset class="co-sec"><legend class="h3"><span class="mono">03</span> Gift</legend>
+          <label class="check"><input type="checkbox" name="isgift"> This order is a gift: hide prices and add a note</label>
+          <div class="field mt-s" id="co-giftmsg" hidden><label for="co-gm">Gift note</label><textarea id="co-gm" name="giftmsg" maxlength="200" placeholder="Write a few words…"></textarea></div>
+        </fieldset>
+        <fieldset class="co-sec"><legend class="h3"><span class="mono">04</span> Payment</legend>
+          <div class="co-opts" id="co-pay"></div>
+          <div class="field mt-s"><label for="co-notes">Order notes (optional)</label><textarea id="co-notes" name="notes" placeholder="Delivery instructions, preferred time…"></textarea></div>
+          <label class="check mt-s"><input type="checkbox" name="terms" required> <span>I am 18 or older and accept the <a href="terms.html" style="text-decoration:underline">terms &amp; conditions</a> and <a href="privacy.html" style="text-decoration:underline">privacy policy</a>.</span></label>
+          <label class="check mt-s"><input type="checkbox" name="marketing"> Send me the Notwane letter (optional)</label>
+        </fieldset>
+      </div>
+      <aside class="co-side card">
+        <h2 class="h3">Your order</h2>
+        <ul class="co-items" id="co-items"></ul>
+        <div id="co-totals"></div>
+        <button class="btn solid block" type="submit"><span>Place order</span></button>
+        <p class="muted center" style="font-size:.8rem;margin:0"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" style="display:inline;vertical-align:-2px" aria-hidden="true"><use href="#i-check"/></svg> Secure checkout · authentic fragrances only</p>
+      </aside>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,163 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="lg-refract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.006 0.014" numOctaves="2" seed="11" result="n"/>
+      <feGaussianBlur in="n" stdDeviation="1.5" result="nb"/>
+      <feDisplacementMap in="SourceGraphic" in2="nb" scale="26" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <linearGradient id="fnMetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5D5C7"/><stop offset=".5" stop-color="#D49A85"/><stop offset="1" stop-color="#9A5D4A"/></linearGradient>
+  </defs>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c1.2-3.8 4-5.6 7.5-5.6s6.3 1.8 7.5 5.6"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20Z"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5.5 8.5h13l-1 12h-11z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></symbol>
+  <symbol id="i-studio" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 3.5h6M10 3.5v3.2L6.4 12a5.5 5.5 0 0 0 4.5 8.5h2.2a5.5 5.5 0 0 0 4.5-8.5L14 6.7V3.5"/><path d="M7.5 14h9"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 8h16M4 16h16"/></symbol>
+  <symbol id="i-swipe" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="7" y="4.5" width="10" height="15" rx="2.4"/><path d="M4 9.5 2.5 12 4 14.5M20 9.5l1.5 2.5-1.5 2.5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 12h15m-5-5 5 5-5 5"/></symbol>
+  <symbol id="i-arrow-l" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 12H5m5-5-5 5 5 5"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 11 12 4.5l8 6.5v9h-5.5v-5.5h-5V20H4z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 28"><path d="M12 2C12 2 4 11.5 4 17.5a8 8 0 0 0 16 0C20 11.5 12 2 12 2Z" fill="currentColor"/><path d="M8.5 18.5a3.6 3.6 0 0 0 3 3" stroke="#fff" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".8"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2.2a9.7 9.7 0 0 0-8.3 14.8L2.4 21.7l4.8-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.8.8-2.8-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.9 2c0 1.2.9 2.4 1 2.5.1.2 1.7 2.7 4.2 3.8 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.6-.2Z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><path d="M12 7.3A4.7 4.7 0 1 0 16.7 12 4.7 4.7 0 0 0 12 7.3Zm0 7.7a3 3 0 1 1 3-3 3 3 0 0 1-3 3Zm6-7.9a1.1 1.1 0 1 1-1.1-1.1A1.1 1.1 0 0 1 18 7.1ZM21 8.1a5.4 5.4 0 0 0-1.5-3.8A5.4 5.4 0 0 0 15.9 3c-1.5-.1-6-.1-7.5 0a5.4 5.4 0 0 0-3.8 1.4A5.4 5.4 0 0 0 3 8.1c-.1 1.5-.1 6 0 7.5a5.4 5.4 0 0 0 1.5 3.8A5.4 5.4 0 0 0 8.3 21c1.5.1 6 .1 7.5 0a5.4 5.4 0 0 0 3.8-1.5 5.4 5.4 0 0 0 1.5-3.8c.1-1.5.1-6 0-7.5Zm-2 9.5a3 3 0 0 1-1.7 1.7c-1.2.5-4 .4-5.3.4s-4.1.1-5.3-.4A3 3 0 0 1 5 17.6c-.5-1.2-.4-4-.4-5.3s-.1-4.1.4-5.3A3 3 0 0 1 6.7 5.3c1.2-.5 4-.4 5.3-.4s4.1-.1 5.3.4A3 3 0 0 1 19 7c.5 1.2.4 4 .4 5.3s.1 4.1-.4 5.3Z"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M13.5 21v-7.7h2.6l.4-3h-3V8.4c0-.9.3-1.5 1.5-1.5h1.6V4.2a21 21 0 0 0-2.3-.1c-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="9" width="16" height="11" rx="1"/><path d="M3 9h18M12 9v11M12 9c-2-4-6-4-6-1.5S10 9 12 9Zm0 0c2-4 6-4 6-1.5S14 9 12 9Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="ann" role="region" aria-label="Announcement">
+  <div class="ann-track">
+    <span>Authentic fine fragrances</span><span>The Fields Mall, Gaborone</span><span><a href="https://wa.me/26775209476" target="_blank" rel="noopener">WhatsApp 75 209 476</a></span><span>International luxury brands</span>
+    <span>Authentic fine fragrances</span><span>The Fields Mall, Gaborone</span><span><a href="https://wa.me/26775209476" target="_blank" rel="noopener" tabindex="-1">WhatsApp 75 209 476</a></span><span>International luxury brands</span>
+  </div>
+</div>
+
+<header class="head" id="head">
+  <div class="head-bar frost lg-refract">
+    <nav class="head-nav" aria-label="Primary">
+      <button class="icon-btn burger" type="button" aria-label="Open menu" aria-expanded="false" data-open-mnav><svg><use href="#i-menu"/></svg></button>
+      <button class="mm-open" type="button" aria-expanded="false" aria-controls="mega" data-mega>Shop</button>
+      <a href="her.html" data-nav="her">For Her</a>
+      <a href="him.html" data-nav="him">For Him</a>
+      <a href="brands.html" data-nav="brands" class="hn-x">Brands</a>
+      <a href="worlds.html" data-nav="worlds" class="hn-x">Scent Worlds</a>
+    </nav>
+    <a class="logo" href="index.html" aria-label="Fragrances Notwane — home">
+      <img class="wm" src="https://fragrancesnotwane.com/wp-content/uploads/2026/10/FN-landscape-wht.webp" width="1644" height="216" alt="Fragrances Notwane">
+    </a>
+    <div class="head-tools">
+      <button class="icon-btn" type="button" aria-label="Search" data-open-search><svg><use href="#i-search"/></svg></button>
+      <button class="icon-btn" type="button" aria-label="Open Scent Swipe" title="Scent Swipe" data-open-swipe><svg><use href="#i-swipe"/></svg></button>
+      <a class="icon-btn t-x" href="studio.html" aria-label="The Scent Studio"><svg><use href="#i-studio"/></svg></a>
+      <a class="icon-btn t-x" href="account.html" aria-label="My account"><svg><use href="#i-user"/></svg></a>
+      <a class="icon-btn t-x" href="account.html#wardrobe" aria-label="Wishlist"><svg><use href="#i-heart"/></svg><span class="count" data-wish-count></span></a>
+      <button class="atomiser" type="button" aria-label="Switch light or dark theme" data-theme-toggle>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><g class="cap"><rect x="9.5" y="2.5" width="5" height="3" rx=".8"/><path d="M15 4h2.2"/></g><path d="M10.5 5.5v2h3v-2"/><rect x="6.5" y="7.5" width="11" height="14" rx="3"/><path d="M9 13.5h6" opacity=".6"/></svg>
+      </button>
+      <button class="bag-btn" type="button" aria-label="Open bag" data-open-cart><span style="position:relative;display:inline-grid"><svg><use href="#i-bag"/></svg><span class="count" data-cart-count style="top:-8px;right:-10px"></span></span><span class="bag-total" data-cart-total>P0.00</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mega frost" id="mega" role="region" aria-label="Shop menu">
+  <div>
+    <h4>By wearer</h4>
+    <ul>
+      <li><a href="store.html">Shop all</a></li>
+      <li><a href="her.html">For Her</a></li>
+      <li><a href="him.html">For Him</a></li>
+      <li><a href="unisex.html">Unisex</a></li>
+      <li><a href="new.html">New arrivals</a></li>
+      <li><a href="bestsellers.html">Bestsellers</a></li>
+      <li><a href="niche.html">Niche &amp; exclusive</a></li>
+      <li><a href="sale.html">Christmas sale</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>By family</h4>
+    <ul data-mega-families></ul>
+  </div>
+  <div>
+    <h4>By concentration</h4>
+    <ul>
+      <li><a href="store.html?c=EDT">Eau de Toilette</a></li>
+      <li><a href="store.html?c=EDP">Eau de Parfum</a></li>
+      <li><a href="store.html?c=Parfum">Parfum</a></li>
+      <li><a href="store.html?c=Elixir">Elixir &amp; Extrait</a></li>
+    </ul>
+    <h4 style="margin-top:28px">Gifting</h4>
+    <ul>
+      <li><a href="gifts.html">Gift finder</a></li>
+      <li><a href="store.html?gift=1">Gift sets</a></li>
+      <li><a href="studio.html">The Scent Studio</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Houses A–Z</h4>
+    <ul class="az" data-mega-brands></ul>
+    <a class="link-u" href="brands.html">All houses <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#i-arrow"/></svg></a>
+  </div>
+  <a class="mega-feat" href="worlds.html" data-mega-feat>
+    <span class="label">Featured world</span>
+  </a>
+</div>
+
+<div class="mnav frost" id="mnav" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="mn-top">
+    <a class="mn-logo" href="index.html" aria-label="Fragrances Notwane: home"><img class="wm" src="https://fragrancesnotwane.com/wp-content/uploads/2026/10/FN-landscape-wht.webp" width="1644" height="216" alt="Fragrances Notwane"></a>
+    <button class="icon-btn mnav-close" type="button" aria-label="Close menu" data-close-mnav><svg><use href="#i-close"/></svg></button>
+  </div>
+  <nav class="mn-main" aria-label="Main">
+    <a href="store.html"><span class="mn-n">01</span><span class="mn-l">Shop <em>all</em></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a href="her.html"><span class="mn-n">02</span><span class="mn-l">For <em>Her</em></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a href="him.html"><span class="mn-n">03</span><span class="mn-l">For <em>Him</em></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a href="unisex.html"><span class="mn-n">04</span><span class="mn-l"><em>Unisex</em></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a href="worlds.html"><span class="mn-n">05</span><span class="mn-l">Scent <em>Worlds</em></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a href="studio.html"><span class="mn-n">06</span><span class="mn-l">The Scent <em>Studio</em></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </nav>
+  <div class="mn-feats">
+    <a class="mn-feat" href="#" data-open-swipe><span class="mn-feat-bg" data-mn-mood="velvetRed"></span><small>New</small><b>Scent <em>Swipe</em></b><span>Swipe the shelves</span></a>
+    <a class="mn-feat" href="quiz.html"><span class="mn-feat-bg" data-mn-mood="jasmine"></span><small>Six questions</small><b>Find my <em>scent</em></b><span>Take the quiz</span></a>
+  </div>
+  <div class="mn-chips">
+    <a href="brands.html">Brands A–Z</a><a href="families.html">Families</a><a href="new.html">New arrivals</a><a href="bestsellers.html">Bestsellers</a><a href="niche.html">Niche</a><a href="sale.html">Christmas sale</a><a href="gifts.html">Gifts</a><a href="journal.html">Journal</a><a href="story.html">Our story</a><a href="boutique.html">Boutique</a><a href="contact.html">Contact</a>
+  </div>
+  <div class="mn-foot">
+    <a href="account.html"><svg aria-hidden="true"><use href="#i-user"/></svg>Account</a>
+    <a href="track.html"><svg aria-hidden="true"><use href="#i-check"/></svg>Track order</a>
+    <button type="button" data-theme-toggle><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>Theme</button>
+  </div>
+  <a class="mn-wa" href="https://wa.me/26775209476" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span><b>The Fields Mall, Gaborone</b>WhatsApp 75 209 476</span></a>
+</div>
+
+<div class="search" id="search" role="dialog" aria-modal="true" aria-label="Search">
+  <div class="search-box frost">
+    <div class="search-in">
+      <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><use href="#i-search"/></svg>
+      <label class="sr" for="q">Search perfumes, houses or notes</label>
+      <input id="q" type="search" placeholder="Search a perfume, house or note…" autocomplete="off">
+      <button class="icon-btn" type="button" aria-label="Close search" data-close-search><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div class="search-res" id="search-res" aria-live="polite"></div>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+
+<aside class="drawer frost" id="cart" aria-label="Your bag" role="dialog" aria-modal="true">
+  <div class="drawer-h"><h2 class="h3">Your bag <span class="muted" data-cart-count-text></span></h2><button class="icon-btn" type="button" aria-label="Close bag" data-close-cart><svg><use href="#i-close"/></svg></button></div>
+  <div class="drawer-b" id="cart-body"></div>
+  <div class="drawer-f" id="cart-foot"></div>
+</aside>
+
+<div class="modal" id="qv" role="dialog" aria-modal="true" aria-label="Quick view">
+  <div class="modal-card frost"><button class="icon-btn modal-x" type="button" aria-label="Close" data-close-qv><svg><use href="#i-close"/></svg></button><div id="qv-body"></div></div>
+</div>
