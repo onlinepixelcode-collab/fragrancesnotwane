@@ -1814,3 +1814,82 @@ html .pill:hover *, html .pd-add:hover *, html .head .bag-btn:hover * { color: i
   .rk-t b { font-size: .95rem; }
   [data-theme="dark"] .rk-t { background: rgba(20, 16, 16, .7); border-color: rgba(255, 255, 255, .12); }
 }
+
+/* product page: "Good to know" runs the full width, its three answers side by side */
+.p-more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.p-more .p-help { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(16px, 2.4vw, 36px); align-items: start; }
+.p-more .p-help > .vial-label { grid-column: 1 / -1; }
+.p-more > .card:only-of-type, .p-more > .card:not(.p-help):nth-last-child(2):first-child { grid-column: 1 / -1; }
+@media (max-width: 1000px) { .p-more { grid-template-columns: 1fr; } .p-more .p-help { grid-template-columns: 1fr; } }
+/* product page: bigger bottle photo */
+.pd-frame img { padding: 1.5%; transform: scale(1.16); transform-origin: 50% 52%; }
+@media (min-width: 861px) { .pd-frame { max-height: calc(100svh - var(--head-h) - 60px); aspect-ratio: auto; height: min(calc(100svh - var(--head-h) - 60px), 52vw); } }
+.pd-frame img.trimmed { padding: 7%; transform: none; }
+.pd-frame img.trimmed { width: 100% !important; height: 100% !important; max-width: none !important; max-height: none !important; justify-self: stretch; align-self: stretch; object-fit: contain; }
+.pd-frame img.trimmed { position: absolute; inset: 0; } @media (min-width: 861px) { .pd-frame { height: min(calc(100svh - var(--head-h) - 120px), 52vw); max-height: none; } }
+
+/* ===== Product page, premium pass ===== */
+/* top: soft glossy rose-gold glow behind the bottle and details, running up behind the header */
+.p-top { margin-top: calc(-1 * (var(--head-h) + var(--ann-h) + 10px)); padding-top: calc(var(--ann-h) + var(--head-h) + 22px); }
+.p-top > .phero-bg { display: block !important; z-index: -1; -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.3) 0, #000 22%, #000 60%, transparent 100%); mask-image: linear-gradient(180deg, rgba(0,0,0,.3) 0, #000 22%, #000 60%, transparent 100%); }
+.pd-frame { box-shadow: 0 0 0 1px rgba(201, 133, 135, .22), 0 40px 80px -46px rgba(124, 60, 67, .55) !important; }
+.pd-brand { background: var(--metal); -webkit-background-clip: text; background-clip: text; color: transparent !important; font-weight: 600; letter-spacing: .16em; }
+.pd-name { font-size: clamp(2.6rem, 4.6vw, 4.4rem) !important; line-height: 1 !important; }
+
+/* the composition: a deep glossy rose-gold panel */
+#p-portrait { position: relative; isolation: isolate; overflow: hidden; border-radius: clamp(24px, 3vw, 40px); padding: clamp(28px, 4vw, 64px);
+  --h: #FFF4F1; --t: rgba(255, 238, 234, .84); --muted: rgba(255, 228, 222, .72); --line: rgba(255, 255, 255, .18); --accent: #F7D0CB; --world-c: #F7D0CB;
+  color: var(--t);
+  background:
+    radial-gradient(70% 90% at 85% 0%, rgba(255, 214, 206, .35), transparent 60%),
+    radial-gradient(60% 80% at 0% 100%, rgba(60, 18, 24, .55), transparent 70%),
+    linear-gradient(125deg, #9C5A62 0%, #7C3C43 38%, #A86770 62%, #6E323A 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 50px 90px -50px rgba(90, 30, 36, .8); }
+#p-portrait::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .16) 46%, transparent 60%); background-size: 260% 100%; animation: pSheen 9s ease-in-out infinite; }
+@keyframes pSheen { 0%, 20% { background-position: 120% 0; } 70%, 100% { background-position: -30% 0; } }
+#p-portrait h2, #p-portrait h3 { color: var(--h); }
+#p-portrait h2 em { color: #F7D0CB; }
+#p-portrait .vial-label, #p-portrait .vial-label b { color: #F7D0CB; }
+#p-portrait .p-tier.on { background: rgba(255, 255, 255, .05); }
+#p-portrait .card, #p-portrait .p-nonotes { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .18); color: var(--t); }
+#p-portrait .tag, #p-portrait .chip, #p-portrait .note-chip { background: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .24); color: var(--h); }
+#p-portrait a:not(.btn):not(.pill) { color: #FFE3DE; }
+#p-portrait .todo { color: #2A1712; }
+@media (prefers-reduced-motion: reduce) { #p-portrait::before { animation: none; } }
+#p-portrait h2 em, #p-portrait .h2 em { background: none !important; -webkit-text-fill-color: #F7D0CB; color: #F7D0CB; } #p-portrait .vial-label { opacity: 1; } #p-portrait .vial-label::before, #p-portrait .vial-label::after { background: #F7D0CB; }
+.pd-brand { background: linear-gradient(115deg, #B56A73 0%, #7C3C43 50%, #A85F68 100%) !important; -webkit-background-clip: text !important; background-clip: text !important; } [data-theme="dark"] .pd-brand { background: linear-gradient(115deg, #F7D0CB, #E0A09C 50%, #F6C6C1) !important; -webkit-background-clip: text !important; background-clip: text !important; }
+
+/* ===== Brand page: premium banner ===== */
+.b-prem { color: #FFF4F1; padding-bottom: clamp(40px, 5vw, 70px);
+  --h: #FFF4F1; --t: rgba(255, 238, 234, .84); --muted: rgba(255, 228, 222, .72); --line: rgba(255, 255, 255, .18); --accent: #F7D0CB; }
+.b-prem > .phero-bg, .b-prem > .phero-canvas { display: none !important; }
+.b-prem::before { content: ""; position: absolute; inset: 0; z-index: -2;
+  background: radial-gradient(60% 90% at 88% 10%, rgba(255, 214, 206, .4), transparent 60%), radial-gradient(60% 80% at 0% 100%, rgba(50, 14, 20, .6), transparent 70%), linear-gradient(125deg, #9C5A62 0%, #7C3C43 40%, #A86770 64%, #5E2A31 100%); }
+.b-prem::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .14) 46%, transparent 60%); background-size: 260% 100%; animation: pSheen 9s ease-in-out infinite; }
+.b-prem .b-big { color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, .14); opacity: 1; }
+.b-prem .crumbs, .b-prem .crumbs a { color: rgba(255, 232, 226, .75); }
+.b-prem .vial-label { color: #F7D0CB; }
+.b-prem h1 { color: #FFF4F1; margin-top: 10px; }
+.b-word { display: inline-block; font-family: var(--f-display); font-size: clamp(3.4rem, 8vw, 7.5rem); line-height: .95; letter-spacing: -.01em;
+  background: linear-gradient(115deg, #FFF4F1 0%, #F7D0CB 35%, #FFFFFF 50%, #E0A09C 70%, #FBE3DF 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.b-logo { display: block; max-width: min(520px, 80%); max-height: clamp(70px, 10vw, 130px); width: auto; height: auto; filter: brightness(0) invert(1) drop-shadow(0 6px 18px rgba(40, 10, 14, .35)); }
+.b-prem .c-stats b { color: #FFF4F1; }
+.b-prem .c-stats span, .b-prem .label { color: rgba(255, 228, 222, .72); }
+.b-prem .fam-bar { color: #FFF4F1; }
+.b-prem .fam-bar i { background: rgba(255, 255, 255, .14); }
+.b-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 18px); align-items: end; }
+.b-trio-it { display: flex; flex-direction: column; gap: 10px; color: #FFF4F1; text-decoration: none; animation: gfIn .6s calc(var(--i) * 90ms) both cubic-bezier(.22, .8, .2, 1); }
+.b-trio-it:nth-child(2) { transform: translateY(-22px); }
+.b-trio-img { display: block; aspect-ratio: 3 / 4; border-radius: 22px; background: #fff; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6), 0 30px 60px -30px rgba(30, 6, 10, .7); }
+.b-trio-img img { width: 100%; height: 100%; object-fit: contain; padding: 10%; transition: transform .6s var(--ease, ease); }
+.b-trio-it:hover .b-trio-img img { transform: scale(1.06); }
+.b-trio-cap { display: flex; flex-direction: column; gap: 2px; padding: 0 4px; }
+.b-trio-cap b { font-weight: 500; font-size: .95rem; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.b-trio-cap span { font-size: .85rem; color: rgba(255, 228, 222, .8); }
+@media (max-width: 760px) { .b-trio { gap: 8px; } .b-trio-it:nth-child(2) { transform: none; } .b-trio-cap b { font-size: .82rem; } }
+@media (prefers-reduced-motion: reduce) { .b-prem::after, .b-trio-it { animation: none; } }
+/* footer slider: logo version */
+.fb-w.fb-logo { display: inline-flex; align-items: center; }
+.fb-w.fb-logo img { height: 34px; width: auto; max-width: 170px; object-fit: contain; filter: brightness(0) invert(1); opacity: .85; transition: opacity .3s; }
+.fb-w.fb-logo:hover img { opacity: 1; }
+body:has(.b-prem) .head-bar { background: rgba(255, 255, 255, .9) !important; } [data-theme="dark"] body:has(.b-prem) .head-bar { background: rgba(18, 14, 14, .85) !important; }
