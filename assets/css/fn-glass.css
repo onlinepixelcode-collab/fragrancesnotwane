@@ -1761,3 +1761,4 @@ html .pill:hover *, html .pd-add:hover *, html .head .bag-btn:hover * { color: i
 .c-nophoto .lede, .c-nophoto .c-cap span { color: var(--t); }
 .c-nophoto .c-cap b { color: var(--h); }
 .c-hero2.c-nophoto .phero-bg { -webkit-mask-image: linear-gradient(180deg, transparent 0, rgba(0,0,0,.35) 10%, #000 26%, #000 62%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, rgba(0,0,0,.35) 10%, #000 26%, #000 62%, transparent 100%); }
+.head.hide { transform: none; }
