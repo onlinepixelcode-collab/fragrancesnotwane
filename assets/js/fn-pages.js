@@ -198,15 +198,25 @@
     const tl = $('#g-tiles');
     if (tl) {
       const used = new Set();
-      tl.innerHTML = tiles.map(t => {
-        const n = FN.products.filter(p => p.k && t.q(p)).length;
-        const hero = FN.pick(p => t.q(p) && !used.has(p.id) && (t.href === 'gifts.html' || p.nt), 1)[0] || FN.pick(p => t.q(p), 1)[0];
+      const famLine = q => { const c = {}; FN.products.forEach(p => { if (p.k && p.f && q(p)) c[p.f] = (c[p.f] || 0) + 1; }); return Object.keys(c).sort((a, b) => c[b] - c[a]).slice(0, 3).map(k => FN.families[k].name); };
+      const trio = q => { const out = FN.pick(p => q(p) && p.k && !p.x && p.pop && !used.has(p.id), 3); if (out.length < 3) out.push(...FN.pick(p => q(p) && p.k && !p.x && !used.has(p.id) && !out.includes(p), 3 - out.length)); out.forEach(p => used.add(p.id)); return out; };
+      const wear = tiles.slice(0, 3), extra = tiles.slice(3);
+      tl.innerHTML = `<div class="g-wear">${wear.map(t => {
+        const n = FN.products.filter(p => p.k && t.q(p)).length, bottles = trio(t.q), fams = famLine(t.q), label = t.t.replace(/<[^>]+>/g, '');
+        return `<a class="g-wcard" href="${t.href}"><span class="g-tile-bg" style="--img:url('${FN.moodUrl(t.mood, 1000)}')" aria-hidden="true"></span>
+          <span class="g-wtop"><span class="pill glass g-count">${n.toLocaleString('en-US')} in stock</span></span>
+          <span class="g-fan" aria-hidden="true">${bottles.map((p, i) => `<span class="g-fan-b b${i}"><img src="${FN.img(p, 400)}" alt="" loading="lazy"></span>`).join('')}</span>
+          <span class="g-wtxt"><h3>${t.t}</h3><p>${t.d}</p>${fams.length ? `<span class="g-fams">${fams.map(f => `<span>${FN.esc(f)}</span>`).join('')}</span>` : ''}
+          <span class="g-wgo">Shop ${FN.esc(label)} <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></span></a>`;
+      }).join('')}</div>
+      <div class="g-wextra">${extra.map(t => {
+        const n = FN.products.filter(p => p.k && t.q(p)).length, hero = FN.pick(p => t.q(p) && p.k && !used.has(p.id), 1)[0];
         if (hero) used.add(hero.id);
-        return `<a class="g-tile" href="${t.href}"><span class="g-tile-bg" style="--img:url('${FN.moodUrl(t.mood, 1200)}')" aria-hidden="true"></span>
-          ${hero ? `<span class="g-medal" aria-hidden="true"><img src="${FN.img(hero, 600)}" alt="" loading="lazy"></span>` : ''}
-          <span class="g-tile-top"><span class="pill glass g-count">${n.toLocaleString('en-US')} in stock</span><span class="pill glass g-tile-arrow" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></span>
-          <span><h3>${t.t}</h3><p>${t.d}</p></span></a>`;
-      }).join('');
+        return `<a class="g-wstrip" href="${t.href}"><span class="g-tile-bg" style="--img:url('${FN.moodUrl(t.mood, 1000)}')" aria-hidden="true"></span>
+          ${hero ? `<span class="g-wthumb" aria-hidden="true"><img src="${FN.img(hero, 200)}" alt="" loading="lazy"></span>` : ''}
+          <span class="g-wstxt"><h3>${t.t}</h3><p>${t.d} · ${n.toLocaleString('en-US')} in stock</p></span>
+          <span class="pill glass g-tile-arrow" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>`;
+      }).join('')}</div>`;
     }
 
     /* Tabbed shelves */
