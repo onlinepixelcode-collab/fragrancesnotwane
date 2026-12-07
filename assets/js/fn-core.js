@@ -156,7 +156,7 @@
   FN.priceHTML = p => p.r ? `<span class="price"><span class="sale">${FN.money(p.p)}</span><s>${FN.money(p.r)}</s></span>` : `<span class="price">${FN.money(p.p)}</span>`;
   FN.card = (p, opts = {}) => {
     if (!p) return '';
-    const badges = [!p.k && '<span class="tag oos">Out of stock</span>', p.r && '<span class="tag">Sale</span>', p.x && '<span class="tag">Gift set</span>', p.ni && !p.x && '<span class="tag">Niche</span>', p.pop && p.pop <= 24 && '<span class="tag">Bestseller</span>'].filter(Boolean).slice(0, 2).join('');
+    const badges = [!p.k && '<span class="tag oos">Out of stock</span>', p.r && '<span class="tag sale">Sale</span>', p.x && '<span class="tag">Gift set</span>', p.ni && !p.x && '<span class="tag">Niche</span>', p.pop && p.pop <= 24 && '<span class="tag">Bestseller</span>'].filter(Boolean).slice(0, 2).join('');
     return `<article class="pcard${p.k ? '' : ' oos'}${opts.rv === false ? '' : ' rv'}" data-pid="${p.id}" data-cursor="Discover">
       <div class="pcard-media">
         <img src="${FN.img(p, 600)}" srcset="${FN.srcset(p)}" sizes="(max-width: 600px) 46vw, 300px" alt="${FN.esc(p.b + ' ' + p.n + (p.z ? ' ' + p.z + 'ml' : ''))}" loading="lazy" decoding="async" width="600" height="600">

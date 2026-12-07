@@ -351,7 +351,7 @@
     const waText = encodeURIComponent(`Hello Fragrances Notwane, I'm interested in ${label} (${FN.money(p.p)}). Is it available?`);
     $('#p-media').innerHTML = `<div class="pd-frame" id="p-plinth">
         <img id="p-img" src="${FN.img(p, 900)}" srcset="${FN.img(p, 600)} 600w, ${FN.img(p, 900)} 900w, ${FN.img(p, 1400)} 1400w" sizes="(max-width: 860px) 92vw, 52vw" alt="${esc(label)}" width="900" height="900">
-        ${p.r ? `<span class="pd-flag">Sale</span>` : p.nw ? `<span class="pd-flag">New</span>` : ''}
+        ${p.r ? `<span class="pd-flag sale">Sale</span>` : p.nw ? `<span class="pd-flag">New</span>` : ''}
         <button class="pd-zoom" type="button" id="p-zoom" aria-haspopup="dialog" aria-label="Zoom image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M11 8v6M8 11h6"/></svg></button>
       </div>`;
     const tierRows = p.nt ? [['Top', 0], ['Heart', 1], ['Base', 2]].map(([t, i]) => `<div><dt>${t}</dt><dd>${p.nt[i].map(esc).join(', ')}</dd></div>`).join('') : '';
