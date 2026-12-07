@@ -1910,3 +1910,104 @@ body:has(.b-prem) .head-bar { background: rgba(255, 255, 255, .9) !important; } 
 }
 @media (prefers-reduced-motion: reduce) { .tag.sale, .pd-flag.sale, .pm-off { animation: none; } }
 .tag.sale { margin-right: 4px; }
+
+/* Bag (and other drawers) on phones: a full-width bottom sheet that scrolls as one piece,
+   so items, totals and Checkout are never squeezed or cut off on short screens */
+@media (max-width: 640px) {
+  .drawer:not(.shop-aside), .drawer.left:not(.shop-aside) {
+    top: auto; left: 0; right: 0; bottom: 0; width: 100%; height: auto;
+    max-height: calc(100dvh - 12px); border-radius: 26px 26px 0 0;
+    display: flex; flex-direction: column; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
+    transform: translateY(105%);
+  }
+  .drawer:not(.shop-aside).open, .drawer.left:not(.shop-aside).open { transform: none; }
+  .drawer:not(.shop-aside) > .drawer-h {
+    position: sticky; top: 0; z-index: 2; padding: 22px 18px 14px;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    -webkit-backdrop-filter: blur(24px) saturate(1.4); backdrop-filter: blur(24px) saturate(1.4);
+  }
+  .drawer:not(.shop-aside) > .drawer-b { flex: none; overflow: visible; padding: 14px 18px; }
+  .drawer:not(.shop-aside) > .drawer-f { flex: none; padding: 14px 18px calc(16px + var(--safe-b, 0px)); gap: 10px; }
+}
+
+/* ===== Scent Swipe: premium rose-gold presentation ===== */
+.swipe .sw-card-wrap { position: relative; isolation: isolate; border: 0; color: rgba(255, 238, 234, .84);
+  --h: #FFF4F1; --t: rgba(255, 238, 234, .84); --muted: rgba(255, 228, 222, .7); --line: rgba(255, 255, 255, .18); --accent: #F7D0CB;
+  background:
+    radial-gradient(70% 55% at 85% 0%, rgba(255, 214, 206, .38), transparent 60%),
+    radial-gradient(70% 60% at 0% 100%, rgba(50, 14, 20, .6), transparent 70%),
+    linear-gradient(150deg, #9C5A62 0%, #7C3C43 40%, #A86770 66%, #5E2A31 100%) !important;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), inset 0 0 0 1px rgba(255, 220, 212, .16), 0 60px 120px -40px rgba(40, 10, 14, .75); }
+.swipe .sw-card-wrap::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .14) 46%, transparent 60%); background-size: 260% 100%; animation: pSheen 9s ease-in-out infinite; }
+.swipe .eyebrow { color: #F7D0CB; display: flex; align-items: center; gap: 10px; }
+.swipe .eyebrow::before { background: #F7D0CB; }
+.sw-prog { display: inline-block; width: 64px; height: 2px; border-radius: 2px; background: rgba(255, 255, 255, .18); overflow: hidden; }
+.sw-prog i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #F7D0CB, #FFF4F1); transition: width .5s var(--ease-lux, ease); }
+.sw-title { font-size: clamp(30px, 5vw, 40px); letter-spacing: -.01em; color: #FFF4F1; }
+.swipe .sw-title em, html .sw-title em { background: linear-gradient(115deg, #FFE3DE, #F2B6AE 50%, #FFF1EC) !important; -webkit-background-clip: text !important; background-clip: text !important; -webkit-text-fill-color: transparent; color: transparent; }
+.swipe .icon-btn { color: #FFF4F1; border-color: rgba(255, 255, 255, .28); background: rgba(255, 255, 255, .08); }
+.sw-filters button { color: rgba(255, 240, 236, .88); border-color: rgba(255, 255, 255, .26); background: rgba(255, 255, 255, .06); letter-spacing: .02em; }
+.sw-filters button:hover { background: rgba(255, 255, 255, .14); }
+.sw-filters button[aria-pressed="true"], [data-theme="light"] .sw-filters button[aria-pressed="true"] { background: linear-gradient(135deg, #FFF4F1, #F7D0CB 55%, #FBE6E1); color: #5E2A31; border-color: transparent; box-shadow: inset 0 1px 0 #fff, 0 8px 20px -10px rgba(30, 6, 10, .6); }
+.sw-hint { color: rgba(255, 228, 222, .7); opacity: 1; letter-spacing: .16em; font-size: 10px; }
+.swipe.intro .sw-hint { color: #FFF4F1; }
+/* the deck: ivory cards stacked on velvet */
+.sw-deck::before { content: ""; position: absolute; inset: 0; border-radius: 26px; background: rgba(255, 246, 242, .12); border: 1px solid rgba(255, 255, 255, .14); transform: translateY(26px) scale(.88); }
+.sw-card, [data-theme="light"] .sw-card, [data-theme="dark"] .sw-card { background: #FFFBF8; border: 1px solid rgba(255, 255, 255, .7); box-shadow: 0 1px 0 #fff inset, 0 40px 70px -30px rgba(30, 6, 10, .75); color: #3B2326;
+  --h: #2A1712; --t: #4A3034; --muted: #8A6A6E; --line: rgba(124, 60, 67, .16); --accent: #9C5A62; }
+.sw-card.behind { transform: translateY(14px) scale(.94); opacity: .7; filter: none; }
+.sw-media { background: radial-gradient(60% 55% at 50% 42%, #FFFFFF 0%, #FBF1EC 55%, #F1E0D9 100%); }
+.sw-media::after { content: ""; position: absolute; left: 22%; right: 22%; bottom: 7%; height: 7%; border-radius: 50%; background: radial-gradient(closest-side, rgba(94, 42, 49, .28), transparent); pointer-events: none; }
+.sw-media img { padding: 7% 16% 9%; filter: drop-shadow(0 14px 18px rgba(60, 20, 26, .18)); }
+.sw-info { padding: 16px 18px 16px; gap: 6px; border-top: 1px solid rgba(124, 60, 67, .1); }
+.sw-info small { color: #9C5A62; letter-spacing: .2em; }
+.sw-n { font-family: var(--f-display); font-size: 15px; color: #7C3C43; } .sw-n i { font-style: normal; color: #B79A9C; font-size: 12px; }
+.sw-info h3 { font-size: clamp(24px, 6.4vw, 30px); color: #2A1712; letter-spacing: -.01em; }
+.sw-info .m { color: #8A6A6E; }
+.sw-info .price, .sw-info .price .sale { font-family: var(--f-display); font-weight: 400; font-size: 21px; color: #2A1712; }
+.sw-info .price s { font-size: 13px; color: #A88C8E; }
+.sw-notes span { border-color: rgba(156, 90, 98, .28); color: #7C3C43; background: rgba(247, 208, 203, .22); }
+.sw-more { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; margin-top: 6px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(124, 60, 67, .3); color: #7C3C43 !important; text-decoration: none; font-weight: 600; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; transition: background .25s, color .25s; }
+.sw-more:hover { background: var(--rg-gloss, #9C5A62); color: #fff !important; border-color: transparent; }
+.sw-stamp { background: linear-gradient(135deg, #FFF4F1, #F7D0CB); color: #5E2A31; }
+.sw-stamp.s-bag { background: linear-gradient(135deg, #B56A73, #7C3C43); color: #FFF4F1; }
+/* controls: glass on velvet, glossy bag button */
+.sw-ctrl { gap: 16px; align-items: center; }
+.sw-b { color: #FFF4F1; border-color: rgba(255, 255, 255, .3); background: rgba(255, 255, 255, .08); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3); }
+.sw-b:hover { background: rgba(255, 255, 255, .18); }
+.sw-b.like { color: #F7D0CB; }
+.sw-b.bag, [data-theme="light"] .sw-b.bag { width: 66px; height: 66px; color: #5E2A31; background: linear-gradient(135deg, #FFF4F1 0%, #F7D0CB 45%, #E7B1AA 70%, #FBE3DE 100%); border: 0; box-shadow: inset 0 1px 0 #fff, 0 16px 34px -12px rgba(20, 4, 8, .7), 0 0 0 6px rgba(255, 255, 255, .08); }
+.sw-b:focus-visible { outline-color: #FFF4F1; }
+.sw-help { color: rgba(255, 228, 222, .7); }
+/* in-panel confirmation (replaces the site pop-up while Scent Swipe is open) */
+.sw-flash { position: absolute; top: -4px; left: 50%; z-index: 5; transform: translate(-50%, -6px); opacity: 0; pointer-events: none; max-width: calc(100% - 24px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  padding: 7px 14px; border-radius: 999px; font: 500 12px/1.2 var(--f-sans); color: #5E2A31; background: linear-gradient(135deg, #FFF4F1, #F7D0CB); box-shadow: 0 10px 24px -12px rgba(20, 4, 8, .7); transition: opacity .3s, transform .3s; }
+.sw-flash.on { opacity: 1; transform: translate(-50%, 0); }
+.sw-flash b { font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .swipe .sw-card-wrap::before { animation: none; } }
+
+/* ===== Site pop-up (added to bag, saved, etc.): sits under the header, clear of buttons and the bottom bar ===== */
+.toast { top: calc(var(--head-h, 70px) + 14px + env(safe-area-inset-top, 0px)); bottom: auto !important; transform: translate(-50%, -16px); max-width: min(440px, calc(100% - 24px)); padding: 10px 12px 10px 18px; font-size: .86rem;
+  box-shadow: 0 18px 40px -18px rgba(60, 20, 26, .45); }
+.toast.on { transform: translate(-50%, 0); }
+.toast:not(.on) { pointer-events: none; }
+.toast span { overflow: hidden; text-overflow: ellipsis; }
+.toast a { flex: none; padding: 6px 12px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: .8rem; background: var(--rg-gloss, #9C5A62); color: #fff !important; }
+@media (min-width: 901px) { .toast { left: auto; right: 24px; transform: translateY(-16px); } .toast.on { transform: none; } }
+.sw-media img { filter: none; }
+.swipe .eyebrow, html .swipe .eyebrow { background: none !important; -webkit-text-fill-color: #F7D0CB; color: #F7D0CB; opacity: 1; flex-wrap: wrap; }
+.sw-deck:focus-visible { outline: 1px solid rgba(255, 244, 241, .35); outline-offset: 8px; border-radius: 30px; }
+.sw-ico { display: inline-flex; align-items: center; gap: 5px; }
+.sw-hint.sw-ico svg { width: 13px; height: 13px; fill: currentColor; stroke: none; }
+.sw-stamp.sw-ico { padding: 10px; }
+.sw-stamp.sw-ico svg { width: 22px; height: 22px; fill: #9C5A62; stroke: none; }
+.sw-media { background: radial-gradient(75% 70% at 50% 45%, #FFFFFF 55%, #F6EBE6 100%); }
+/* Scent Swipe: clear Back / Next arrows on each side of the card */
+.sw-side { position: absolute; top: 42%; z-index: 4; display: grid; justify-items: center; gap: 6px; padding: 0; border: 0; background: none; color: #FFF4F1; cursor: pointer; }
+.sw-side svg { box-sizing: content-box; width: 18px; height: 18px; padding: 11px; border-radius: 999px; color: #5E2A31; background: linear-gradient(135deg, #FFF4F1, #F7D0CB 60%, #FBE3DE); box-shadow: inset 0 1px 0 #fff, 0 10px 24px -10px rgba(20, 4, 8, .7); transition: transform .2s; }
+.sw-side span { font: 600 9px/1 var(--f-sans); letter-spacing: .16em; text-transform: uppercase; color: #FFF4F1; text-shadow: 0 1px 6px rgba(40, 10, 14, .6); }
+.sw-side:hover svg { transform: scale(1.08); }
+.sw-side.s-l { left: -2px; } .sw-side.s-r { right: -2px; }
+.sw-side:disabled { opacity: .35; cursor: default; }
+@media (max-width: 420px) { .sw-side.s-l { left: -6px; } .sw-side.s-r { right: -6px; } .sw-side svg { width: 16px; height: 16px; padding: 9px; } }
