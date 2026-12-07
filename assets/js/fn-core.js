@@ -354,7 +354,7 @@
   /* ---------------- Header behaviour + mega menu ---------------- */
   function initHeader() {
     const head = $('#head'); let lastY = 0;
-    const onScroll = () => { const y = window.scrollY; if (head) { head.classList.toggle('hide', y > 300 && y > lastY && !$('.mega.open')); head.classList.toggle('at-top', y < 60); } lastY = y; };
+    const onScroll = () => { const y = window.scrollY; if (head) { head.classList.toggle('at-top', y < 60); } lastY = y; };
     window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
     const page = document.body.dataset.page, coll = document.body.dataset.collection;
     $$('[data-nav]').forEach(a => { if (a.dataset.nav === page || a.dataset.nav === coll) a.setAttribute('aria-current', 'page'); });
