@@ -128,6 +128,18 @@
   }
   FN.swipe = { open, act };
 
+  /* Open Scent Swipe once after 30 seconds on the page (again only after a reload).
+     Not on the bag or checkout pages, and never on top of another panel or while the shopper is typing:
+     then it waits until they are free. Skipped if they already opened it themselves. */
+  let opened = false;
+  document.addEventListener('click', e => { if (e.target.closest('[data-open-swipe]')) opened = true; }, true);
+  if (!/(^|\/)(cart|checkout|order)\.html$/.test(location.pathname)) {
+    const busyNow = () => document.querySelector('.modal.open, .drawer.open, .mnav.open, #search.open, .cookie') ||
+      (document.activeElement && document.activeElement.matches('input, textarea, select')) || document.hidden;
+    const tryOpen = () => { if (opened) return; if (busyNow()) { setTimeout(tryOpen, 5000); return; } opened = true; open(); };
+    setTimeout(tryOpen, 30000);
+  }
+
   document.addEventListener('click', e => {
     const o = e.target.closest('[data-open-swipe]'); if (o) { e.preventDefault(); open(); return; }
     const b = e.target.closest('[data-sw]'); if (b) { e.preventDefault(); act[b.dataset.sw](); return; }
