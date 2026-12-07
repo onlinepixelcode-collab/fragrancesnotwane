@@ -18,12 +18,12 @@
     el = document.createElement('div');
     el.className = 'cg'; el.id = 'concierge'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'false'); el.setAttribute('aria-labelledby', 'cg-t'); el.hidden = true;
     el.innerHTML = `<div class="cg-in frost">
-      <div class="cg-h"><span class="cg-av" aria-hidden="true"><img src="https://fragrancesnotwane.com/wp-content/uploads/2026/10/FN-Logo-Circle.webp" alt=""></span><div><b id="cg-t">Notwane Concierge</b><small><i class="cg-dot"></i>Demo · answers from our live catalogue</small></div>
+      <div class="cg-h"><span class="cg-av" aria-hidden="true"><img src="https://fragrancesnotwane.com/wp-content/uploads/2026/10/FN-Logo-Circle.webp" alt=""></span><div><b id="cg-t">Notwane Concierge</b><small><i class="cg-dot"></i>Here to help you choose</small></div>
         <button class="icon-btn" type="button" data-cg-reset aria-label="Start a new conversation" title="New conversation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/></svg></button>
         <button class="icon-btn" type="button" data-cg-close aria-label="Close the concierge"><svg><use href="#i-close"/></svg></button></div>
       <div class="cg-log" id="cg-log" role="log" aria-live="polite" aria-relevant="additions"></div>
-      <form class="cg-f" id="cg-f"><label class="sr" for="cg-in">Message the concierge</label><input id="cg-in" autocomplete="off" placeholder="A scent, a mood, a memory…" maxlength="300"><button type="submit" class="cg-send" aria-label="Send"><svg><use href="#i-arrow"/></svg></button></form>
-      <p class="cg-foot">Prefer a person? <a href="https://wa.me/${FN.cfg.wa}" target="_blank" rel="noopener" data-cg-wa>Continue on WhatsApp</a></p>
+      <form class="cg-f" id="cg-f"><label class="sr" for="cg-in">Message the concierge</label><input id="cg-in" autocomplete="off" placeholder="A scent, a mood, a memory…" maxlength="300"><button type="button" class="cg-mic" data-cg-mic aria-label="Speak your message" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></button><button type="submit" class="cg-send" aria-label="Send"><svg><use href="#i-arrow"/></svg></button></form>
+      <div class="cg-foot"><a class="cg-wa" href="https://wa.me/${FN.cfg.wa}" target="_blank" rel="noopener" data-cg-wa><svg aria-hidden="true"><use href="#i-wa"/></svg>Chat with a person on WhatsApp</a></div>
     </div>`;
     document.body.appendChild(el);
     log = $('#cg-log', el); input = $('#cg-in', el);
@@ -35,6 +35,23 @@
       const wa = e.target.closest('[data-cg-wa]'); if (wa) wa.href = waLink();
     });
     el.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } });
+    // Voice input (speech to text, where the browser supports it)
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition, mic = $('[data-cg-mic]', el);
+    if (SR && mic) {
+      mic.hidden = false;
+      let rec = null;
+      const stop = () => { mic.classList.remove('on'); mic.setAttribute('aria-pressed', 'false'); mic.setAttribute('aria-label', 'Speak your message'); };
+      mic.addEventListener('click', () => {
+        if (rec) { rec.stop(); return; }
+        rec = new SR(); rec.lang = 'en-GB'; rec.interimResults = true; rec.maxAlternatives = 1;
+        mic.classList.add('on'); mic.setAttribute('aria-pressed', 'true'); mic.setAttribute('aria-label', 'Stop listening');
+        input.placeholder = 'Listening…';
+        rec.onresult = ev => { const r = ev.results[ev.results.length - 1]; input.value = Array.from(ev.results).map(x => x[0].transcript).join(''); if (r.isFinal) { const v = input.value.trim(); if (v) { input.value = ''; user(v); } } };
+        rec.onerror = ev => { if (ev.error === 'not-allowed') FN.toast('Allow microphone access to speak to the Concierge'); };
+        rec.onend = () => { rec = null; stop(); input.placeholder = 'A scent, a mood, a memory…'; };
+        try { rec.start(); } catch (err) { rec = null; stop(); }
+      });
+    }
     // restore history
     const hist = SS.get('cg-log', []);
     if (hist.length) hist.forEach(m => paint(m.who, m.html, true)); else greet();

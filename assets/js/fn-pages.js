@@ -219,6 +219,14 @@
       }).join('')}</div>`;
     }
 
+    /* Home shelves: bestsellers, featured, new in stock */
+    const shSeen = new Set();
+    const shUniq = list => list.filter(p => { const k = p.b + '|' + p.n; if (shSeen.has(k)) return false; shSeen.add(k); return true; });
+    const fill = (id, list) => { const r = $('#' + id); if (!r) return; r.innerHTML = list.slice(0, 12).map(p => FN.card(p, { rv: false })).join(''); FN.rail && FN.rail(r.closest('[data-rail-wrap]')); };
+    fill('rail-best', shUniq(FN.products.filter(p => p.k && p.pop && !p.x).sort((x, y) => x.pop - y.pop)));
+    fill('rail-feat', shUniq(FN.products.filter(p => p.k && p.ni && p.i && !p.x).sort((x, y) => (x.pop || 9999) - (y.pop || 9999) || y.p - x.p)));
+    fill('rail-new', shUniq(FN.products.filter(p => p.k && p.nw && !p.x).sort((x, y) => x.nw - y.nw)));
+
     /* Tabbed shelves */
     const shelves = {
       best: { q: () => FN.pick(p => p.pop && !p.x, 8), href: 'bestsellers.html', l: 'View all bestsellers' },

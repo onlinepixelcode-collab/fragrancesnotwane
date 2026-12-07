@@ -337,6 +337,13 @@
     setTimeout(() => setTheme(next), 520);
   }
   FN.setTheme = setTheme;
+  FN.worldColor = FN.worldColor || { floral: '#C26A7E', fresh: '#8E9E2E', aquatic: '#3F8C93', woody: '#7A5532', amber: '#A3501E', gourmand: '#9A6A3E', leather: '#4A2E22', spicy: '#9B3D25' };
+  // Search button inside the mobile menu: close the menu, then open search
+  document.addEventListener('click', e => {
+    if (!e.target.closest('[data-mn-search]')) return;
+    const c = $('[data-close-mnav]'); if (c) c.click();
+    setTimeout(() => { const s = $('.head [data-open-search]'); if (s) s.click(); }, 260);
+  });
   // Noir is the default theme; visitors switch with the atomiser toggle.
 
   /* Sound removed at client request; no-op keeps existing calls safe */
@@ -349,7 +356,7 @@
     window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
     const page = document.body.dataset.page, coll = document.body.dataset.collection;
     $$('[data-nav]').forEach(a => { if (a.dataset.nav === page || a.dataset.nav === coll) a.setAttribute('aria-current', 'page'); });
-    const mbMap = { home: 'home', shop: 'shop', studio: 'studio' };
+    const mbMap = { home: 'home', shop: 'shop', collection: 'shop', product: 'shop' };
     $$('[data-mb]').forEach(a => { if (a.dataset.mb === mbMap[page]) a.setAttribute('aria-current', 'page'); });
     // populate mega
     const famUl = $('[data-mega-families]'); if (famUl) famUl.innerHTML = FN.famOrder.map(k => `<li><a href="family.html?f=${k}" data-fam-hover="${k}"><i style="background:${FN.worldColor[k]}"></i>${FN.families[k].name}</a></li>`).join('');

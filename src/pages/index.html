@@ -24,11 +24,32 @@
   </div>
 </section>
 
-<section class="pad-s">
+<section class="pad-s g-shelf" data-rail-wrap data-shelf="best">
   <div class="wrap">
-    <div class="g-head"><div><span class="eyebrow">Collections</span><h2 class="g-h2 mt-s">Shop by <em>wearer</em></h2></div><a class="pill" href="store.html">Shop all<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    <div class="g-head">
+      <div><span class="eyebrow">Most loved</span><h2 class="g-h2 mt-s">Best <em>sellers</em></h2></div>
+      <div class="g-shelf-act"><a class="pill sm" href="bestsellers.html">View all<svg aria-hidden="true"><use href="#i-arrow"/></svg></a><div class="rail-nav"><button type="button" data-rail="-1" aria-label="Previous"><svg><use href="#i-arrow-l"/></svg></button><button type="button" data-rail="1" aria-label="Next"><svg><use href="#i-arrow"/></svg></button></div></div>
+    </div>
+    <div class="rail g-rail" id="rail-best"></div>
   </div>
-  <div class="g-tiles" id="g-tiles"></div>
+</section>
+<section class="pad-s g-shelf" data-rail-wrap data-shelf="feat">
+  <div class="wrap">
+    <div class="g-head">
+      <div><span class="eyebrow">Featured</span><h2 class="g-h2 mt-s">Featured <em>fragrances</em></h2></div>
+      <div class="g-shelf-act"><a class="pill sm" href="niche.html">Niche &amp; exclusive<svg aria-hidden="true"><use href="#i-arrow"/></svg></a><div class="rail-nav"><button type="button" data-rail="-1" aria-label="Previous"><svg><use href="#i-arrow-l"/></svg></button><button type="button" data-rail="1" aria-label="Next"><svg><use href="#i-arrow"/></svg></button></div></div>
+    </div>
+    <div class="rail g-rail" id="rail-feat"></div>
+  </div>
+</section>
+<section class="pad-s g-shelf" data-rail-wrap data-shelf="new">
+  <div class="wrap">
+    <div class="g-head">
+      <div><span class="eyebrow">Just arrived</span><h2 class="g-h2 mt-s">New <em>in stock</em></h2></div>
+      <div class="g-shelf-act"><a class="pill sm" href="new.html">View all<svg aria-hidden="true"><use href="#i-arrow"/></svg></a><div class="rail-nav"><button type="button" data-rail="-1" aria-label="Previous"><svg><use href="#i-arrow-l"/></svg></button><button type="button" data-rail="1" aria-label="Next"><svg><use href="#i-arrow"/></svg></button></div></div>
+    </div>
+    <div class="rail g-rail" id="rail-new"></div>
+  </div>
 </section>
 
 <section class="pad-s">
@@ -82,22 +103,18 @@
   </div>
 </section>
 
-<section class="g-boutique" aria-label="The boutique">
-  <span class="g-tile-bg" data-mood="rock" aria-hidden="true"></span>
-  <div class="wrap g-boutique-in">
-    <div>
+<section class="g-bq" aria-labelledby="bq-h">
+  <div class="wrap g-bq-in">
+    <div class="g-bq-txt">
       <span class="eyebrow">The boutique</span>
-      <h2 class="g-h2">Visit us at <em>The Fields Mall.</em></h2>
+      <h2 class="g-h2" id="bq-h">Visit us at <em>The Fields Mall.</em></h2>
       <p>Try before you choose. Our team will guide you through the shelves, from everyday designer favourites to rare niche houses.</p>
-      <span class="todo">Boutique photography: client to supply</span>
+      <div class="g-bq-cta"><a class="pill solid" href="boutique.html">Explore the boutique</a><a class="pill" href="boutique.html#consult">Book a consultation</a></div>
     </div>
-    <div class="g-visit frost">
-      <ul>
-        <li><svg aria-hidden="true"><use href="#i-pin"/></svg>The Fields Mall, CBD, Gaborone</li>
-        <li><svg class="f" aria-hidden="true"><use href="#i-wa"/></svg><a href="https://wa.me/26775209476" target="_blank" rel="noopener">WhatsApp 75 209 476</a></li>
-        <li><span class="todo">Opening hours: client to confirm</span></li>
-      </ul>
-      <div class="row"><a class="pill solid sm" href="boutique.html">Explore the boutique</a><a class="pill glass sm" href="boutique.html#consult">Book a consultation</a></div>
-    </div>
+    <ul class="g-bq-cards">
+      <li><span class="g-bq-ic"><svg aria-hidden="true"><use href="#i-pin"/></svg></span><div><small>Find us</small><b>The Fields Mall</b><span>CBD, Gaborone</span><a href="https://www.google.com/maps/dir/?api=1&amp;destination=The+Fields+Mall,+CBD,+Gaborone,+Botswana" target="_blank" rel="noopener">Get directions <span aria-hidden="true">↗</span></a></div></li>
+      <li><span class="g-bq-ic"><svg class="f" aria-hidden="true"><use href="#i-wa"/></svg></span><div><small>Talk to us</small><b>WhatsApp 75 209 476</b><span>Ask about a fragrance or reserve it</span><a href="https://wa.me/26775209476" target="_blank" rel="noopener">Start a chat <span aria-hidden="true">↗</span></a></div></li>
+      <li><span class="g-bq-ic"><svg aria-hidden="true"><use href="#i-check"/></svg></span><div><small>In store</small><b>Try before you buy</b><span>Test any bottle on your skin first</span><a href="tips.html#choose">How to choose <span aria-hidden="true">→</span></a></div></li>
+    </ul>
   </div>
 </section>
