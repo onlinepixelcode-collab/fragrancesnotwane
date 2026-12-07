@@ -1893,3 +1893,20 @@ html .pill:hover *, html .pd-add:hover *, html .head .bag-btn:hover * { color: i
 .fb-w.fb-logo img { height: 34px; width: auto; max-width: 170px; object-fit: contain; filter: brightness(0) invert(1); opacity: .85; transition: opacity .3s; }
 .fb-w.fb-logo:hover img { opacity: 1; }
 body:has(.b-prem) .head-bar { background: rgba(255, 255, 255, .9) !important; } [data-theme="dark"] body:has(.b-prem) .head-bar { background: rgba(18, 14, 14, .85) !important; }
+
+/* Sale badges: glossy rose gold with a heartbeat */
+.tag.sale, .pd-flag.sale, .pm-off {
+  background: linear-gradient(180deg, rgba(255,255,255,.38) 0%, rgba(255,255,255,.05) 50%, rgba(255,255,255,0) 52%), linear-gradient(115deg, #C98587 0%, #9C4F55 40%, #B56A73 65%, #7C3C43 100%) !important;
+  color: #fff !important; border: 1px solid rgba(255, 255, 255, .45) !important; font-weight: 700; letter-spacing: .08em;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 6px 16px -6px rgba(124, 60, 67, .7);
+  animation: saleBeat 1.6s ease-in-out infinite; transform-origin: 50% 50%; will-change: transform;
+}
+@keyframes saleBeat {
+  0%, 100% { transform: scale(1); box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 6px 16px -6px rgba(124,60,67,.7), 0 0 0 0 rgba(201,133,135,.0); }
+  14% { transform: scale(1.14); box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 6px 16px -6px rgba(124,60,67,.7), 0 0 0 5px rgba(201,133,135,.35); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.1); box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 6px 16px -6px rgba(124,60,67,.7), 0 0 0 9px rgba(201,133,135,0); }
+  70% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) { .tag.sale, .pd-flag.sale, .pm-off { animation: none; } }
+.tag.sale { margin-right: 4px; }
