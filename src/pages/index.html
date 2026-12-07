@@ -24,51 +24,41 @@
   </div>
 </section>
 
-<section class="pad-s g-shelf" data-rail-wrap data-shelf="best">
+<section class="pad-s">
   <div class="wrap">
-    <div class="g-head">
-      <div><span class="eyebrow">Most loved</span><h2 class="g-h2 mt-s">Best <em>sellers</em></h2></div>
-      <div class="g-shelf-act"><a class="pill sm" href="bestsellers.html">View all<svg aria-hidden="true"><use href="#i-arrow"/></svg></a><div class="rail-nav"><button type="button" data-rail="-1" aria-label="Previous"><svg><use href="#i-arrow-l"/></svg></button><button type="button" data-rail="1" aria-label="Next"><svg><use href="#i-arrow"/></svg></button></div></div>
-    </div>
-    <div class="rail g-rail" id="rail-best"></div>
+    <div class="g-head"><div><span class="eyebrow">Collections</span><h2 class="g-h2 mt-s">Shop by <em>wearer</em></h2></div><a class="pill" href="store.html">The whole store<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+  </div>
+  <div class="g-tiles" id="g-tiles"></div>
+</section>
+
+<section class="pad-s g-rank-sec" aria-labelledby="rank-h">
+  <div class="wrap">
+    <div class="g-head"><div><span class="eyebrow">Most loved</span><h2 class="g-h2 mt-s" id="rank-h">Best <em>sellers</em></h2></div><a class="pill sm" href="bestsellers.html">View all<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    <div class="g-rank" id="g-rank"></div>
   </div>
 </section>
-<section class="pad-s g-shelf" data-rail-wrap data-shelf="feat">
+<section class="pad-s g-shelf g-new-sec" data-rail-wrap aria-labelledby="new-h">
   <div class="wrap">
     <div class="g-head">
-      <div><span class="eyebrow">Featured</span><h2 class="g-h2 mt-s">Featured <em>fragrances</em></h2></div>
-      <div class="g-shelf-act"><a class="pill sm" href="niche.html">Niche &amp; exclusive<svg aria-hidden="true"><use href="#i-arrow"/></svg></a><div class="rail-nav"><button type="button" data-rail="-1" aria-label="Previous"><svg><use href="#i-arrow-l"/></svg></button><button type="button" data-rail="1" aria-label="Next"><svg><use href="#i-arrow"/></svg></button></div></div>
-    </div>
-    <div class="rail g-rail" id="rail-feat"></div>
-  </div>
-</section>
-<section class="pad-s g-shelf" data-rail-wrap data-shelf="new">
-  <div class="wrap">
-    <div class="g-head">
-      <div><span class="eyebrow">Just arrived</span><h2 class="g-h2 mt-s">New <em>in stock</em></h2></div>
+      <div><span class="eyebrow">Just arrived</span><h2 class="g-h2 mt-s" id="new-h">New <em>in stock</em></h2></div>
       <div class="g-shelf-act"><a class="pill sm" href="new.html">View all<svg aria-hidden="true"><use href="#i-arrow"/></svg></a><div class="rail-nav"><button type="button" data-rail="-1" aria-label="Previous"><svg><use href="#i-arrow-l"/></svg></button><button type="button" data-rail="1" aria-label="Next"><svg><use href="#i-arrow"/></svg></button></div></div>
     </div>
     <div class="rail g-rail" id="rail-new"></div>
   </div>
 </section>
-
-<section class="pad-s">
+<section class="pad-s g-promo-sec" aria-labelledby="promo-h">
   <div class="wrap">
-    <div class="g-head">
-      <div><span class="eyebrow">On the shelves</span><h2 class="g-h2 mt-s">Chosen <em>for you</em></h2></div>
-      <div class="g-seg frost" role="tablist" aria-label="Shelves" id="g-seg">
-        <button type="button" role="tab" id="t-best" aria-controls="g-grid" aria-selected="true" data-tab="best">Bestsellers</button>
-        <button type="button" role="tab" id="t-new" aria-controls="g-grid" aria-selected="false" tabindex="-1" data-tab="new">New arrivals</button>
-        <button type="button" role="tab" id="t-niche" aria-controls="g-grid" aria-selected="false" tabindex="-1" data-tab="niche">Niche</button>
-        <button type="button" role="tab" id="t-sale" aria-controls="g-grid" aria-selected="false" tabindex="-1" data-tab="sale">Promotions</button>
-        <span class="g-seg-ind" aria-hidden="true"></span>
+    <div class="g-promo">
+      <div class="g-promo-intro">
+        <span class="g-promo-k">Promotions</span>
+        <h2 class="g-promo-h" id="promo-h">Save up to <b id="g-promo-max">20</b><small>%</small></h2>
+        <p>Selected fragrances and gift sets at reduced prices while stock lasts.</p>
+        <a class="g-promo-cta" href="sale.html">Shop all promotions<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
+      <div class="g-promo-grid" id="g-promo"></div>
     </div>
-    <div class="grid-p g-grid" id="g-grid" role="tabpanel" aria-labelledby="t-best"></div>
-    <div class="g-more"><a class="pill" id="g-more" href="bestsellers.html">View all bestsellers<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
   </div>
 </section>
-
 <section class="g-spot" id="g-spot" aria-label="Scent spotlight">
   <div class="wrap g-spot-in">
     <div class="g-spot-copy">
@@ -90,16 +80,26 @@
   <div class="g-houses-track" id="g-houses"></div>
 </section>
 
-<section>
-  <div class="g-duo">
-    <a class="g-duo-card" href="tips.html">
-      <span class="g-tile-bg" data-mood="smoke" aria-hidden="true"></span>
-      <div class="g-duo-glass frost"><span class="eyebrow">Fragrance tips</span><h3>Wear it <em>well</em></h3><p>Where to spray, how to make a scent last in the Gaborone heat, how to store your bottle and how to layer two fragrances.</p><span class="pill sm">Read the tips</span></div>
-    </a>
-    <a class="g-duo-card" href="quiz.html">
-      <span class="g-tile-bg" data-mood="jasmine" aria-hidden="true"></span>
-      <div class="g-duo-glass frost"><span class="eyebrow">Six questions</span><h3>Find your <em>signature</em></h3><p>A scent memory, a season, a mood. Answer six questions and we’ll match you with three bottles from our shelves.</p><span class="pill sm">Begin the quiz</span></div>
-    </a>
+<section class="pad-s g-atelier" aria-labelledby="at-h">
+  <div class="wrap">
+    <div class="g-head"><div><span class="eyebrow">The fragrance atelier</span><h2 class="g-h2 mt-s" id="at-h">Choose well, <em>wear it well</em></h2></div></div>
+    <div class="at-grid">
+      <article class="at-card at-tips">
+        <div class="at-top"><span class="at-k">Fragrance tips</span><span class="at-no" aria-hidden="true">I</span></div>
+        <h3>Wear it <em>well</em></h3>
+        <p>Where to spray, how to make a scent last in the Gaborone heat, how to store your bottle and how to layer two fragrances.</p>
+        <ol class="at-list"><li><a href="tips.html#apply"><span class="at-i">01</span><span class="at-l">How to apply</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a href="tips.html#last"><span class="at-i">02</span><span class="at-l">Making it last</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a href="tips.html#store"><span class="at-i">03</span><span class="at-l">Storing your bottle</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a href="tips.html#layer"><span class="at-i">04</span><span class="at-l">Layering</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li><li><a href="tips.html#climate"><span class="at-i">05</span><span class="at-l">Gaborone heat</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li></ol>
+        <a class="at-cta" href="tips.html">Read all the tips<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+      <a class="at-card at-quiz" href="quiz.html">
+        <div class="at-top"><span class="at-k">Six questions</span><span class="at-no" aria-hidden="true">II</span></div>
+        <div class="at-stage" id="at-stage" aria-hidden="true"></div>
+        <h3>Find your <em>signature</em></h3>
+        <p>A scent memory, a season, a mood. Answer six questions and we’ll match you with three bottles from our shelves.</p>
+        <div class="at-steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <span class="at-cta">Begin the quiz<svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+    </div>
   </div>
 </section>
 

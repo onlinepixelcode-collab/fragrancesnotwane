@@ -156,10 +156,10 @@
         };
         if (reduce() || !img.src) { paint(); return; }
         if (busyX) return; busyX = true;
-        const out = [img, word].map(el => el.animate([{ opacity: 1, transform: getComputedStyle(el).transform }, { opacity: 0, transform: el === img ? `translate(${-40 * dir}px, 10px) rotate(-14deg) scale(.96)` : `translateX(${-60 * dir}px)` }], { duration: 380, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' }));
-        out[0].onfinish = () => { paint(); out.forEach(a => a.cancel()); [img, word].forEach(el => el.animate([{ opacity: 0, transform: el === img ? `translate(${40 * dir}px, 20px) rotate(-6deg) scale(.96)` : `translateX(${60 * dir}px)` }, { opacity: 1 }], { duration: 700, easing: 'cubic-bezier(.22,.8,.2,1)' })); busyX = false; };
+        const out = [img, word].map(el => el.animate([{ opacity: 1, transform: getComputedStyle(el).transform }, { opacity: 0, transform: el === img ? `translate(${-40 * dir}px, 10px) rotate(-14deg) scale(.96)` : `translateX(${-60 * dir}px)` }], { duration: 220, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' }));
+        out[0].onfinish = () => { paint(); out.forEach(a => a.cancel()); [img, word].forEach(el => el.animate([{ opacity: 0, transform: el === img ? `translate(${40 * dir}px, 20px) rotate(-6deg) scale(.96)` : `translateX(${60 * dir}px)` }, { opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.22,.8,.2,1)' })); busyX = false; };
       };
-      const restart = () => { clearInterval(timer); if (!reduce() && list.length > 1) timer = setInterval(() => show(cur + 1), 7000); };
+      const restart = () => { clearInterval(timer); if (!reduce() && list.length > 1) timer = setInterval(() => show(cur + 1), 4000); };
       frame.addEventListener('click', e => { const b = e.target.closest('[data-sc]'); if (b) { show(cur + +b.dataset.sc, +b.dataset.sc); restart(); } });
       frame.addEventListener('pointerenter', () => clearInterval(timer)); frame.addEventListener('pointerleave', restart);
       frame.addEventListener('focusin', () => clearInterval(timer));
@@ -219,13 +219,34 @@
       }).join('')}</div>`;
     }
 
-    /* Home shelves: bestsellers, featured, new in stock */
+    /* Home shelves: ranked bestsellers, new-in rail, promotions panel */
     const shSeen = new Set();
     const shUniq = list => list.filter(p => { const k = p.b + '|' + p.n; if (shSeen.has(k)) return false; shSeen.add(k); return true; });
-    const fill = (id, list) => { const r = $('#' + id); if (!r) return; r.innerHTML = list.slice(0, 12).map(p => FN.card(p, { rv: false })).join(''); FN.rail && FN.rail(r.closest('[data-rail-wrap]')); };
-    fill('rail-best', shUniq(FN.products.filter(p => p.k && p.pop && !p.x).sort((x, y) => x.pop - y.pop)));
-    fill('rail-feat', shUniq(FN.products.filter(p => p.k && p.ni && p.i && !p.x).sort((x, y) => (x.pop || 9999) - (y.pop || 9999) || y.p - x.p)));
-    fill('rail-new', shUniq(FN.products.filter(p => p.k && p.nw && !p.x).sort((x, y) => x.nw - y.nw)));
+    const rankEl = $('#g-rank');
+    if (rankEl) {
+      const top = shUniq(FN.products.filter(p => p.k && p.pop && !p.x && p.i).sort((x, y) => x.pop - y.pop)).slice(0, 7);
+      const e = FN.esc, alt = p => e(p.b + ' ' + p.n);
+      const [one, ...rest] = top;
+      if (one) rankEl.innerHTML = `<article class="rk-one" data-pid="${one.id}">
+          <a class="rk-one-img" href="${FN.url(one)}" data-cursor="Discover"><img src="${FN.img(one, 800)}" alt="${alt(one)}" loading="lazy" width="800" height="800"></a>
+          <div class="rk-one-txt"><span class="rk-n" aria-hidden="true">01</span><span class="rk-lab">Our number one</span><span class="brand">${e(one.b)}</span><h3><a href="${FN.url(one)}">${e(one.n)}</a></h3><span class="meta">${e(FN.meta(one))}</span>${FN.priceHTML(one)}<button type="button" class="pill solid sm" data-add="${one.id}">Add to bag</button></div>
+        </article>
+        <ol class="rk-list" start="2">${rest.map((p, k) => `<li><a href="${FN.url(p)}" data-cursor="Discover"><span class="rk-n sm" aria-hidden="true">${String(k + 2).padStart(2, '0')}</span><span class="rk-th"><img src="${FN.img(p, 300)}" alt="" loading="lazy" width="300" height="300"></span><span class="rk-t"><span class="brand">${e(p.b)}</span><b>${e(p.n)}</b>${FN.priceHTML(p)}</span></a></li>`).join('')}</ol>`;
+    }
+    const newEl = $('#rail-new');
+    if (newEl) { newEl.innerHTML = shUniq(FN.products.filter(p => p.k && p.nw && !p.x).sort((x, y) => x.nw - y.nw)).slice(0, 12).map(p => FN.card(p, { rv: false })).join(''); FN.rail && FN.rail(newEl.closest('[data-rail-wrap]')); }
+    const promoEl = $('#g-promo');
+    if (promoEl) {
+      const all = FN.products.filter(p => p.r && p.k);
+      const off = p => Math.round((1 - p.p / p.r) * 100);
+      const mx = $('#g-promo-max'); if (mx && all.length) mx.textContent = Math.max(...all.map(off));
+      const pick = shUniq(all.filter(p => p.i).sort((x, y) => off(y) - off(x) || (x.pop || 9999) - (y.pop || 9999))).slice(0, 4);
+      promoEl.innerHTML = pick.map(p => `<a class="pm-card" href="${FN.url(p)}" data-cursor="Discover"><span class="pm-off">−${off(p)}%</span><span class="pm-img"><img src="${FN.img(p, 400)}" alt="${FN.esc(p.b + ' ' + p.n)}" loading="lazy" width="400" height="400"></span><span class="brand">${FN.esc(p.b)}</span><b>${FN.esc(p.n)}</b>${FN.priceHTML(p)}</a>`).join('');
+    }
+
+    /* Atelier: three bottles for the quiz card */
+    const stage = $('#at-stage');
+    if (stage) stage.innerHTML = FN.products.filter(p => p.k && p.pop && !p.x && p.i).sort((x, y) => x.pop - y.pop).slice(7, 10).map((p, k) => `<span class="at-b at-b${k + 1}"><img src="${FN.img(p, 400)}" alt="" loading="lazy" width="400" height="400"></span>`).join('');
 
     /* Tabbed shelves */
     const shelves = {
