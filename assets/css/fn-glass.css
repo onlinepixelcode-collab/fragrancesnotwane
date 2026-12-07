@@ -1787,3 +1787,19 @@ html .pill:hover *, html .pd-add:hover *, html .head .bag-btn:hover * { color: i
 @media (max-width: 1100px) { .g-rank { grid-template-columns: 1fr; } .rk-one { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); align-items: center; } .rk-one-img { aspect-ratio: 1; } }
 @media (max-width: 640px) { .rk-one { grid-template-columns: 1fr; } .rk-list { grid-template-columns: 1fr 1fr; gap: 10px; } .rk-list a { padding: 8px 8px 12px; border-radius: 18px; } .rk-n.sm { font-size: 1.8rem; top: 10px; left: 12px; } .rk-t b { font-size: .92rem; } }
 @media (prefers-reduced-motion: reduce) { .rk-th img { transition: none; } }
+
+/* Top 5 on desktop: the whole block fits one screen */
+@media (min-width: 1101px) {
+  .g-rank { height: clamp(460px, calc(100svh - var(--head-h) - 190px), 660px); grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  .rk-one { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center; align-content: stretch; height: 100%; min-height: 0; }
+  .rk-one-img { aspect-ratio: auto; height: 100%; min-height: 0; }
+  .rk-one-txt h3 { font-size: clamp(1.5rem, 2.2vw, 2.1rem); }
+  .rk-n { font-size: clamp(3.4rem, 5.5vw, 5.4rem); }
+  .rk-list { grid-template-rows: 1fr 1fr; height: 100%; min-height: 0; }
+  .rk-list li { min-height: 0; }
+  .rk-list a { min-height: 0; gap: 8px; padding: 10px 10px 12px; }
+  .rk-th { aspect-ratio: auto; flex: 1 1 auto; min-height: 0; height: auto; }
+  .rk-t b { font-size: 1rem; -webkit-line-clamp: 1; }
+  .rk-n.sm { font-size: clamp(1.8rem, 2.4vw, 2.4rem); top: 12px; left: 14px; }
+}
+@media (min-width: 1101px) { .g-rank { height: clamp(440px, calc(100svh - 360px), 640px); } }
