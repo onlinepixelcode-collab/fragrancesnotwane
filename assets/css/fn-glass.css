@@ -2040,3 +2040,23 @@ body:has(.b-prem) .head-bar { background: rgba(255, 255, 255, .9) !important; } 
 /* keep menu labels on one line on smaller laptops and tablets in landscape */
 .head-nav a, .head-nav button { white-space: nowrap; }
 @media (min-width: 901px) and (max-width: 1180px) { .head-nav { gap: 2px; } .head-nav a, .head-nav button { padding-inline: 9px; font-size: 12.5px; } }
+
+/* ===== Bag panel on tablet / PC: solid, and scrolls as one piece so items are never squeezed on short windows ===== */
+@media (min-width: 641px) {
+  .drawer:not(.shop-aside) { display: flex; flex-direction: column; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
+    background: color-mix(in srgb, var(--bg) 96%, transparent) !important; -webkit-backdrop-filter: blur(30px) saturate(1.3); backdrop-filter: blur(30px) saturate(1.3);
+    box-shadow: 0 40px 100px -30px rgba(60, 20, 26, .45), inset 0 1px 0 rgba(255, 255, 255, .6); }
+  .drawer:not(.shop-aside) > .drawer-h { position: sticky; top: 0; z-index: 2; background: color-mix(in srgb, var(--bg) 92%, transparent); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+  .drawer:not(.shop-aside) > .drawer-b { flex: 1 0 auto; overflow: visible; display: grid; gap: 10px; align-content: start; padding: 16px 20px; }
+  .drawer:not(.shop-aside) > .drawer-f { flex: none; }
+  #cart-body .line-item { grid-template-columns: 84px minmax(0, 1fr) auto; gap: 14px; padding: 12px; border: 1px solid var(--line); border-radius: 18px; background: color-mix(in srgb, var(--card, #fff) 70%, transparent); }
+  #cart-body .line-item .ph { width: 84px; height: 96px; border-radius: 14px; background: radial-gradient(70% 70% at 50% 45%, #fff 50%, #F6EBE6 100%); }
+  #cart-body .line-item .ph img { padding: 6px; }
+  #cart-body .line-item .price { align-self: start; padding-top: 18px; font-weight: 600; }
+}
+
+/* Bag page: two columns only when there is room; summary sticks only on tall screens (never scrolls inside itself) */
+@media (min-width: 961px) and (max-width: 1139px) { .cart-grid { grid-template-columns: minmax(0, 1fr) !important; } }
+@media (min-width: 961px) { .cart-sum { max-height: none; overflow: visible; } }
+@media (max-height: 819px) { .cart-sum { position: relative !important; top: 0 !important; } }
+@media (min-width: 641px) and (max-width: 1139px) { .cart-sum { max-width: 640px; } }
