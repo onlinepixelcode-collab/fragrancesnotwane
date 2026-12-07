@@ -178,7 +178,7 @@
 
   /* Collection banner: mood photo, a shelf of real bottles from the collection, quick links between collections */
   const MOOD = { store: 'stone', her: 'velvetRed', him: 'velvetBrown', unisex: 'satinTeal', new: 'jasmine', bestsellers: 'velvetBrown', niche: 'rock', sale: 'velvetRed', gifts: 'smoke' };
-  const JUMP = [['store', 'store.html', 'All'], ['her', 'her.html', 'For Her'], ['him', 'him.html', 'For Him'], ['unisex', 'unisex.html', 'Unisex'], ['niche', 'niche.html', 'Niche'], ['new', 'new.html', 'New'], ['gifts', 'gifts.html', 'Gifts'], ['sale', 'sale.html', 'Sale']];
+  const JUMP = [['store', 'store.html', 'All'], ['her', 'her.html', 'For Her'], ['him', 'him.html', 'For Him'], ['unisex', 'unisex.html', 'Unisex'], ['niche', 'niche.html', 'Niche'], ['new', 'new.html', 'New'], ['sale', 'sale.html', 'Promotions']];
   function banner(key, C, all) {
     const hero = $('#c-hero'); if (!hero || !FN.moodUrl) return;
     hero.classList.add('c-hero2');
