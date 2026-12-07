@@ -122,7 +122,7 @@
 
   /* ================= SCENT STUDIO ================= */
   const BOX = [['ivory', 'Ivory', '#F3ECE3'], ['onyx', 'Onyx', '#1B1716'], ['rose', 'Rose gold', '#C98B85']];
-  const RIB = [['rose', 'Rose', '#D49A85'], ['champagne', 'Champagne', '#E9D3BF'], ['black', 'Black satin', '#141111'], ['ivory', 'Ivory', '#F7F1EA']];
+  const RIB = [['rose', 'Rose', '#D9928F'], ['champagne', 'Champagne', '#E9D3BF'], ['black', 'Black satin', '#141111'], ['ivory', 'Ivory', '#F7F1EA']];
   FN.pages.studio = function () {
     // Tabs
     const tabs = $$('[role="tab"]', $('#st-tabs'));
@@ -269,7 +269,7 @@
     function render() {
       const a = A.a, b = A.b; if (!a || !b) return;
       $('#ll-sa').innerHTML = slot(a, 'A'); $('#ll-sb').innerHTML = slot(b, 'B');
-      const ca = FN.worldColor[a.f] || '#D49A85', cb = FN.worldColor[b.f] || '#7A5532';
+      const ca = FN.worldColor[a.f] || '#D9928F', cb = FN.worldColor[b.f] || '#7A5532';
       $('#ll-vial').style.setProperty('--ca', ca); $('#ll-vial').style.setProperty('--cb', cb);
       const shared = new Set(FN.allNotes(a).map(n => n.toLowerCase()).filter(n => FN.allNotes(b).some(m => m.toLowerCase() === n)));
       const tiers = ['Top', 'Heart', 'Base'];
