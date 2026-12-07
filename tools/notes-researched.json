@@ -1,0 +1,3030 @@
+{
+ "Gucci|Oud Intense|EDP": {
+  "top": [
+   "Frankincense",
+   "Raspberry",
+   "Saffron",
+   "Pear"
+  ],
+  "heart": [
+   "Rose",
+   "Orange blossom",
+   "Musk"
+  ],
+  "base": [
+   "Oud",
+   "Leather",
+   "Patchouli",
+   "Ambergris"
+  ],
+  "family": "woody",
+  "source": "https://www.fragplace.com/fragrances/33261/gucci/intense-oud"
+ },
+ "YSL|Y Le Parfum|Parfum": {
+  "top": [
+   "Grapefruit",
+   "Ginger",
+   "Apple",
+   "Aldehydes"
+  ],
+  "heart": [
+   "Lavender",
+   "Sage",
+   "Geranium"
+  ],
+  "base": [
+   "Tonka bean",
+   "Frankincense",
+   "Cedarwood",
+   "Patchouli"
+  ],
+  "family": "woody",
+  "source": "https://www.fragplace.com/fragrances/46068/yves-saint-laurent/y-le-parfum"
+ },
+ "Carolina Herrera|212 NYC Original|EDT": {
+  "top": [
+   "Green notes",
+   "Grapefruit",
+   "Bergamot",
+   "Lavender",
+   "Petitgrain"
+  ],
+  "heart": [
+   "Ginger",
+   "Gardenia",
+   "Violet",
+   "Sage"
+  ],
+  "base": [
+   "Incense",
+   "Sandalwood",
+   "Guaiac wood",
+   "Vetiver",
+   "Musk"
+  ],
+  "family": "woody",
+  "source": "https://www.fragplace.com/fragrances/25068/carolina-herrera/212-men"
+ },
+ "YSL|Libre Intense|EDP": {
+  "top": [
+   "Lavender",
+   "Mandarin orange",
+   "Bergamot"
+  ],
+  "heart": [
+   "Orchid",
+   "Lavender",
+   "Jasmine",
+   "Orange blossom"
+  ],
+  "base": [
+   "Vanilla",
+   "Tonka bean",
+   "Ambergris",
+   "Vetiver"
+  ],
+  "family": "amber",
+  "source": "https://www.fragplace.com/fragrances/17020/yves-saint-laurent/libre-intense"
+ },
+ "Abercrombie & Fitch|Authentic Woman|EDP": {
+  "top": [
+   "Pear",
+   "Red currant",
+   "Mandarin orange"
+  ],
+  "heart": [
+   "Magnolia",
+   "Lily of the valley",
+   "Nectarine"
+  ],
+  "base": [
+   "Ambrette",
+   "Sandalwood",
+   "Cedarwood"
+  ],
+  "family": "fresh",
+  "source": "https://www.fragplace.com/fragrances/9429/abercrombie-fitch/authentic-woman"
+ },
+ "Giorgio Armani|My Way Intense|EDP": {
+  "top": [
+   "Bitter orange",
+   "Orange blossom"
+  ],
+  "heart": [
+   "Tuberose"
+  ],
+  "base": [
+   "Vanilla",
+   "Sandalwood"
+  ],
+  "family": "floral",
+  "source": "https://www.fragplace.com/fragrances/252/giorgio-armani/my-way-intense"
+ },
+ "Versace|Dylan Blue Pour Femme|EDP": {
+  "top": [
+   "Black currant",
+   "Apple",
+   "Clover",
+   "Forget-me-not",
+   "Shiso"
+  ],
+  "heart": [
+   "Peach",
+   "Rose",
+   "Jasmine",
+   "Rose hip"
+  ],
+  "base": [
+   "Musk",
+   "Patchouli",
+   "Styrax",
+   "Woody notes"
+  ],
+  "family": "floral",
+  "source": "https://www.fragplace.com/fragrances/4155/versace/versace-pour-femme-dylan-blue"
+ },
+ "Dolce & Gabbana|Light Blue Intense|EDP": {
+  "top": [
+   "Grapefruit",
+   "Mandarin orange"
+  ],
+  "heart": [
+   "Sea water",
+   "Juniper"
+  ],
+  "base": [
+   "Amberwood",
+   "Musk"
+  ],
+  "family": "aquatic",
+  "source": "https://www.fragplace.com/fragrances/1245/dolcegabbana/light-blue-eau-intense-pour-homme"
+ },
+ "Chanel|Bleu De Chanel Parfum|Parfum": {
+  "top": [
+   "Lemon zest",
+   "Bergamot",
+   "Mint",
+   "Artemisia"
+  ],
+  "heart": [
+   "Lavender",
+   "Pineapple",
+   "Geranium",
+   "Green notes"
+  ],
+  "base": [
+   "Sandalwood",
+   "Cedarwood",
+   "Tonka bean",
+   "Amberwood",
+   "Iso E Super"
+  ],
+  "family": "woody",
+  "source": "https://www.fragplace.com/fragrances/2107/chanel/bleu-de-chanel-parfum"
+ },
+ "Carolina Herrera|212 VIP Black|EDP": {
+  "top": [
+   "Absinthe",
+   "Anise",
+   "Fennel"
+  ],
+  "heart": [
+   "Lavender"
+  ],
+  "base": [
+   "Vanilla",
+   "Musk"
+  ],
+  "family": "spicy",
+  "source": "https://www.fragplace.com/fragrances/28038/carolina-herrera/212-vip-black"
+ },
+ "Mark Des Vince|Homme|EDP": {
+  "top": [
+   "Bergamot",
+   "Lemon",
+   "Mandarin",
+   "Orange blossom"
+  ],
+  "heart": [
+   "Cedar",
+   "Tonka bean",
+   "Ambergris",
+   "Benzoin"
+  ],
+  "base": [
+   "White cedar",
+   "Musk",
+   "Vanilla"
+  ],
+  "family": "amber",
+  "source": "https://blog.vperfumes.com/?p=1092"
+ },
+ "Mark Des Vince|Stranger Edition|EDP": {
+  "top": [
+   "Grapefruit",
+   "Lemon",
+   "Mint",
+   "Pink pepper",
+   "Bergamot"
+  ],
+  "heart": [
+   "Ginger",
+   "Jasmine",
+   "Nutmeg",
+   "Melon"
+  ],
+  "base": [
+   "Incense",
+   "Amber",
+   "Cedar",
+   "Sandalwood",
+   "Patchouli"
+  ],
+  "family": "woody",
+  "source": "https://blog.vperfumes.com/?p=1092"
+ },
+ "Mark Des Vince|Women|EDP": {
+  "top": [
+   "Black currant",
+   "Pear"
+  ],
+  "heart": [
+   "Iris",
+   "Jasmine",
+   "Orange blossom"
+  ],
+  "base": [
+   "Praline",
+   "Vanilla",
+   "Patchouli",
+   "Tonka bean"
+  ],
+  "family": "gourmand",
+  "source": "https://blog.vperfumes.com/?p=1092"
+ },
+ "Mark Des Vince|Fabulous|EDP": {
+  "top": [
+   "Rose",
+   "Honeysuckle",
+   "Tangerine"
+  ],
+  "heart": [
+   "White flowers",
+   "Jasmine",
+   "Tiare flower",
+   "Peony"
+  ],
+  "base": [
+   "Velvet",
+   "Wood",
+   "Musk"
+  ],
+  "family": "floral",
+  "source": "https://blog.vperfumes.com/?p=1092"
+ },
+ "Aramis|Intuition Intense|EDP": {
+  "top": [
+   "Juniper berry",
+   "Black pepper",
+   "Citrus"
+  ],
+  "heart": [
+   "Osmanthus",
+   "Lavender",
+   "Orris"
+  ],
+  "base": [
+   "Vanilla",
+   "Oakwood",
+   "Leather"
+  ],
+  "family": "woody",
+  "source": "https://www.woolworths.co.za/prod/_/A-511783132"
+ },
+ "Aramis|Intuition|EDP": {
+  "top": [
+   "Grapefruit",
+   "Ozone"
+  ],
+  "heart": [
+   "Lavender",
+   "Orris"
+  ],
+  "base": [
+   "Vetiver",
+   "Patchouli",
+   "Leather"
+  ],
+  "family": "woody",
+  "source": "https://www.woolworths.co.za/prod/_/A-510463134"
+ },
+ "Tom Ford|Ombre Leather Reserve|Parfum": {
+  "top": [
+   "Juniper",
+   "Violet leaf"
+  ],
+  "heart": [
+   "Black leather"
+  ],
+  "base": [
+   "Sandalwood",
+   "Pinyon wood",
+   "White moss"
+  ],
+  "family": "leather",
+  "source": "https://www.lookfantastic.com/p/tom-ford-ombre-leather-reserve-100ml/17958378/"
+ },
+ "Montblanc|Explorer Infinite|EDP": {
+  "top": [
+   "Bergamot"
+  ],
+  "heart": [
+   "Patchouli"
+  ],
+  "base": [
+   "Vetiver"
+  ],
+  "family": "woody",
+  "source": "https://www.montblanc.com/en-be/montblanc-explorer-infinite-eau-de-parfum-100ml-MB138801VG.html"
+ },
+ "Lacoste|Lacoste Original Intense|EDP": {
+  "top": [
+   "Raspberry",
+   "Pomegranate milk"
+  ],
+  "heart": [
+   "Jasmine",
+   "Rose petals"
+  ],
+  "base": [
+   "Vanilla",
+   "Tonka bean"
+  ],
+  "family": "floral",
+  "source": "https://escentual.com/products/lacoste-original-pour-femme-intense-eau-de-parfum"
+ },
+ "Jimmy Choo|I Want Choo Jumbo|EDP": {
+  "top": [
+   "Mandarin",
+   "Peach"
+  ],
+  "heart": [
+   "Red spider lily",
+   "Jasmine sambac"
+  ],
+  "base": [
+   "Vanilla",
+   "Benzoin"
+  ],
+  "family": "amber",
+  "source": "https://www.lookfantastic.com/p/jimmy-choo-i-want-choo-eau-de-parfum-100ml/12764796"
+ },
+ "Memo Paris|Honey Dragon|EDP": {
+  "top": [
+   "Bergamot",
+   "Ginger",
+   "Black pepper"
+  ],
+  "heart": [
+   "Incense",
+   "Myrrh",
+   "Cinnamon"
+  ],
+  "base": [
+   "Vanilla",
+   "Amber"
+  ],
+  "family": "amber",
+  "source": "https://www.venbafragrance.com/products/memo-paris-honey-dragon-edp"
+ },
+ "Memo Paris|Darling Point|EDP": {
+  "top": [
+   "Pear",
+   "Apple",
+   "Cinnamon"
+  ],
+  "heart": [
+   "Orange blossom",
+   "Jasmine",
+   "Rose",
+   "Saffron"
+  ],
+  "base": [
+   "Praline",
+   "Cashmere wood",
+   "Moss"
+  ],
+  "family": "gourmand",
+  "source": "https://www.dillards.com/p/memo-paris-darling-point-eau-de-parfum/522504235"
+ },
+ "Memo Paris|Odeon Rosebud|EDP": {
+  "top": [
+   "Pink pepper",
+   "Bergamot",
+   "Apricot"
+  ],
+  "heart": [
+   "Rose",
+   "Peony",
+   "Freesia"
+  ],
+  "base": [
+   "Musk",
+   "Patchouli",
+   "Cashmeran"
+  ],
+  "family": "floral",
+  "source": "https://www.notino.co.uk/memo-paris/odeon-rosebud-eau-de-parfum-unisex/"
+ },
+ "Acqua di Parma|Zafferano|EDP": {
+  "top": [
+   "Mandarin",
+   "Bergamot",
+   "Coriander",
+   "Orange"
+  ],
+  "heart": [
+   "Saffron",
+   "Jasmine sambac",
+   "Rose",
+   "Geranium",
+   "Orange blossom"
+  ],
+  "base": [
+   "Vanilla",
+   "Tonka bean",
+   "Patchouli"
+  ],
+  "family": "amber",
+  "source": "https://www.acquadiparma.com/en/us/zafferano/ZAFFERANOEDP.html"
+ },
+ "Marc Jacobs|Decadence|EDP": {
+  "top": [
+   "Plum",
+   "Saffron",
+   "Iris"
+  ],
+  "heart": [
+   "Bulgarian rose",
+   "Jasmine sambac",
+   "Orris"
+  ],
+  "base": [
+   "Liquid amber",
+   "Vetiver",
+   "Papyrus wood"
+  ],
+  "family": "woody",
+  "source": "https://www.notino.co.uk/marc-jacobs/decadence-eau-de-parfum-for-women/"
+ },
+ "Elizabeth Arden|Eternal Aura|EDP": {
+  "top": [
+   "Pink pepper"
+  ],
+  "heart": [
+   "Magnolia"
+  ],
+  "base": [
+   "Sandalwood"
+  ],
+  "family": "floral",
+  "source": "https://www.ulta.com/p/eternal-aura-eau-de-parfum-pimprod2057715"
+ },
+ "Issey Miyake|Lumiere D’Issey|EDP": {
+  "top": [
+   "Green mandarin"
+  ],
+  "heart": [
+   "Orange blossom"
+  ],
+  "base": [
+   "Pistachio wood",
+   "Sandalwood"
+  ],
+  "family": "floral",
+  "source": "https://us.isseymiyake.com/products/ip45-az866"
+ },
+ "Coach|Pure Platinum|Parfum": {
+  "top": [
+   "Lavender"
+  ],
+  "heart": [
+   "Rum"
+  ],
+  "base": [
+   "Ambroxan"
+  ],
+  "family": "amber",
+  "source": "https://www.sephora.com/product/coach-for-men-pure-platinum-parfum-P522409"
+ },
+ "Dolce & Gabbana|Light Blue Capri in Love|EDP": {
+  "top": [
+   "Jasmine tea"
+  ],
+  "heart": [
+   "Green apple"
+  ],
+  "base": [
+   "Longoza"
+  ],
+  "family": "floral",
+  "source": "https://www.harrods.com/en-gb/p/dolceandgabbana-light-blue-capri-in-love-eau-de-parfum-50ml-000000000007810756"
+ },
+ "Ariana Grande|Love Notes Angels Kiss|EDP": {
+  "top": [
+   "Raspberry",
+   "Coconut",
+   "Rose water"
+  ],
+  "heart": [
+   "Rose",
+   "Musk"
+  ],
+  "base": [
+   "Vanilla",
+   "Blonde woods",
+   "Amber"
+  ],
+  "family": "gourmand",
+  "source": "https://fizzymag.com/articles/ariana-grande-lovenotes-perfume-collection"
+ },
+ "Armaf|Dubai Nights Midnight|EDP": {
+  "top": [
+   "Bergamot",
+   "Citrus"
+  ],
+  "heart": [
+   "Orange blossom"
+  ],
+  "base": [
+   "Amber",
+   "Patchouli"
+  ],
+  "family": "amber",
+  "source": "https://armaf.com/products/dubai-nights-midnight-spr"
+ },
+ "Armaf|Dubai Nights Umbra|EDP": {
+  "top": [
+   "Pink pepper",
+   "Grapefruit",
+   "Ginger",
+   "Mint",
+   "Yuzu"
+  ],
+  "heart": [
+   "Violet leaf",
+   "Aquatic notes"
+  ],
+  "base": [
+   "Guaiac wood",
+   "Cedarwood",
+   "Ambergris"
+  ],
+  "family": "woody",
+  "source": "https://www.notino.co.uk/armaf/dubai-nights-umbra-eau-de-parfum-unisex/"
+ },
+ "Paco Rabanne|1 Million Night Elixir|Parfum": {
+  "top": [
+   "Mandarin",
+   "Bitter orange",
+   "Cardamom"
+  ],
+  "heart": [
+   "Maple syrup",
+   "Cinnamon",
+   "Lavandin"
+  ],
+  "base": [
+   "Amber",
+   "Patchouli",
+   "Rum"
+  ],
+  "family": "amber",
+  "source": "https://www.lookfantastic.com/p/rabanne-1-million-night-elixir-parfum-elixir-100-ml/17694618/"
+ },
+ "Jimmy Choo|Man Parfum|Parfum": {
+  "top": [
+   "Bergamot",
+   "Apple",
+   "Black pepper"
+  ],
+  "heart": [
+   "Lavender",
+   "Orange blossom",
+   "Artemisia"
+  ],
+  "base": [
+   "Amber",
+   "Benzoin",
+   "Patchouli"
+  ],
+  "family": "amber",
+  "source": "https://www.lookfantastic.com/p/jimmy-choo-man-parfum-eau-de-parfum-100ml/17622425/"
+ },
+ "Jean Paul Gaultier|Scandal Elixir|Parfum": {
+  "top": [
+   "Blackberry"
+  ],
+  "heart": [
+   "Iris"
+  ],
+  "base": [
+   "Patchouli"
+  ],
+  "family": "amber",
+  "source": "https://www.sephora.co.uk/p/jean-paul-gaultier-scandal-elixir-parfum"
+ },
+ "Jean Paul Gaultier|Divine Couture|EDP": {
+  "top": [
+   "Raspberry"
+  ],
+  "heart": [
+   "Meringue"
+  ],
+  "base": [
+   "Benzoin"
+  ],
+  "family": "gourmand",
+  "source": "https://www.jeanpaulgaultier.com/uk/en/p/range-gaultier-divine/gaultier-divine-couture-eau-de-parfum-000000000065227950"
+ },
+ "Jean Paul Gaultier|Le Male in Blue|EDP": {
+  "top": [
+   "Anise"
+  ],
+  "heart": [
+   "Lavender"
+  ],
+  "base": [
+   "Benzoin"
+  ],
+  "family": "amber",
+  "source": "https://www.jeanpaulgaultier.com/us/en_US/p/range-le-male/le-male-in-blue-eau-de-parfum-000000000065227873_BASE"
+ },
+ "Paco Rabanne|Phantom In Red|Elixir": {
+  "top": [
+   "Bergamot",
+   "Plum liqueur",
+   "Saffron"
+  ],
+  "heart": [
+   "Lavender",
+   "Clary sage",
+   "Orange blossom"
+  ],
+  "base": [
+   "Tobacco",
+   "Benzoin",
+   "Oud"
+  ],
+  "family": "amber",
+  "source": "https://www.ulta.com/p/phantom-in-red-parfum-elixir-pimprod2056975"
+ },
+ "Paco Rabanne|Olympea Elixir|Parfum": {
+  "top": [
+   "Pineapple"
+  ],
+  "heart": [
+   "Jasmine"
+  ],
+  "base": [
+   "Monoi"
+  ],
+  "family": "floral",
+  "source": "https://www.lookfantastic.com/p/rabanne-olympea-elixir-eau-de-parfum-intense-80ml/17694649/"
+ },
+ "Givenchy|Gentleman Society Sport|EDP": {
+  "top": [
+   "Lemon",
+   "Lavender",
+   "Clary sage",
+   "Petitgrain"
+  ],
+  "heart": [
+   "Narcissus",
+   "Iris",
+   "Vetiver"
+  ],
+  "base": [
+   "Cedarwood",
+   "Patchouli",
+   "Amberwood",
+   "Musk",
+   "Vanilla"
+  ],
+  "family": "woody",
+  "source": "https://www.givenchybeauty.com/gb/p/gentleman-society-sport-F10100346.html"
+ },
+ "Michael Kors|Pour Femme Absolu|EDP": {
+  "top": [
+   "Mandarin",
+   "Pear",
+   "Pink pepper"
+  ],
+  "heart": [
+   "Damask rose",
+   "Vetiver"
+  ],
+  "base": [
+   "Vanilla",
+   "Tonka bean",
+   "Benzoin"
+  ],
+  "family": "amber",
+  "source": "https://www.brownthomas.com/beauty/fragrance/women/pour-femme-absolu-edp/2001231408.html"
+ },
+ "Dolce & Gabbana|Your Devotion Intense|EDP": {
+  "top": [
+   "Melon"
+  ],
+  "heart": [
+   "Orange blossom"
+  ],
+  "base": [
+   "Milk",
+   "Vanilla"
+  ],
+  "family": "gourmand",
+  "source": "https://www.lookfantastic.com/p/dolce-gabbana-your-devotion-eau-de-parfum-intense-100ml/17993047/"
+ },
+ "Emporio Armani|Stronger with You Spices|EDP": {
+  "top": [
+   "Black pepper",
+   "Citrus"
+  ],
+  "heart": [
+   "Saffron",
+   "Lavender"
+  ],
+  "base": [
+   "Bourbon vanilla"
+  ],
+  "family": "spicy",
+  "source": "https://www.lookfantastic.com/p/emporio-armani-stronger-with-you-spices-eau-de-parfum-100ml/17683987/"
+ },
+ "Lancôme|La Vie Est Belle Elixir Very Cherry|Elixir": {
+  "top": [
+   "Black cherry"
+  ],
+  "heart": [
+   "Violet leaf"
+  ],
+  "base": [
+   "Oud",
+   "Cocoa butter",
+   "Vanilla"
+  ],
+  "family": "gourmand",
+  "source": "https://www.theperfumeshop.com/lancome/la-vie-est-belle-very-cherry/eau-de-parfum-spray/p/41650EDPJU"
+ },
+ "Lancôme|La Vie Est Belle Elixir|Elixir": {
+  "top": [
+   "Raspberry",
+   "Bergamot"
+  ],
+  "heart": [
+   "Violet leaf",
+   "Rose"
+  ],
+  "base": [
+   "Cocoa butter",
+   "Cedarwood",
+   "Leather"
+  ],
+  "family": "gourmand",
+  "source": "https://www.lancome.co.uk/outlet/la-vie-est-belle-l-elixir/3614274169706.html"
+ },
+ "Armaf|Odyssey Soda Pop|EDP": {
+  "top": [
+   "Cola",
+   "Citrus",
+   "Ginger",
+   "Lavender",
+   "Mint"
+  ],
+  "heart": [
+   "Black tea",
+   "Cinnamon",
+   "Nutmeg",
+   "Neroli"
+  ],
+  "base": [
+   "Tonka bean",
+   "Vanilla",
+   "Amberwood",
+   "White musk",
+   "Patchouli"
+  ],
+  "family": "gourmand",
+  "source": "https://www.parfumo.com/Perfumes/Armaf/odyssey-soda-pop"
+ },
+ "Armaf|Odyssey Li’Chi Lush|EDP": {
+  "top": [
+   "Lychee",
+   "Mandarin",
+   "Peach",
+   "Raspberry"
+  ],
+  "heart": [
+   "Peony",
+   "Rose",
+   "Ylang-ylang",
+   "Jasmine",
+   "Orange blossom"
+  ],
+  "base": [
+   "Vanilla",
+   "Caramel",
+   "Sandalwood",
+   "Musk",
+   "Amber"
+  ],
+  "family": "floral",
+  "source": "https://www.notino.co.uk/armaf/odyssey-lichi-lush-eau-de-parfum-unisex/"
+ },
+ "Armaf|Odyssey Revolution|EDP": {
+  "top": [
+   "Pineapple",
+   "Blackcurrant",
+   "Blood orange",
+   "Sage"
+  ],
+  "heart": [
+   "Praline",
+   "Vanilla",
+   "Plum",
+   "Cardamom"
+  ],
+  "base": [
+   "Patchouli",
+   "Tonka bean"
+  ],
+  "family": "gourmand",
+  "source": "https://www.ferwer.com/armaf-odyssey-revolution-eau-de-parfum-unisex"
+ },
+ "Armaf|Odyssey Eau de Montagne|EDP": {
+  "top": [
+   "Almond",
+   "Spices",
+   "Lactonic notes"
+  ],
+  "heart": [
+   "White flowers"
+  ],
+  "base": [
+   "Vanilla",
+   "Cacao",
+   "Sandalwood",
+   "Musk"
+  ],
+  "family": "gourmand",
+  "source": "https://lyko.com/en/armaf/armaf-odyssey-eau-de-montagne-edp-100-ml"
+ },
+ "Armaf|Odyssey Pink Pop|EDP": {
+  "top": [
+   "Strawberry",
+   "Raspberry",
+   "Peach",
+   "Pineapple",
+   "Mandarin"
+  ],
+  "heart": [
+   "Orange blossom",
+   "Magnolia",
+   "Jasmine",
+   "Rose",
+   "Coconut"
+  ],
+  "base": [
+   "Vanilla",
+   "Musk",
+   "Sandalwood",
+   "Amber"
+  ],
+  "family": "floral",
+  "source": "https://www.notino.co.uk/armaf/odyssey-pink-pop-eau-de-parfum-for-women/"
+ },
+ "Armaf|Infusion|EDP": {
+  "top": [
+   "Bergamot",
+   "Mandarin",
+   "Pink pepper"
+  ],
+  "heart": [
+   "Lily of the valley",
+   "Peony",
+   "Black tea",
+   "Spices"
+  ],
+  "base": [
+   "Cedarwood",
+   "Maté"
+  ],
+  "family": "fresh",
+  "source": "https://www.ferwer.com/infusion-eau-de-parfum-unisex"
+ },
+ "Armaf Club de Nuit|Overdose Intense|Extrait": {
+  "top": [
+   "Pineapple",
+   "Bergamot",
+   "Tangerine",
+   "Blue crystal accord"
+  ],
+  "heart": [
+   "Plum",
+   "Vanilla flower",
+   "Oakmoss"
+  ],
+  "base": [
+   "Patchouli",
+   "Amber",
+   "Tonka bean",
+   "White powder"
+  ],
+  "family": "amber",
+  "source": "https://www.fridaycharm.com/collections/summer-fragrances-for-men/products/armaf-club-de-nuit-intense-overdose-extrait-de-parfum-for-men"
+ },
+ "YSL|Myslf Intense|EDT": {
+  "top": [
+   "Bergamot"
+  ],
+  "heart": [
+   "Orange blossom",
+   "Woods"
+  ],
+  "base": [
+   "White musk"
+  ],
+  "family": "woody",
+  "source": "https://escentual.com/products/yves-saint-laurent-myslf-intense-eau-de-toilette"
+ },
+ "Giorgio Armani|Si Refill|EDP": {
+  "top": [
+   "Blackcurrant"
+  ],
+  "heart": [
+   "Rose",
+   "Freesia"
+  ],
+  "base": [
+   "Patchouli",
+   "Oakmoss"
+  ],
+  "family": "floral",
+  "source": "https://www.lookfantastic.com/p/armani-si-eau-de-parfum-100ml/11210490"
+ },
+ "Viktor & Rolf|Flowerbomb Extreme Intense|EDP": {
+  "top": [
+   "Raspberry",
+   "Bergamot",
+   "Tea"
+  ],
+  "heart": [
+   "Jasmine",
+   "Rose",
+   "Freesia",
+   "Orange blossom"
+  ],
+  "base": [
+   "Vanilla",
+   "Patchouli"
+  ],
+  "family": "floral",
+  "source": "https://www.adorebeauty.com.au/p/viktor-rolf/viktor-rolf-flowerbomb-extreme-edp-intense-100-ml.html"
+ },
+ "Khloe Kardashian|Almost Always|EDP": {
+  "top": [
+   "Lavender",
+   "Magnolia"
+  ],
+  "heart": [
+   "Star jasmine",
+   "Orange blossom"
+  ],
+  "base": [
+   "Palo santo",
+   "Woods",
+   "Musk",
+   "Vanilla"
+  ],
+  "family": "floral",
+  "source": "https://www.ulta.com/p/almost-always-eau-de-parfum-pimprod2055748"
+ },
+ "Amouage|Sequence|EDP": {
+  "top": [
+   "Lychee",
+   "Raspberry",
+   "Saffron"
+  ],
+  "heart": [
+   "Rose",
+   "Osmanthus",
+   "Tonka bean"
+  ],
+  "base": [
+   "Oud",
+   "Leather",
+   "Amber woods"
+  ],
+  "family": "leather",
+  "source": "https://www.amouage.com/products/sequence"
+ },
+ "Chloé|Chloe Le Parfum|Parfum": {
+  "top": [
+   "Orange blossom"
+  ],
+  "heart": [
+   "Rose"
+  ],
+  "base": [
+   "Tonka bean",
+   "Vanilla"
+  ],
+  "family": "floral",
+  "source": "https://www.lookfantastic.com/p/chloe-le-parfum-for-women-100ml/17277538/"
+ },
+ "Issey Miyake|L’eau D’Issey Pour Homme Eau Essentielle|EDP": {
+  "top": [
+   "Ginger"
+  ],
+  "heart": [
+   "Nutmeg",
+   "Lavandin"
+  ],
+  "base": [
+   "Guaiac wood"
+  ],
+  "family": "spicy",
+  "source": "https://www.theiconic.com.au/l-eau-d-issey-eau-essentielle-pour-homme-edp-75ml-2907579.html"
+ },
+ "Issey Miyake|L’eau D’Issey Pour Femme Eau Essentielle|EDP": {
+  "top": [
+   "Pear",
+   "Bergamot"
+  ],
+  "heart": [
+   "Jasmine",
+   "Orange blossom"
+  ],
+  "base": [
+   "Cedarwood",
+   "Musk"
+  ],
+  "family": "floral",
+  "source": "https://www.isseymiyakeparfums.com/en/issey-miyake-l-eau-d-issey-eau-essentielle-eau-de-parfum-EI_ESSENTIELLE.html"
+ },
+ "Issey Miyake|Le Sel D’Issey|Parfum": {
+  "top": [
+   "Salt accord",
+   "Saffron"
+  ],
+  "heart": [
+   "Seaweed",
+   "Woody notes"
+  ],
+  "base": [
+   "Amber",
+   "Oakmoss"
+  ],
+  "family": "woody",
+  "source": "https://escentual.com/products/issey-miyake-le-sel-dissey-parfum"
+ },
+ "Coach|Cherry|Parfum": {
+  "top": [
+   "Cherry",
+   "Mandarin",
+   "Pink pepper"
+  ],
+  "heart": [
+   "Jasmine sambac",
+   "Magnolia",
+   "Rose"
+  ],
+  "base": [
+   "Patchouli",
+   "Tonka bean",
+   "Ambroxan"
+  ],
+  "family": "floral",
+  "source": "https://escentual.com/products/coach-cherry-parfum"
+ },
+ "Xerjoff|Automobili Lamborghini Avanguardia|Parfum": {
+  "top": [
+   "Mandarin",
+   "Davana",
+   "Cherry"
+  ],
+  "heart": [
+   "Violet",
+   "Geranium",
+   "Patchouli"
+  ],
+  "base": [
+   "Tonka bean",
+   "Styrax",
+   "Olibanum"
+  ],
+  "family": "woody",
+  "source": "https://www.xerjoff.com/products/avanguardia-eau-de-parfum"
+ },
+ "Xerjoff|Automobili Lamborghini Perseveranza|Parfum": {
+  "top": [
+   "Ginger",
+   "Cedrat",
+   "Pimento berry"
+  ],
+  "heart": [
+   "Clove",
+   "Vetiver",
+   "Elemi"
+  ],
+  "base": [
+   "Tonka bean",
+   "Styrax",
+   "Cistus"
+  ],
+  "family": "spicy",
+  "source": "https://www.xerjoff.com/products/perseveranza-eau-de-parfum"
+ },
+ "Xerjoff|Automobili Lamborghini Fierezza|Parfum": {
+  "top": [
+   "Pink pepper",
+   "Sichuan pepper",
+   "Davana",
+   "Incense"
+  ],
+  "heart": [
+   "Geranium",
+   "Marine notes",
+   "Ambrette",
+   "Frangipani"
+  ],
+  "base": [
+   "Amber",
+   "Myrrh",
+   "Suede"
+  ],
+  "family": "spicy",
+  "source": "https://www.libertineparfumerie.com.au/products/xerjoff-lamborghini-fierezza"
+ },
+ "Bvlgari|Bvlgari Pour Homme|EDP": {
+  "top": [
+   "Darjeeling tea",
+   "Ginger"
+  ],
+  "heart": [
+   "Ceylon tea",
+   "Guaiac wood"
+  ],
+  "base": [
+   "Ambrette seed",
+   "White musk"
+  ],
+  "family": "woody",
+  "source": "https://www.lookfantastic.com/p/bvlgari-pour-homme-eau-de-parfum-100ml/15007037"
+ },
+ "Issey Miyake|Issey Miyake Pour Homme|EDP": {
+  "top": [
+   "Sichuan pepper"
+  ],
+  "heart": [
+   "Fir balsam"
+  ],
+  "base": [
+   "Cedarwood"
+  ],
+  "family": "woody",
+  "source": "https://www.lookfantastic.com/p/issey-miyake-l-eau-d-issey-pour-homme-eau-de-parfum-75ml/15979877"
+ },
+ "Dolce & Gabbana|K Elixir|Elixir": {
+  "top": [
+   "Incense"
+  ],
+  "heart": [
+   "Labdanum"
+  ],
+  "base": [
+   "Guaiac wood"
+  ],
+  "family": "amber",
+  "source": "https://www.theperfumeshop.com/dolce-gabbana/k-elixir/eau-de-parfum-spray/p/76630EDPJU"
+ },
+ "Coach|Gold|Parfum": {
+  "top": [
+   "Pink pepper",
+   "Apple",
+   "Bergamot"
+  ],
+  "heart": [
+   "Almond blossom",
+   "Rose water",
+   "Petalia"
+  ],
+  "base": [
+   "Vanilla",
+   "Ambrofix",
+   "Cedarwood"
+  ],
+  "family": "amber",
+  "source": "https://www.zalora.com.ph/blog/beauty/introducing-coach-gold/"
+ },
+ "Dolce & Gabbana|My Devotion Intense|EDP": {
+  "top": [
+   "Pear blossom",
+   "Blackcurrant"
+  ],
+  "heart": [
+   "Peony"
+  ],
+  "base": [
+   "Vanilla"
+  ],
+  "family": "gourmand",
+  "source": "https://www.tendance-parfums.com/en/my-devotion-eau-de-parfum-intense-dolce-gabbana.html"
+ },
+ "Dolce & Gabbana|Q Elixir|Elixir": {
+  "top": [
+   "Cherry"
+  ],
+  "heart": [
+   "Queen of the night"
+  ],
+  "base": [
+   "Oakmoss"
+  ],
+  "family": "floral",
+  "source": "https://www.harrods.com/en-ca/p/dolceandgabbana-q-elixir-50ml-000000000007940441"
+ },
+ "Acqua di Parma|Buongiorno|EDP": {
+  "top": [
+   "Lemon",
+   "Spearmint",
+   "Rosemary",
+   "Basil",
+   "Petitgrain"
+  ],
+  "heart": [
+   "Lavandin",
+   "Mandarin leaves"
+  ],
+  "base": [
+   "Cedar leaves",
+   "Amber",
+   "White musk"
+  ],
+  "family": "fresh",
+  "source": "https://www.acquadiparma.com/default/en/buongiorno/BUONGIORNOEDP.html"
+ },
+ "Diesel|Only Desire|EDP": {
+  "top": [
+   "Bergamot",
+   "Aldehydes",
+   "Pear",
+   "Banana"
+  ],
+  "heart": [
+   "Cumin",
+   "Vanilla orchid",
+   "Jasmine",
+   "Rum"
+  ],
+  "base": [
+   "Vanilla",
+   "Praline",
+   "Amber woods"
+  ],
+  "family": "gourmand",
+  "source": "https://diesel.com/en-us/only-desire/diesel-only-desire-edp-80ml-lf794400-red/PL073000PRO01.html"
+ },
+ "Carolina Herrera|Very Good Girl Elixir|Elixir": {
+  "top": [
+   "Black cherry",
+   "Bitter almond"
+  ],
+  "heart": [
+   "Rose",
+   "Tuberose"
+  ],
+  "base": [
+   "Vanilla",
+   "Cocoa"
+  ],
+  "family": "gourmand",
+  "source": "https://www.carolinaherrera.com/ww/it/p-fragrance/very-good-girl-elixir"
+ },
+ "Versace|Dylan Blush Pink|EDP": {
+  "top": [
+   "Bergamot",
+   "Strawberry",
+   "Apple",
+   "Freesia"
+  ],
+  "heart": [
+   "Marshmallow",
+   "Tonka bean",
+   "Orange blossom"
+  ],
+  "base": [
+   "Vanilla",
+   "Musk"
+  ],
+  "family": "gourmand",
+  "source": "https://www.sephora.co.uk/p/Versace-DYLAN-BLUSH-PINK-EDP-100ML"
+ },
+ "Paco Rabanne|1 Million Gold Elixir|Elixir": {
+  "top": [
+   "Mandarin",
+   "Bergamot",
+   "Violet leaf",
+   "Cardamom"
+  ],
+  "heart": [
+   "Vanilla",
+   "Cedarwood",
+   "Benzoin",
+   "Labdanum"
+  ],
+  "base": [
+   "Sandalwood",
+   "Cypriol",
+   "Patchouli"
+  ],
+  "family": "amber",
+  "source": "https://www.ulta.com/p/million-gold-elixir-pimprod2053193"
+ },
+ "Paco Rabanne|Million Gold for Her Parfum|Parfum": {
+  "top": [
+   "Ylang-ylang"
+  ],
+  "heart": [
+   "Jasmine"
+  ],
+  "base": [
+   "Sandalwood"
+  ],
+  "family": "floral",
+  "source": "https://www.arnotts.ie/beauty/fragrance/womens-fragrances/rabanne/million-gold-for-her-parfum/2001232902.html"
+ },
+ "Carolina Herrera|Bad Boy Elixir|Elixir": {
+  "top": [
+   "Sage",
+   "Lavender"
+  ],
+  "heart": [
+   "Leather",
+   "Iris"
+  ],
+  "base": [
+   "Cedarwood",
+   "Olibanum"
+  ],
+  "family": "leather",
+  "source": "https://www.carolinaherrera.com/us/en/editorial/fragrance-bad-boy-elixir"
+ },
+ "Carolina Herrera|212 NYC Parfum|Parfum": {
+  "top": [
+   "Ginger",
+   "Cardamom"
+  ],
+  "heart": [
+   "Lavender",
+   "Violet leaf"
+  ],
+  "base": [
+   "Leathery woods",
+   "Vanilla"
+  ],
+  "family": "spicy",
+  "source": "https://www.carolinaherrera.com/es/en/p-fragrance/212-men-parfum"
+ },
+ "Jean Paul Gaultier|Divine Elixir|Elixir": {
+  "top": [
+   "Salt"
+  ],
+  "heart": [
+   "Tuberose"
+  ],
+  "base": [
+   "Tonka bean"
+  ],
+  "family": "floral",
+  "source": "https://www.jeanpaulgaultier.com/uk/en/p/range-gaultier-divine/gaultier-divine-elixir-parfum-000000000065216982"
+ },
+ "Ted Lapidus|Ted Lapidus L’Homme|EDP": {
+  "top": [
+   "Mandarin",
+   "Cardamom",
+   "Nutmeg"
+  ],
+  "heart": [
+   "Lavender",
+   "Saffron",
+   "Cedar"
+  ],
+  "base": [
+   "Tonka bean",
+   "Gurjun balsam",
+   "Amberwood"
+  ],
+  "family": "woody",
+  "source": "https://scentverdict.com/perfume/ted-lapidus-lhomme-eau-de-parfum"
+ },
+ "Afnan|9PM Night Out|EDP": {
+  "top": [
+   "Dragon fruit",
+   "Bergamot",
+   "Cognac",
+   "Lavender",
+   "Apple"
+  ],
+  "heart": [
+   "Cardamom",
+   "Toffee",
+   "Suede",
+   "Cedar",
+   "Mahonial"
+  ],
+  "base": [
+   "Tonka bean",
+   "Akigalawood",
+   "Ambrofix",
+   "Patchouli"
+  ],
+  "family": "amber",
+  "source": "https://afnan.com/products/9pm-night-out"
+ },
+ "Afnan|Supremacy In Heaven|EDP": {
+  "top": [
+   "Bergamot",
+   "Mandarin"
+  ],
+  "heart": [
+   "Green tea",
+   "Blackcurrant"
+  ],
+  "base": [
+   "Musk",
+   "Sandalwood",
+   "Woody notes"
+  ],
+  "family": "fresh",
+  "source": "https://www.notino.co.uk/afnan/supremacy-in-heaven-eau-de-parfum-unisex/"
+ },
+ "Bentley|Become Zenith|EDP": {
+  "top": [
+   "Violet leaf",
+   "Cardamom",
+   "Cocoa"
+  ],
+  "heart": [
+   "Leather",
+   "Papyrus",
+   "Patchouli"
+  ],
+  "base": [
+   "Vanilla",
+   "Sublimolide",
+   "Ambergris"
+  ],
+  "family": "leather",
+  "source": "https://www.bentleymedia.com/de/newsitem/1743-bentley-fragrances-introduces-become-zenith"
+ },
+ "Armaf Club de Nuit|Bling|EDP": {
+  "top": [
+   "Citrus"
+  ],
+  "heart": [
+   "Floral notes",
+   "Stardust accord"
+  ],
+  "base": [
+   "Velvet woods",
+   "Vanilla"
+  ],
+  "family": "amber",
+  "source": "https://www.parfumo.com/Perfumes/Armaf/club-de-nuit-bling"
+ },
+ "Armaf|Miss Armaf Chic|EDP": {
+  "top": [
+   "Strawberry",
+   "Raspberry",
+   "Pear",
+   "Mandarin",
+   "Bergamot"
+  ],
+  "heart": [
+   "Jasmine",
+   "Peony",
+   "Orange blossom"
+  ],
+  "base": [
+   "Patchouli",
+   "Vanilla",
+   "Musk",
+   "Cedar",
+   "Ambroxan"
+  ],
+  "family": "floral",
+  "source": "https://www.notino.co.uk/armaf/miss-armaf-chic-eau-de-parfum-for-women/"
+ },
+ "Armaf|Miss Armaf Catwalk|EDP": {
+  "top": [
+   "Mandarin",
+   "Orange",
+   "Citrus"
+  ],
+  "heart": [
+   "Peach",
+   "Jasmine",
+   "Lily"
+  ],
+  "base": [
+   "Vanilla",
+   "Musk",
+   "Ambroxan"
+  ],
+  "family": "floral",
+  "source": "https://www.parfumo.com/Perfumes/Armaf/miss-armaf-catwalk"
+ },
+ "Armaf|Island Breeze|EDP": {
+  "top": [
+   "Peach",
+   "Wild berries"
+  ],
+  "heart": [
+   "Rose"
+  ],
+  "base": [
+   "White musk"
+  ],
+  "family": "floral",
+  "source": "https://arabicparfums.com/en/collections/frasco-original/products/island-breeze-armaf"
+ },
+ "Memo Paris|Cap Camarat|EDP": {
+  "top": [
+   "Pink pepper",
+   "Apple",
+   "Fruity notes",
+   "Aquatic notes"
+  ],
+  "heart": [
+   "Ylang-ylang",
+   "Jasmine",
+   "Vanilla"
+  ],
+  "base": [
+   "Sandalwood",
+   "Patchouli",
+   "Labdanum",
+   "Benzoin",
+   "Musk"
+  ],
+  "family": "floral",
+  "source": "https://www.notino.co.uk/memo-paris/cap-camarat-eau-de-parfum-unisex/p-7137973/"
+ },
+ "Giorgio Armani|Acqua di Gio Intense|EDP": {
+  "top": [
+   "Bergamot",
+   "Green apple"
+  ],
+  "heart": [
+   "Clary sage",
+   "Marine notes"
+  ],
+  "base": [
+   "Amber",
+   "Woody notes"
+  ],
+  "family": "aquatic",
+  "source": "https://www.ulta.com/p/acqua-di-gio-eau-de-parfum-intense-pimprod2058393"
+ },
+ "Lacoste|Lacoste Original Aqua|EDP": {
+  "top": [
+   "Clary sage",
+   "Lavender"
+  ],
+  "heart": [
+   "Marine accord",
+   "Caviar"
+  ],
+  "base": [
+   "Vetiver",
+   "Ambery woods"
+  ],
+  "family": "aquatic",
+  "source": "https://www.theperfumeshop.com/lacoste/original-aqua/eau-de-parfum-spray/p/68250EDPJU"
+ },
+ "Emporio Armani|Stronger with You Powerfully|EDP": {
+  "top": [
+   "Cherry",
+   "Mandarin"
+  ],
+  "heart": [
+   "Lavender",
+   "Spices"
+  ],
+  "base": [
+   "Vanilla",
+   "Amberwood",
+   "Chestnut"
+  ],
+  "family": "amber",
+  "source": "https://www.theperfumeshop.com/armani/stronger-with-you-powerfully/eau-de-parfum-spray/p/74840EDPJU"
+ },
+ "Valentino|Uomo Born in Roma Purple Melancholia|EDT": {
+  "top": [
+   "Cardamom"
+  ],
+  "heart": [
+   "Lavender",
+   "Coconut"
+  ],
+  "base": [
+   "Amberwood"
+  ],
+  "family": "woody",
+  "source": "https://escentual.com/products/valentino-uomo-born-in-roma-purple-melancholia-eau-de-toilette"
+ },
+ "Valentino|Born In Roma Purple Melancholia|EDP": {
+  "top": [
+   "Plum"
+  ],
+  "heart": [
+   "Osmanthus",
+   "Jasmine"
+  ],
+  "base": [
+   "Vanilla"
+  ],
+  "family": "floral",
+  "source": "https://www.dillards.com/p/valentino-donna-born-in-roma-purple-melancholia-eau-de-parfum/521543732"
+ },
+ "Azzaro|Forever Wanted Absolu|Parfum": {
+  "top": [
+   "Incense"
+  ],
+  "heart": [
+   "Whisky accord"
+  ],
+  "base": [
+   "Vanilla",
+   "Amberwood"
+  ],
+  "family": "amber",
+  "source": "https://www.justmylook.com/products/azzaro-forever-wanted-absolu-parfum-100ml"
+ },
+ "Diesel|Bad|EDT": {
+  "top": [
+   "Lime",
+   "Lavender",
+   "Cardamom"
+  ],
+  "heart": [
+   "Caviar"
+  ],
+  "base": [
+   "Tobacco",
+   "Orris root",
+   "Woody notes"
+  ],
+  "family": "woody",
+  "source": "https://www.lookfantastic.com/diesel-bad-eau-de-toilette-100ml/12852738.html"
+ },
+ "Viktor & Rolf|Flowerbomb Pretty Peony|EDP": {
+  "top": [
+   "Strawberry",
+   "Bergamot",
+   "Freesia"
+  ],
+  "heart": [
+   "Peony",
+   "Rose",
+   "Jasmine"
+  ],
+  "base": [
+   "Vanilla",
+   "Musk",
+   "Amber"
+  ],
+  "family": "floral",
+  "source": "https://www.dillards.com/p/viktor--rolf-flowerbomb-pretty-peony-eau-de-parfum/521355215"
+ },
+ "Emporio Armani|Power of You|EDP": {
+  "top": [
+   "Passion fruit"
+  ],
+  "heart": [
+   "Frangipani"
+  ],
+  "base": [
+   "Vanilla"
+  ],
+  "family": "floral",
+  "source": "https://www.sephora.co.uk/p/ARMANI-EMPORIO-POWER-OF-YOU-EDP-90ML"
+ },
+ "YSL|Libre Berry Crush|EDP": {
+  "top": [
+   "Mandarin",
+   "Raspberry",
+   "Lavandin"
+  ],
+  "heart": [
+   "Lavender",
+   "Orange blossom",
+   "Coconut"
+  ],
+  "base": [
+   "Vanilla",
+   "Amber",
+   "Musk"
+  ],
+  "family": "floral",
+  "source": "https://www.superdrug.com/fragrance/perfume-for-women/womens-perfume/ysl-libre-berry-crush-edp-intense-30ml/p/861390"
+ },
+ "Giorgio Armani|Si Nude Bloom|EDP": {
+  "top": [
+   "Blackcurrant",
+   "Mandarin"
+  ],
+  "heart": [
+   "May rose"
+  ],
+  "base": [
+   "Patchouli",
+   "Vanilla"
+  ],
+  "family": "floral",
+  "source": "https://escentual.com/products/giorgio-armani-si-nude-bloom-eau-de-parfum"
+ },
+ "Giorgio Armani|My Way Sunny Vanilla|EDP": {
+  "top": [
+   "Pineapple",
+   "Bergamot"
+  ],
+  "heart": [
+   "Tuberose",
+   "Jasmine"
+  ],
+  "base": [
+   "Vanilla",
+   "Musk"
+  ],
+  "family": "floral",
+  "source": "https://www.ulta.com/p/my-way-sunny-vanilla-eau-de-parfum-pimprod2058567"
+ },
+ "Mugler|Angel Blush|EDP": {
+  "top": [
+   "Almond milk"
+  ],
+  "heart": [
+   "Musk"
+  ],
+  "base": [
+   "Sandalwood",
+   "Vanilla"
+  ],
+  "family": "gourmand",
+  "source": "https://www.sephora.co.uk/p/mugler-angel-blush-eau-de-parfum"
+ },
+ "Fragrance Du Bois|Santal Complet|Parfum": {
+  "top": [
+   "Coconut",
+   "Lemon"
+  ],
+  "heart": [
+   "Violet",
+   "Black pepper"
+  ],
+  "base": [
+   "Sandalwood",
+   "Amber",
+   "Musk",
+   "Vanilla"
+  ],
+  "family": "woody",
+  "source": "https://www.brownthomas.com/beauty/fragrance/women/santal-complet-parfum/2001222430.html"
+ },
+ "Fragrance Du Bois|Cavort|Parfum": {
+  "top": [
+   "Saffron",
+   "Davana",
+   "Geranium",
+   "Cinnamon"
+  ],
+  "heart": [
+   "Rose",
+   "Orange blossom",
+   "Ylang-ylang",
+   "Jasmine"
+  ],
+  "base": [
+   "Patchouli",
+   "Labdanum",
+   "Sandalwood",
+   "Incense"
+  ],
+  "family": "amber",
+  "source": "https://www.selfridges.com/GB/en/product/fragrance-du-bois-cavort-parfum-100ml_R03918504/"
+ },
+ "Fragrance Du Bois|Sirene|Parfum": {
+  "top": [
+   "Cherry",
+   "Pepper"
+  ],
+  "heart": [
+   "Oud",
+   "Incense",
+   "Lactonic notes"
+  ],
+  "base": [
+   "Moss",
+   "Benzoin",
+   "Labdanum",
+   "Cypriol"
+  ],
+  "family": "amber",
+  "source": "https://www.brownthomas.com/beauty/fragrance/women/sirene-parfum/2001222434.html"
+ },
+ "Narciso Rodriguez|Santal Musc Intense|EDP": {
+  "top": [
+   "Juniper",
+   "Bergamot",
+   "Clary sage",
+   "Cardamom"
+  ],
+  "heart": [
+   "Musk"
+  ],
+  "base": [
+   "Cedarwood",
+   "Sandalwood"
+  ],
+  "family": "woody",
+  "source": "https://www.narcisorodriguezparfums.com/en/narciso-rodriguez-for-him-musc-santal/for-him-musc-santal.html"
+ },
+ "Elie Saab|Elie Saab L’Homme Intense|EDP": {
+  "top": [
+   "Neroli",
+   "Cardamom"
+  ],
+  "heart": [
+   "Cedarwood",
+   "Clary sage",
+   "Violet leaf"
+  ],
+  "base": [
+   "Leather",
+   "Patchouli"
+  ],
+  "family": "woody",
+  "source": "https://www.theperfumeshop.com/elie-saab/lhomme-intense/eau-de-parfum-spray/p/76590EDPJU"
+ },
+ "Dolce & Gabbana|The One Parfum|Parfum": {
+  "top": [
+   "Black pepper",
+   "Orange"
+  ],
+  "heart": [
+   "Labdanum"
+  ],
+  "base": [
+   "Tobacco"
+  ],
+  "family": "amber",
+  "source": "https://www.sephora.co.uk/p/dolce-gabbana-the-one-for-men-parfum"
+ },
+ "Dolce & Gabbana|The One Intense|EDP": {
+  "top": [
+   "Pink pepper"
+  ],
+  "heart": [
+   "Jasmine"
+  ],
+  "base": [
+   "Vanilla"
+  ],
+  "family": "amber",
+  "source": "https://www.sephora.co.uk/p/dolce-gabbana-the-one-eau-de-parfum-intense"
+ },
+ "Bvlgari|Man Wood Essence Parfum|Parfum": {
+  "top": [
+   "Coriander",
+   "Sichuan pepper"
+  ],
+  "heart": [
+   "Cypress",
+   "Cashmere wood"
+  ],
+  "base": [
+   "Vetiver",
+   "Woody notes"
+  ],
+  "family": "woody",
+  "source": "https://www.dillards.com/p/bvlgari-man-wood-essence-parfum/521619311"
+ },
+ "Zadig & Voltaire|Zadig Intense|EDP": {
+  "top": [
+   "Sesame",
+   "Ginger",
+   "Incense"
+  ],
+  "heart": [
+   "Orange blossom",
+   "Vinyl accord"
+  ],
+  "base": [
+   "Vanilla",
+   "Sandalwood",
+   "Guaiac wood"
+  ],
+  "family": "amber",
+  "source": "https://www.sephora.co.uk/p/zadig-voltaire-zadig-eau-de-parfum-intense"
+ },
+ "Versace|Eau Fraiche Extreme|EDP": {
+  "top": [
+   "Lemon",
+   "Geranium",
+   "Orange blossom"
+  ],
+  "heart": [
+   "Pink pepper",
+   "Clary sage",
+   "Lavender"
+  ],
+  "base": [
+   "Cedarwood",
+   "Ambroxan",
+   "Musk"
+  ],
+  "family": "fresh",
+  "source": "https://www.versace.com/us/en/R501008-R050MLS_RNUL.html"
+ },
+ "Versace|Eros Najim|Parfum": {
+  "top": [
+   "Mandarin",
+   "Clary sage",
+   "Saffron",
+   "Cardamom"
+  ],
+  "heart": [
+   "Oud",
+   "Cedarwood",
+   "Caramel"
+  ],
+  "base": [
+   "Patchouli",
+   "Vetiver",
+   "Benzoin"
+  ],
+  "family": "amber",
+  "source": "https://www.sephora.co.uk/p/versace-eros-najim-parfum-200ml"
+ },
+ "Kenzo|Flower|EDP": {
+  "top": [
+   "Pink pepper",
+   "Blackcurrant"
+  ],
+  "heart": [
+   "Rose",
+   "Violet"
+  ],
+  "base": [
+   "White musk",
+   "Vanilla"
+  ],
+  "family": "floral",
+  "source": "https://www.escentual.com/kenzo/flower/kenzoflower011/"
+ },
+ "Carolina Herrera|Good Girl Jasmine Absolute|EDP": {
+  "top": [
+   "Mandarin",
+   "Blackcurrant"
+  ],
+  "heart": [
+   "Jasmine",
+   "Bitter almond"
+  ],
+  "base": [
+   "Toffee",
+   "Tonka bean",
+   "Benzoin"
+  ],
+  "family": "gourmand",
+  "source": "https://www.carolinaherrera.com/us/en/p-fragrance/goodgirl-jasmine-absolute"
+ },
+ "Roberto Cavalli|Nero Assoluto|EDP": {
+  "top": [
+   "Orchid",
+   "Citrus"
+  ],
+  "heart": [
+   "Vanilla"
+  ],
+  "base": [
+   "Ebony wood",
+   "Woody notes"
+  ],
+  "family": "amber",
+  "source": "https://www.escentual.com/roberto-cavalli/neroassoluto001"
+ },
+ "Mugler|Alien Pulp|EDP": {
+  "top": [
+   "Raspberry"
+  ],
+  "heart": [
+   "Jasmine"
+  ],
+  "base": [
+   "Musk",
+   "Cashmeran"
+  ],
+  "family": "floral",
+  "source": "https://escentual.com/products/mugler-alien-pulp-eau-de-parfum"
+ },
+ "Lancôme|Tresor La Nuit Rouge Drama|EDP": {
+  "top": [
+   "Strawberry"
+  ],
+  "heart": [
+   "Damask rose",
+   "Red rose"
+  ],
+  "base": [
+   "Patchouli"
+  ],
+  "family": "gourmand",
+  "source": "https://www.parfuma.com/en/lancome-la-nuit-tresor-rouge-drama-eau-de-parfum-13-lntrgedramaedp"
+ },
+ "Lancôme|La Vie Est Belle Vanille Nude|EDP": {
+  "top": [
+   "Jasmine"
+  ],
+  "heart": [
+   "Vanilla"
+  ],
+  "base": [
+   "White musk",
+   "Sandalwood"
+  ],
+  "family": "gourmand",
+  "source": "https://www.lancome.co.uk/perfume/women-s-perfume/la-vie-est-belle/la-vie-est-belle-vanille-nude/01120-LAC.html"
+ },
+ "Viktor & Rolf|Spicebomb Metallic Musk|EDP": {
+  "top": [
+   "Black pepper"
+  ],
+  "heart": [
+   "White musk"
+  ],
+  "base": [
+   "Suede"
+  ],
+  "family": "spicy",
+  "source": "https://us.viktor-rolf.com/mens-fragrance/spicebomb-collection/spicebomb-metallic-musk/"
+ },
+ "Armaf|Ombre D’Or|EDP": {
+  "top": [
+   "Lime",
+   "Musk"
+  ],
+  "heart": [
+   "Saffron",
+   "Metallic notes",
+   "Iris",
+   "Rose"
+  ],
+  "base": [
+   "Amber",
+   "Incense",
+   "Woody notes"
+  ],
+  "family": "amber",
+  "source": "https://intenseoud.com/products/ombre-d-or-eau-de-parfum-75ml-2-5oz-by-armaf-timeless-elegance-quiet-sophistication"
+ },
+ "Armaf|Perle D’Or|EDP": {
+  "top": [
+   "Clary sage",
+   "Bergamot",
+   "Pink pepper"
+  ],
+  "heart": [
+   "Orange blossom",
+   "Coconut milk",
+   "Caramel",
+   "Aquatic notes"
+  ],
+  "base": [
+   "White musk",
+   "Vanilla",
+   "Patchouli",
+   "Amber"
+  ],
+  "family": "gourmand",
+  "source": "https://intenseoud.com/products/perle-d-or-eau-de-parfum-75ml-2-5oz-by-armaf-grace-refined-in-every-note"
+ },
+ "Jimmy Choo|I Want Choo With Love|EDP": {
+  "top": [
+   "Raspberry",
+   "Orange blossom",
+   "Mandarin"
+  ],
+  "heart": [
+   "Rose",
+   "Hibiscus",
+   "Freesia"
+  ],
+  "base": [
+   "Vanilla",
+   "Sandalwood",
+   "Musk"
+  ],
+  "family": "floral",
+  "source": "https://www.lookfantastic.com/p/jimmy-choo-i-want-choo-with-love-eau-de-parfum-100ml/16921629/"
+ },
+ "Afnan|Lynked Freedom|EDP": {
+  "top": [
+   "Grapefruit",
+   "Bergamot",
+   "Sage"
+  ],
+  "heart": [
+   "Lavender",
+   "Cardamom",
+   "Juniper berry"
+  ],
+  "base": [
+   "Vetiver",
+   "Caramel"
+  ],
+  "family": "fresh",
+  "source": "https://www.notino.co.uk/afnan/lynked-freedom-eau-de-parfum-for-men/"
+ },
+ "Afnan|Turathi Electric|EDP": {
+  "top": [
+   "Bergamot",
+   "Grapefruit",
+   "Mandarin",
+   "Pear"
+  ],
+  "heart": [
+   "Apple",
+   "Cedarwood",
+   "Orange blossom"
+  ],
+  "base": [
+   "Vanilla",
+   "Amber",
+   "Musk"
+  ],
+  "family": "amber",
+  "source": "https://www.scento.com/perfumes/turathi-electric-afnan"
+ },
+ "Afnan|9PM Elixir|Elixir": {
+  "top": [
+   "Cardamom",
+   "Nutmeg",
+   "Elemi"
+  ],
+  "heart": [
+   "Pimento",
+   "Lavender",
+   "Leather"
+  ],
+  "base": [
+   "Labdanum",
+   "Patchouli",
+   "Vanilla",
+   "Cistus"
+  ],
+  "family": "amber",
+  "source": "https://www.maxaroma.com/fragrance/niche-fragrances/afnan-perfumes-9pm-elixir/pid/39861/2"
+ },
+ "Afnan|Lynked Forever|EDP": {
+  "top": [
+   "Mandarin",
+   "Berries"
+  ],
+  "heart": [
+   "Gardenia",
+   "Tuberose",
+   "Ylang-ylang"
+  ],
+  "base": [
+   "Coconut",
+   "Sandalwood",
+   "Musk"
+  ],
+  "family": "floral",
+  "source": "https://www.scento.com/perfume-database/perfumes/afnan-lynked-forever"
+ },
+ "Afnan|Supremacy Tapis Rouge|EDP": {
+  "top": [
+   "Black cherry",
+   "White peach",
+   "Litchi"
+  ],
+  "heart": [
+   "Plum",
+   "Rose",
+   "Mahonia",
+   "Jasmine"
+  ],
+  "base": [
+   "Cloves",
+   "Vetiver",
+   "Peony"
+  ],
+  "family": "floral",
+  "source": "https://www.notino.co.uk/afnan/supremacy-tapis-rouge-eau-de-parfum-for-women/"
+ },
+ "Afnan|Rare Reef|EDP": {
+  "top": [
+   "Blackcurrant",
+   "Orange",
+   "Citron",
+   "Mint",
+   "Grapefruit"
+  ],
+  "heart": [
+   "Apricot",
+   "Basil",
+   "Rose",
+   "Violet leaf"
+  ],
+  "base": [
+   "Fig",
+   "Dates",
+   "Ambrette",
+   "Amberwood"
+  ],
+  "family": "fresh",
+  "source": "https://pk.afnan.com/products/rare-reef"
+ },
+ "Afnan|Supremacy Noir|EDP": {
+  "top": [
+   "Siberian pine",
+   "Juniper",
+   "Bergamot"
+  ],
+  "heart": [
+   "Leather",
+   "Patchouli",
+   "Labdanum"
+  ],
+  "base": [
+   "Clary sage",
+   "Amber"
+  ],
+  "family": "leather",
+  "source": "https://uae.afnan.com/products/supremacy-noir"
+ },
+ "Afnan|Historic Sahara|EDP": {
+  "top": [
+   "Bergamot",
+   "Cinnamon",
+   "Cardamom"
+  ],
+  "heart": [
+   "Elemi",
+   "Vanilla",
+   "Sugar"
+  ],
+  "base": [
+   "Praline",
+   "Almond",
+   "Tonka bean",
+   "Musk",
+   "Ambroxan"
+  ],
+  "family": "gourmand",
+  "source": "https://www.scento.com/perfumes/historic-sahara-afnan"
+ },
+ "Hugo Boss|Bottled Absolu|Parfum": {
+  "top": [
+   "Leather",
+   "Frankincense"
+  ],
+  "heart": [
+   "Patchouli",
+   "Myrrh"
+  ],
+  "base": [
+   "Cedarwood",
+   "Davana"
+  ],
+  "family": "leather",
+  "source": "https://www.parfumo.com/Perfumes/Hugo_Boss/boss-bottled-absolu"
+ },
+ "Lancôme|Idole Peach N Roses|EDP": {
+  "top": [
+   "Red berries"
+  ],
+  "heart": [
+   "Peach"
+  ],
+  "base": [
+   "Damask rose"
+  ],
+  "family": "floral",
+  "source": "https://www.lancome.co.uk/idole-peach-n-roses.html"
+ },
+ "Jean Paul Gaultier|Divine Le Parfum|Parfum": {
+  "top": [
+   "Salty accord"
+  ],
+  "heart": [
+   "Frangipani",
+   "Lily"
+  ],
+  "base": [
+   "Benzoin"
+  ],
+  "family": "floral",
+  "source": "https://www.ulta.com/p/gaultier-divine-le-parfum-pimprod2050462?sku=2638923"
+ },
+ "Lancôme|La Vie Est Belle Refill|EDP": {
+  "top": [
+   "Blackcurrant",
+   "Pear"
+  ],
+  "heart": [
+   "Iris",
+   "Jasmine sambac",
+   "Orange blossom"
+  ],
+  "base": [
+   "Praline",
+   "Vanilla",
+   "Patchouli",
+   "Tonka bean"
+  ],
+  "family": "gourmand",
+  "source": "https://www.lookfantastic.com/p/lancome-la-vie-est-belle-eau-de-parfum-100ml/11185339/"
+ },
+ "Memo Paris|Odeon|EDP": {
+  "top": [
+   "Rose",
+   "Candied rose"
+  ],
+  "heart": [
+   "Sandalwood",
+   "Cashmeran",
+   "Patchouli"
+  ],
+  "base": [
+   "Tonka bean",
+   "Amber",
+   "Musk"
+  ],
+  "family": "amber",
+  "source": "https://www.dillards.com/p/memo-paris-odeon-eau-de-parfum/522504246"
+ },
+ "Memo Paris|Palais Bourbon|EDP": {
+  "top": [
+   "Black pepper",
+   "Cardamom",
+   "Cinnamon",
+   "Incense",
+   "Geranium"
+  ],
+  "heart": [
+   "Peru balsam",
+   "Benzoin",
+   "Cistus",
+   "Tonka bean",
+   "Vanilla"
+  ],
+  "base": [
+   "Sandalwood",
+   "Patchouli",
+   "Guaiac wood",
+   "Vetiver"
+  ],
+  "family": "amber",
+  "source": "https://us.memoparis.com/products/palais-bourbon-eau-de-parfum"
+ },
+ "Memo Paris|Portobello Road|EDP": {
+  "top": [
+   "Mandarin",
+   "Myrtle",
+   "Green leaves"
+  ],
+  "heart": [
+   "Rose",
+   "Clary sage"
+  ],
+  "base": [
+   "Vetiver",
+   "Patchouli",
+   "Rain accord"
+  ],
+  "family": "woody",
+  "source": "https://www.parfumo.com/Perfumes/memo-paris/portobello-road"
+ },
+ "Dolce & Gabbana|DG VIB3|EDP": {
+  "top": [
+   "Lavender"
+  ],
+  "heart": [
+   "Vanilla"
+  ],
+  "base": [
+   "Amber"
+  ],
+  "family": "amber",
+  "source": "https://www.parfumo.com/Perfumes/Dolce_Gabbana/dgvib3"
+ },
+ "Abercrombie & Fitch|100% Passion|EDT": {
+  "top": [
+   "Mandarin",
+   "Bergamot",
+   "Grapefruit"
+  ],
+  "heart": [
+   "Black pepper",
+   "Apple",
+   "Lavender",
+   "Plum"
+  ],
+  "base": [
+   "Amber",
+   "Tonka bean",
+   "Sandalwood",
+   "Musk"
+  ],
+  "family": "amber",
+  "source": "https://www.parfumdreams.ie/Abercrombie-Fitch/Mens-fragrances/100-Passion-Man/Eau-de-Toilette-Spray/index_137077.aspx"
+ },
+ "Abercrombie & Fitch|100% Passion|EDP": {
+  "top": [
+   "Pear",
+   "Nectarine",
+   "Orange"
+  ],
+  "heart": [
+   "Orange blossom",
+   "Jasmine",
+   "Strawberry"
+  ],
+  "base": [
+   "Amber",
+   "Vanilla",
+   "Labdanum",
+   "Bourbon"
+  ],
+  "family": "amber",
+  "source": "https://www.parfumdreams.ie/Abercrombie-Fitch/Womens-fragrances/100-Passion-Woman/Eau-de-Parfum-Spray/index_137075.aspx"
+ },
+ "Roberto Cavalli|Paradiso Rosa|EDP": {
+  "top": [
+   "Grapefruit",
+   "Pink pepper",
+   "Raspberry",
+   "Bergamot"
+  ],
+  "heart": [
+   "Peony",
+   "Rose water",
+   "Plumeria",
+   "Jasmine"
+  ],
+  "base": [
+   "Musk",
+   "Sandalwood",
+   "Coconut water",
+   "Benzoin"
+  ],
+  "family": "floral",
+  "source": "https://nstperfume.com/2025/06/04/roberto-cavalli-paradiso-rosa-new-fragrance/"
+ },
+ "Memo Paris|Irish Leather|EDP": {
+  "top": [
+   "Juniper berries",
+   "Pink pepper"
+  ],
+  "heart": [
+   "Mate",
+   "Iris",
+   "Green tea"
+  ],
+  "base": [
+   "Leather",
+   "Birch",
+   "Amber",
+   "Tonka bean"
+  ],
+  "family": "leather",
+  "source": "https://www.fragrancex.com/products/memo/irish-leather-perfume"
+ },
+ "Chanel|Chance Eau Fraiche|EDP": {
+  "top": [
+   "Citron"
+  ],
+  "heart": [
+   "Jasmine"
+  ],
+  "base": [
+   "Teak wood"
+  ],
+  "family": "floral",
+  "source": "https://www.chanel.com/us/fragrance/p/136140/chance-eau-fraiche-eau-de-parfum-spray/"
+ },
+ "Mugler|Amen Stellar|EDP": {
+  "top": [
+   "Bergamot",
+   "Lavandin"
+  ],
+  "heart": [
+   "Pistachio"
+  ],
+  "base": [
+   "Woody notes"
+  ],
+  "family": "gourmand",
+  "source": "https://www.mugler.com/fragrance/mens-fragrances/a-men/a-men-stellar-eau-de-parfum/M020604375.html"
+ },
+ "Emporio Armani|Stronger with You Amber|EDP": {
+  "top": [
+   "Lavender"
+  ],
+  "heart": [
+   "Amber"
+  ],
+  "base": [
+   "Vanilla"
+  ],
+  "family": "amber",
+  "source": "https://www.next.co.uk/style/su787064/w73103"
+ },
+ "YSL|Libre, L’eau Nue|Parfum": {
+  "top": [
+   "Green mandarin",
+   "Bergamot"
+  ],
+  "heart": [
+   "Orange blossom"
+  ],
+  "base": [
+   "Lavender"
+  ],
+  "family": "floral",
+  "source": "https://www.sephora.co.uk/p/yves-saint-laurent-libre-l-eau-nue-parfum-de-peau"
+ },
+ "YSL|Myslf L’absolu|Parfum": {
+  "top": [
+   "Bergamot",
+   "Ginger",
+   "Cardamom"
+  ],
+  "heart": [
+   "Orange blossom"
+  ],
+  "base": [
+   "Patchouli"
+  ],
+  "family": "woody",
+  "source": "https://www.sephora.co.uk/p/yves-saint-laurent-myslf-l-absolu-eau-de-parfum"
+ },
+ "Lancôme|Absolue, Oud Bouquet|EDP": {
+  "top": [
+   "Rose"
+  ],
+  "heart": [
+   "Oud"
+  ],
+  "base": [
+   "Praline"
+  ],
+  "family": "woody",
+  "source": "https://bloomingdales.ae/lancome-oud-bouquet-eau-de-parfum-BEA217727086.html"
+ },
+ "Afnan|9PM Pour Femme|EDP": {
+  "top": [
+   "Apple",
+   "Orange",
+   "Raspberry",
+   "Violet"
+  ],
+  "heart": [
+   "Rose",
+   "Peony",
+   "Iris",
+   "Jasmine"
+  ],
+  "base": [
+   "Cypress",
+   "Pine",
+   "Cedar",
+   "Amber"
+  ],
+  "family": "floral",
+  "source": "https://www.perfume.com/afnan/afnan-9pm-pour-femme/women-perfume"
+ },
+ "Afnan|9AM Pour Femme|EDP": {
+  "top": [
+   "Mandarin",
+   "Bergamot",
+   "Grapefruit"
+  ],
+  "heart": [
+   "Blackcurrant",
+   "Raspberry"
+  ],
+  "base": [
+   "Musk",
+   "Amber",
+   "Orange"
+  ],
+  "family": "fresh",
+  "source": "https://www.perfume.com/afnan/afnan-9am-pour-femme/women-perfume"
+ },
+ "Armaf|Yum Yum|EDP": {
+  "top": [
+   "Cherry",
+   "Wild berries",
+   "Bergamot",
+   "Orange"
+  ],
+  "heart": [
+   "Vanilla",
+   "White flowers",
+   "Rose"
+  ],
+  "base": [
+   "Powdery notes",
+   "Amber",
+   "Musk"
+  ],
+  "family": "gourmand",
+  "source": "https://www.notino.co.uk/armaf/yum-yum-eau-de-parfum-for-women/"
+ },
+ "Armaf|Island Bliss|EDP": {
+  "top": [
+   "Wild berries",
+   "Green notes"
+  ],
+  "heart": [
+   "Coconut",
+   "Orange blossom",
+   "Water lily",
+   "Lactones"
+  ],
+  "base": [
+   "Vanilla",
+   "Tonka bean",
+   "Musk"
+  ],
+  "family": "gourmand",
+  "source": "https://www.notino.co.uk/armaf/island-bliss-eau-de-parfum-for-women/"
+ },
+ "Armaf|Odyssey Candee|EDP": {
+  "top": [
+   "Strawberry",
+   "Raspberry",
+   "Peach",
+   "Bergamot",
+   "Geranium"
+  ],
+  "heart": [
+   "Caramel",
+   "Jasmine",
+   "Passionfruit"
+  ],
+  "base": [
+   "Musk",
+   "Patchouli",
+   "Amber"
+  ],
+  "family": "gourmand",
+  "source": "https://www.parfumo.com/Perfumes/Armaf/odyssey-candee"
+ },
+ "Armaf|Odyssey Dubai Chocolat|EDP": {
+  "top": [
+   "Coffee",
+   "Pistachio",
+   "Knafeh",
+   "Praline",
+   "Hazelnut"
+  ],
+  "heart": [
+   "Chocolate",
+   "Vanilla",
+   "Cardamom"
+  ],
+  "base": [
+   "Caramel",
+   "Amberwood",
+   "Tonka bean"
+  ],
+  "family": "gourmand",
+  "source": "https://www.notino.co.uk/armaf/odyssey-dubai-chocolat-eau-de-parfum-unisex/"
+ },
+ "Thameen|Royal Sapphire|EDP": {
+  "top": [
+   "Bergamot",
+   "Mandarin"
+  ],
+  "heart": [
+   "Orange blossom",
+   "Jasmine"
+  ],
+  "base": [
+   "Grey amber",
+   "Patchouli",
+   "Moss",
+   "Dry wood"
+  ],
+  "family": "amber",
+  "source": "https://www.notino.co.uk/thameen/royal-sapphire-eau-de-parfum-unisex/"
+ },
+ "Thameen|Regent Leather|EDP": {
+  "top": [
+   "Lemon"
+  ],
+  "heart": [
+   "Jasmine",
+   "Saffron",
+   "Cardamom",
+   "Rose"
+  ],
+  "base": [
+   "Leather",
+   "Patchouli",
+   "Cedarwood",
+   "Vanilla",
+   "Musk"
+  ],
+  "family": "leather",
+  "source": "https://luxury.tatacliq.com/thameen-regent-leather-extrait-de-parfum-50-ml/p-mp000000012378509"
+ },
+ "Thameen|Carved Oud|EDP": {
+  "top": [
+   "Cardamom",
+   "Pink pepper",
+   "Cypriol",
+   "Cypress"
+  ],
+  "heart": [
+   "Oud",
+   "Cedarwood",
+   "Patchouli",
+   "Iris"
+  ],
+  "base": [
+   "Vetiver",
+   "Amber",
+   "Musk",
+   "Sandalwood",
+   "Vanilla"
+  ],
+  "family": "woody",
+  "source": "https://www.libertylondon.com/uk/carved-oud-extrait-de-parfum-50ml-000774124.html"
+ },
+ "Xerjoff|Torino 21|EDP": {
+  "top": [
+   "Mint",
+   "Lemon",
+   "Basil",
+   "Thyme"
+  ],
+  "heart": [
+   "Blackcurrant",
+   "Rosemary",
+   "Lavender",
+   "Jasmine"
+  ],
+  "base": [
+   "Musk",
+   "Verbena"
+  ],
+  "family": "fresh",
+  "source": "https://www.notino.co.uk/xerjoff/torino21-eau-de-parfum-unisex/"
+ },
+ "Xerjoff|Erba Gold|EDP": {
+  "top": [
+   "Lemon",
+   "Bergamot",
+   "Orange",
+   "Ginger"
+  ],
+  "heart": [
+   "Green apple",
+   "Melon",
+   "Pear",
+   "Clove",
+   "Cardamom"
+  ],
+  "base": [
+   "Musk",
+   "Amber",
+   "Vanilla",
+   "Woody notes"
+  ],
+  "family": "fresh",
+  "source": "https://www.notino.co.uk/xerjoff/erba-gold-eau-de-parfum-unisex/"
+ },
+ "Xerjoff|Iommi Monkey Special|Parfum": {
+  "top": [
+   "Bergamot",
+   "Rum",
+   "Geranium",
+   "Passion fruit"
+  ],
+  "heart": [
+   "Cinnamon",
+   "Patchouli",
+   "Leather"
+  ],
+  "base": [
+   "Sandalwood",
+   "Vanilla",
+   "Caramel",
+   "Labdanum",
+   "Musk"
+  ],
+  "family": "amber",
+  "source": "https://niche-beauty.com/en-eu/products/xerjoff-tony-iommi-monkey-special/691-083"
+ },
+ "Amouage|Interlude 53|Extrait": {
+  "top": [
+   "Bergamot",
+   "Oregano",
+   "Pimento berry"
+  ],
+  "heart": [
+   "Amber",
+   "Frankincense",
+   "Cistus",
+   "Opoponax"
+  ],
+  "base": [
+   "Leather",
+   "Agarwood smoke",
+   "Patchouli",
+   "Sandalwood"
+  ],
+  "family": "amber",
+  "source": "https://amouage.com/products/interlude53-man"
+ },
+ "Elie Saab|Le Parfum Absolu|EDP": {
+  "top": [
+   "Mandarin",
+   "Orange blossom",
+   "Ylang-ylang"
+  ],
+  "heart": [
+   "Olive flower",
+   "Sambac jasmine",
+   "Tuberose"
+  ],
+  "base": [
+   "Olive wood",
+   "Patchouli",
+   "Amber",
+   "Cedarwood",
+   "Musk"
+  ],
+  "family": "floral",
+  "source": "https://www.lookfantastic.com/p/elie-saab-le-parfum-absolu-eau-de-parfum-50ml/17277590"
+ },
+ "Davidoff|Cool Elixir|Parfum": {
+  "top": [
+   "Rose oxide",
+   "Rose"
+  ],
+  "heart": [
+   "Lavandin"
+  ],
+  "base": [
+   "Oud"
+  ],
+  "family": "woody",
+  "source": "https://en.parfumdreams.de/Davidoff/Mens-fragrances/Cool-Elixir-for-Men/Parfum-Intense/index_138288.aspx"
+ },
+ "Burberry|Burberry Her Intense|EDP": {
+  "top": [
+   "Blackberry",
+   "Cherry"
+  ],
+  "heart": [
+   "Jasmine",
+   "Violet"
+  ],
+  "base": [
+   "Benzoin",
+   "Cedarwood"
+  ],
+  "family": "gourmand",
+  "source": "https://lookfantastic.com/p/burberry-her-intense-eau-de-parfum-100ml/12586212"
+ },
+ "Paco Rabanne|Olympea Absolu|EDP": {
+  "top": [
+   "Apricot"
+  ],
+  "heart": [
+   "Jasmine"
+  ],
+  "base": [
+   "Vanilla"
+  ],
+  "family": "amber",
+  "source": "https://www.sephora.co.uk/p/rabanne-fragrances-olympea-absolu-parfum-intense"
+ },
+ "Jean Paul Gaultier|Scandal Intense|EDP": {
+  "top": [
+   "Cardamom"
+  ],
+  "heart": [
+   "Ylang-ylang"
+  ],
+  "base": [
+   "Vanilla"
+  ],
+  "family": "amber",
+  "source": "https://www.jeanpaulgaultier.com/uk/en/p/range-scandal/scandal-intense-eau-de-parfum-intense-000000000065214933"
+ },
+ "Paco Rabanne|Invictus Victory Absolu|Parfum": {
+  "top": [
+   "Black pepper"
+  ],
+  "heart": [
+   "Amber"
+  ],
+  "base": [
+   "Sandalwood"
+  ],
+  "family": "amber",
+  "source": "https://www.sephora.co.uk/p/rabanne-fragrances-invictus-victory-absolu-parfum-intense"
+ },
+ "Paco Rabanne|1 Million Golden Oud|Parfum": {
+  "top": [
+   "Oud"
+  ],
+  "heart": [
+   "Sandalwood"
+  ],
+  "base": [
+   "Leather"
+  ],
+  "family": "woody",
+  "source": "https://rabanne.com/uk/en_GB/fragrance/p/1-million-golden-oud--000000000065193253"
+ },
+ "Jean Paul Gaultier|Scandal Pour Homme Intense|EDP": {
+  "top": [
+   "Clary sage"
+  ],
+  "heart": [
+   "Leather"
+  ],
+  "base": [
+   "Vetiver"
+  ],
+  "family": "leather",
+  "source": "https://www.sephora.co.uk/p/jean-paul-gaultier-scandal-intense-eau-de-parfum-intense-for-him"
+ },
+ "Jean Paul Gaultier|Le Male Absolu Parfum|Parfum": {
+  "top": [
+   "Plum"
+  ],
+  "heart": [
+   "Lavender"
+  ],
+  "base": [
+   "Tonka bean"
+  ],
+  "family": "amber",
+  "source": "https://www.sephora.co.uk/p/jean-paul-gaultier-le-male-elixir-absolu-parfum-intense"
+ },
+ "Montblanc|Signature Elixir|EDP": {
+  "top": [
+   "Clementine",
+   "Orchid"
+  ],
+  "heart": [
+   "Ylang-ylang",
+   "Vanilla"
+  ],
+  "base": [
+   "White musk",
+   "Grey amber"
+  ],
+  "family": "floral",
+  "source": "https://www.montblanc.com/en-gb/montblanc-signature-elixir-eau-de-parfum-90-ml-MB134817VG.html"
+ },
+ "Armaf|Le Parfait Panache Pour Femme|EDP": {
+  "top": [
+   "Pink pepper",
+   "Floral notes"
+  ],
+  "heart": [
+   "Jasmine",
+   "Iris"
+  ],
+  "base": [
+   "Patchouli",
+   "Musk",
+   "Vanilla"
+  ],
+  "family": "floral",
+  "source": "https://armaf.com/products/le-parfait-panache"
+ }
+}
