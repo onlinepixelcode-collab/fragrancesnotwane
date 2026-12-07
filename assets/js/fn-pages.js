@@ -94,7 +94,6 @@
     const alex = FN.products.find(p => /alexandria ii/i.test(p.n) && p.k && p.i);
     const pool = uniq(FN.pick(p => !p.x && p.k && p.i && p.nt && (p.ni || p.pop) && (!alex || p.b !== alex.b), 60), 12);
     const cut = p => new Promise(res => {
-      const own = FN.localImg(p); if (own && !/\.jpe?g$/i.test(own)) { res(own); return; }
       const im = new Image(); im.crossOrigin = 'anonymous'; im.src = FN.img(p, 800);
       const t = setTimeout(() => res(null), 6000);
       im.onerror = () => { clearTimeout(t); res(null); };
@@ -105,7 +104,7 @@
           const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0);
           const img = x.getImageData(0, 0, W, H), d = img.data, seen = new Uint8Array(W * H), st = [];
           // only near-pure white counts as backdrop; clear glass is often almost as white
-          const bg = i => { const o = i * 4, mn = Math.min(d[o], d[o + 1], d[o + 2]); return mn > 244 && Math.max(d[o], d[o + 1], d[o + 2]) - mn < 12; };
+          const lim = FN.localImg(p) ? 234 : 244, bg = i => { const o = i * 4, mn = Math.min(d[o], d[o + 1], d[o + 2]); return mn > lim && Math.max(d[o], d[o + 1], d[o + 2]) - mn < 12; };
           for (let i = 0; i < W; i++) st.push(i, (H - 1) * W + i);
           for (let j = 0; j < H; j++) st.push(j * W, j * W + W - 1);
           let bgN = 0;
@@ -114,9 +113,9 @@
           if (ink < .12 || ink > .8) { res(null); return; } // pale photo, or a backdrop that isn't white: skip it
           // keep white glass inside the bottle: a removed pixel comes back when the bottle lies left, right
           // and above it (so the white gap between a bottle and its box stays removed)
-          const L = new Int32Array(H).fill(W), R = new Int32Array(H).fill(-1), top = new Int32Array(W).fill(H);
+          if (!FN.localImg(p)) { const L = new Int32Array(H).fill(W), R = new Int32Array(H).fill(-1), top = new Int32Array(W).fill(H);
           for (let yy = 0; yy < H; yy++) for (let xx = 0; xx < W; xx++) if (!seen[yy * W + xx]) { if (xx < L[yy]) L[yy] = xx; R[yy] = xx; if (yy < top[xx]) top[xx] = yy; }
-          for (let yy = 0; yy < H; yy++) for (let xx = L[yy] + 1; xx < R[yy]; xx++) if (top[xx] < yy) seen[yy * W + xx] = 0;
+          for (let yy = 0; yy < H; yy++) for (let xx = L[yy] + 1; xx < R[yy]; xx++) if (top[xx] < yy) seen[yy * W + xx] = 0; } // studio photos supplied by the boutique are clean: skip
           let x0 = W, y0 = H, x1 = 0, y1 = 0;
           for (let i = 0; i < W * H; i++) {
             const o = i * 4;
@@ -167,12 +166,16 @@
       frame.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const d = e.key === 'ArrowRight' ? 1 : -1; show(cur + d, d); } });
       if (!reduce() && FN.fine) frame.addEventListener('pointermove', e => { const r = frame.getBoundingClientRect(), dx = (e.clientX - r.left) / r.width - .5, dy = (e.clientY - r.top) / r.height - .5; frame.style.setProperty('--px', dx.toFixed(3)); frame.style.setProperty('--py', dy.toFixed(3)); });
       // first bottle straight away, the rest as their cut-outs finish
-      const order = (alex ? [alex] : []).concat(pool);
+      // the banner shows the bottles chosen by the boutique, in this order (clear photos supplied)
+      const HERO = ['la-vie-belle-100ml', 'wood-essence-100ml', 'libre-90ml', 'si-100ml-2', 'alexandria-ii-parfum-100ml'];
+      const picked = HERO.map(sl => FN.products.find(p => p.s === sl)).filter(p => p && p.k);
+      const order = picked.length ? picked : (alex ? [alex] : []).concat(pool);
+      const must = new Set(picked);
       (async () => {
         for (const p of order) {
           if (list.length >= 6) break;
           const src = await cut(p);
-          if (!src && p !== alex) continue;
+          if (!src && p !== alex && !must.has(p)) continue;
           list.push({ p, src: src || FN.img(p, 800), cut: !!src });
           if (list.length === 1) { show(0); frame.classList.add('ready'); }
           else count.textContent = `${String(cur + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
@@ -281,31 +284,42 @@
 
     /* Scent finder: pick an answer, matches update straight away */
     const gfQ = $('#gf-q');
-    if (gfQ && FN.QUIZ_Q) {
-      const QS = ['who', 'mem', 'mood', 'budget'].map(k => FN.QUIZ_Q.find(q => q.k === k));
+    if (gfQ && FN.FINDER_Q) {
+      const QS = FN.FINDER_Q, N = QS.length;
       const res = $('#gf-res'), prog = $('#gf-prog'), stepEl = $('#gf-step');
       let ans = {}, step = 0;
-      const picks = () => FN.quizMatch(ans);
       const drawRes = done => {
-        const r = picks();
-        const head = done ? '<span class="gf-k">Your matches</span>' : `<span class="gf-k">${Object.keys(ans).length ? 'Matching as you choose' : 'Popular right now'}</span>`;
-        res.innerHTML = head + `<div class="gf-cards">${r.map((o, k) => `<a class="gf-card" href="${FN.url(o.p)}" style="--d:${k}"><span class="gf-img"><img src="${FN.img(o.p, 400)}" alt="${FN.esc(o.p.b + ' ' + o.p.n)}" loading="lazy" width="400" height="400"></span><span class="gf-t"><span class="brand">${FN.esc(o.p.b)}</span><b>${FN.esc(o.p.n)}</b>${Object.keys(ans).length ? `<span class="gf-pct">${o.pct}% match</span>` : ''}${FN.priceHTML(o.p)}</span></a>`).join('')}</div>` +
-          (done ? `<div class="gf-end"><a class="pill sm" href="quiz.html?${new URLSearchParams(ans)}">Refine with the full quiz</a><button type="button" class="gf-again" data-gf-reset>Start again</button></div>` : '');
+        const { list, brandMiss } = FN.finderMatch(ans), any = Object.keys(ans).length;
+        const head = `<span class="gf-k">${done ? 'Your matches' : any ? 'Matching as you choose' : 'Popular right now'}</span>`;
+        const miss = brandMiss ? `<p class="gf-note">We don’t have ${FN.esc(ans.brand)} in stock in that style right now, so here are the closest matches from other houses.</p>` : '';
+        res.innerHTML = head + miss + `<div class="gf-cards">${list.map((o, k) => `<a class="gf-card" href="${FN.url(o.p)}" style="--d:${k}"><span class="gf-img"><img src="${FN.img(o.p, 400)}" alt="${FN.esc(o.p.b + ' ' + o.p.n)}" loading="lazy" width="400" height="400"></span><span class="gf-t"><span class="brand">${FN.esc(o.p.b)}</span><b>${FN.esc(o.p.n)}</b>${any ? `<span class="gf-pct">${o.pct}% match</span>` : ''}${FN.priceHTML(o.p)}</span></a>`).join('')}</div>` +
+          (done ? `<div class="gf-end"><a class="pill sm" href="${ans.brand ? FN.brandUrl(ans.brand) : 'store.html'}">${ans.brand ? 'All ' + FN.esc(ans.brand) : 'Browse the store'}</a><button type="button" class="gf-again" data-gf-reset>Start again</button></div>` : '');
       };
       const drawQ = () => {
         prog.innerHTML = QS.map((q, k) => `<i class="${k < step ? 'on' : k === step ? 'cur' : ''}"></i>`).join('');
-        if (step >= QS.length) { stepEl.textContent = 'Done'; gfQ.innerHTML = `<p class="gf-done">Here are your three. Each one is in stock at The Fields Mall.</p>`; drawRes(true); return; }
+        if (step >= N) { stepEl.textContent = 'Done'; gfQ.innerHTML = `<p class="gf-done">Here are your three. Each one is in stock at The Fields Mall.</p>`; drawRes(true); return; }
         const q = QS[step];
-        stepEl.textContent = `Question ${step + 1} of ${QS.length}`;
-        gfQ.innerHTML = `<p class="gf-qt">${q.q}</p><div class="gf-opts" role="radiogroup" aria-label="${q.q.replace(/<[^>]+>/g, '')}">${q.a.map(([v, l]) => `<button type="button" role="radio" aria-checked="${ans[q.k] === v}" class="gf-opt" data-v="${v}">${q.k === 'mem' ? `<i class="dot" style="background:${FN.worldColor[v] || 'var(--gold)'}"></i>` : ''}${l}</button>`).join('')}</div>${step ? '<button type="button" class="gf-back" data-gf-back>Back</button>' : ''}`;
+        stepEl.textContent = `Question ${step + 1} of ${N}`;
+        const body = q.type === 'brand'
+          ? `<form class="gf-brand" data-gf-brand><label class="sr-only" for="gf-bi">Brand name</label><input id="gf-bi" list="gf-bl" autocomplete="off" placeholder="Type a brand, e.g. Dior" value="${FN.esc(ans.brand || '')}"><datalist id="gf-bl">${FN.brands.map(b => `<option value="${FN.esc(b.n)}">`).join('')}</datalist><button type="submit" class="pill solid sm">Next</button></form><p class="gf-err" id="gf-err" role="alert"></p><div class="gf-opts"><button type="button" class="gf-opt" data-v="">No preference</button></div>`
+          : `<div class="gf-opts" role="radiogroup" aria-label="${q.q.replace(/<[^>]+>/g, '')}">${q.a.map(([v, l]) => `<button type="button" role="radio" aria-checked="${ans[q.k] === v}" class="gf-opt" data-v="${v}">${l}</button>`).join('')}</div>`;
+        gfQ.innerHTML = `<p class="gf-qt">${q.q}</p>${body}${step ? '<button type="button" class="gf-back" data-gf-back>Back</button>' : ''}`;
         if (!reduce()) gfQ.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.22,.8,.2,1)' });
         drawRes(false);
       };
-      $('.gf').addEventListener('click', e => {
+      const next = (k, v) => { if (v) ans[k] = v; else delete ans[k]; step++; drawQ(); };
+      const box = $('.gf');
+      box.addEventListener('click', e => {
         const o = e.target.closest('.gf-opt');
-        if (o) { ans[QS[step].k] = o.dataset.v; step++; drawQ(); return; }
+        if (o) { next(QS[step].k, o.dataset.v); return; }
         if (e.target.closest('[data-gf-back]')) { step = Math.max(0, step - 1); delete ans[QS[step].k]; drawQ(); return; }
         if (e.target.closest('[data-gf-reset]')) { ans = {}; step = 0; drawQ(); }
+      });
+      box.addEventListener('submit', e => {
+        if (!e.target.matches('[data-gf-brand]')) return; e.preventDefault();
+        const v = $('#gf-bi').value.trim(); if (!v) { next('brand', ''); return; }
+        const b = FN.findBrandName(v);
+        if (b) next('brand', b); else $('#gf-err').textContent = `We don’t carry “${v}” yet. Try another brand or choose No preference.`;
       });
       drawQ();
     }
