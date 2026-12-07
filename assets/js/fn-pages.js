@@ -37,7 +37,7 @@
       return p;
     }
     function reset() { parts = Array.from({ length: N() }, () => spawn(true)); }
-    const col = () => FN.worldColor[w] || '#D49A85';
+    const col = () => FN.worldColor[w] || '#D9928F';
     function rgba(hex, a) { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; }
     function draw() {
       t += 0.016; ctx.clearRect(0, 0, W, H); const c = col();
@@ -224,7 +224,7 @@
       best: { q: () => FN.pick(p => p.pop && !p.x, 8), href: 'bestsellers.html', l: 'View all bestsellers' },
       new: { q: () => FN.pick(p => !p.x, 8, 'new'), href: 'new.html', l: 'View all new arrivals' },
       niche: { q: () => FN.pick(p => p.ni && !p.x, 8), href: 'niche.html', l: 'View all niche' },
-      sale: { q: () => FN.pick(p => p.r, 8), href: 'sale.html', l: 'View the Christmas sale' },
+      sale: { q: () => FN.pick(p => p.r, 8), href: 'sale.html', l: 'View all promotions' },
     };
     const seg = $('#g-seg'), grid = $('#g-grid'), more = $('#g-more'), ind = seg && $('.g-seg-ind', seg);
     const place = b => { if (!ind || !b) return; ind.style.width = b.offsetWidth + 'px'; ind.style.transform = `translateX(${b.offsetLeft}px)`; };
@@ -377,7 +377,7 @@
 
   function houses() {
     const track = $('#houses-track'); if (!track) return;
-    const list = [['Xerjoff', '#9A6A3E'], ['Creed', '#3F6E5E'], ['Tom Ford', '#84683A'], ['Amouage', '#6B4A7A'], ['Memo Paris', '#3F8C93'], ['Chanel', '#555'], ['Christian Dior', '#7A6A5A'], ['YSL', '#A3501E'], ['Carolina Herrera', '#D49A85'], ['Giorgio Armani', '#4A5A6A']];
+    const list = [['Xerjoff', '#9A6A3E'], ['Creed', '#3F6E5E'], ['Tom Ford', '#84683A'], ['Amouage', '#6B4A7A'], ['Memo Paris', '#3F8C93'], ['Chanel', '#555'], ['Christian Dior', '#7A6A5A'], ['YSL', '#A3501E'], ['Carolina Herrera', '#D9928F'], ['Giorgio Armani', '#4A5A6A']];
     track.innerHTML = list.filter(([b]) => FN.brands.some(x => x.n === b)).map(([b, c]) => {
       const ps = FN.pick(p => p.b === b && !p.x, 3); const all = FN.products.filter(p => p.b === b);
       const nc = {}; all.forEach(p => FN.allNotes(p).forEach(n => nc[n] = (nc[n] || 0) + 1));
@@ -440,7 +440,7 @@
   FN.organ = organ;
   function organ(sel = '#organ') {
     const el = $(sel); if (!el) return;
-    const cols = ['#E8C47A', '#C98A4B', '#D49A85', '#8E9E2E', '#3F8C93', '#7A5532', '#E3A867', '#F2D9B8', '#C26A7E', '#9B3D25'];
+    const cols = ['#E8C47A', '#C98A4B', '#D9928F', '#8E9E2E', '#3F8C93', '#7A5532', '#E3A867', '#F2D9B8', '#C26A7E', '#9B3D25'];
     el.innerHTML = [13, 15, 17].map((n, r) => `<div class="organ-row">${Array.from({ length: n }, (_, i) => `<span class="vial" style="--vc:${cols[(i * 3 + r) % cols.length]};--lv:${40 + ((i * 37 + r * 11) % 45)}%"></span>`).join('')}</div>`).join('');
   }
 })();

@@ -149,13 +149,13 @@
     if (/\b(whats?app|human|person|staff|call|speak|talk to)\b/.test(t)) return handoff();
     if (/\b(track|where is my|order status|my order|delivery status|parcel)\b/.test(t)) return track(t);
     if (/\b(visit|boutique|store|shop location|where are you|address|hours|open(ing)?|fields mall|directions|consult\w*|appointment|book)\b/.test(t) && !/\b(shop all|store\.html)\b/.test(t)) return boutique(t);
-    if (/\b(deliver\w*|shipping|courier|collect\w*)\b/.test(t)) return bot('We deliver to physical addresses across Botswana, Monday to Friday. Major towns usually take 2–5 working days and outlying areas about 10. Orders over P2,500 deliver free, and collection from the boutique at The Fields Mall is always free.', ['Track my order', 'Visit the boutique'], `<p class="cg-note">Exact delivery fees are being confirmed by the boutique. <a href="delivery.html">Delivery details</a></p>`);
+    if (/\b(deliver\w*|shipping|courier|collect\w*)\b/.test(t)) return bot('We deliver to physical addresses across Botswana, Monday to Friday. Major towns usually take 2–5 working days and outlying areas about 10. Orders over P2,500 deliver free, and collection from the boutique at The Fields Mall is always free.', ['Track my order', 'Visit the boutique'], `<p class="cg-note">Exact delivery fees are being confirmed by the boutique.</p>`);
     if (/\b(return|refund|exchange)\b/.test(t)) return bot('Unopened, sealed products can be returned within 7 days with proof of purchase. For hygiene reasons opened fragrances can’t be returned, so do try in the boutique first.', [], '<p class="cg-note"><a href="returns.html">Read the returns policy</a></p>');
     if (/\b(pay|payment|card|eft|orange money|myzaka)\b/.test(t)) return bot('Online card payments (Visa and Mastercard) go through FNB’s secure page. EFT, Orange Money and MyZaka are shown in this demo and are being confirmed by the boutique.', []);
     if (/\b(authentic\w*|fakes?|original|genuine|dupes?|replicas?|clones?|copies|copy|inspired)\b/.test(t)) return bot('We sell authentic fragrances only, never copies, clones or “inspired by” dupes. If you love a scent, I can find authentic alternatives in a similar style.', ['Similar to a perfume I love']);
     if (/\b(edt|edp|eau de|concentration|parfum vs|difference between|extrait|elixir)\b/.test(t) && !findProduct(t)) return bot('It’s about the strength. <b>Eau de Toilette</b> is lighter and brighter. <b>Eau de Parfum</b> has more perfume oil and is richer. <b>Parfum</b>, <b>Extrait</b> and <b>Elixir</b> are the most concentrated. How long any perfume lasts also depends on your skin and the weather.', ['Long-lasting picks', 'Find my signature scent']);
     if (/\b(quiz|questions)\b/.test(t)) return bot('The quiz takes six questions and matches you with three bottles in stock.', [], '<p><a class="btn sm solid" href="quiz.html">Take the quiz</a></p>');
-    if (/\b(studio|wrap|wrapping|gift box|3d)\b/.test(t)) return bot('In the Scent Studio you can dress any in-stock fragrance as a gift in 3D: ivory, onyx or rose-gold box, ribbon, FN wax seal and a handwritten card.', [], `<p><a class="btn sm solid" href="studio.html">Open the Studio</a></p>`);
+    if (/\b(wrap|wrapping|gift box)\b/.test(t)) return bot('Tick “This is a gift” at checkout and we’ll wrap it for you. Ask us on WhatsApp if you have a special request.');
     if (/\b(layer\w*|combine|mix|pair\w*)\b/.test(t)) return layering(t);
     if (/\b(long[- ]?lasting|last(s)? long|longevity|all day|beast mode|projection|strong)\b/.test(t)) return longLasting(g || ctx.g, bud || ctx.budget);
     if (/\b(similar|like|alternative|dupe for|reminds|smells like)\b/.test(t)) { const p = findProduct(t); if (p) return similarTo(p); ctx.flow = 'similar'; saveCtx(); return bot('Which perfume do you love? Tell me the brand and name and I’ll find authentic scents in the same style.', []); }
@@ -194,7 +194,7 @@
     const all = ps.concat(sets.filter(s => !ps.includes(s))).slice(0, 4);
     if (!all.length) return bot('I couldn’t find an in-stock match for that budget. Shall I widen it?', ['No limit', 'Continue on WhatsApp']);
     ctx.recos = all.map(p => p.id); saveCtx();
-    return bot('Here are gift ideas from our shelves:', ['Show me more', 'Continue on WhatsApp'], cards(all) + `<p class="cg-note">Make it special: dress any of these in a box, ribbon, wax seal and card in the <a href="studio.html?p=${encodeURIComponent(all[0].s)}">Scent Studio</a>.</p>`);
+    return bot('Here are gift ideas from our shelves:', ['Show me more', 'Continue on WhatsApp'], cards(all));
   }
   function similarTo(p) {
     const sim = FN.similar(p, 3);
@@ -209,7 +209,7 @@
     const notes = p.nt ? ` Top: ${p.nt[0].join(', ')}. Heart: ${p.nt[1].join(', ')}. Base: ${p.nt[2].join(', ')}.` : p.f ? ` It belongs to the ${FN.families[p.f].name.toLowerCase()} family; the boutique is adding its full notes.` : '';
     if (/\b(last|longevity|long)\b/.test(t)) return bot(`I don’t quote longevity hours, because they depend on skin and climate. ${esc(p.n)} is ${p.c ? 'an ' + esc(FN.concName[p.c] || p.c) : 'listed without a concentration'}${/EDP|Parfum|Extrait|Elixir/.test(p.c) ? ', one of the richer concentrations' : ''}.`, ['Long-lasting picks'], cards([p]));
     ctx.recos = [p.id]; saveCtx();
-    return bot(`${p.k ? 'Yes, we have' : 'We list'} <b>${esc(p.b)} ${esc(p.n)}</b>${p.z ? ' ' + esc(p.z) + ' ml' : ''}${p.k ? ' in stock at ' + FN.money(p.p) : ', but it’s out of stock right now'}.${esc(sizes)}${esc(notes)}`, p.k ? ['Similar to this', 'Layering ideas', 'Gift it in the Studio'] : ['Similar to this', 'Notify me'], cards([p]) + (p.k ? '' : '<p class="cg-note">Tap “Notify me” and we’ll email you when it’s back.</p>'));
+    return bot(`${p.k ? 'Yes, we have' : 'We list'} <b>${esc(p.b)} ${esc(p.n)}</b>${p.z ? ' ' + esc(p.z) + ' ml' : ''}${p.k ? ' in stock at ' + FN.money(p.p) : ', but it’s out of stock right now'}.${esc(sizes)}${esc(notes)}`, p.k ? ['Similar to this', 'Layering ideas'] : ['Similar to this', 'Notify me'], cards([p]) + (p.k ? '' : '<p class="cg-note">Tap “Notify me” and we’ll email you when it’s back.</p>'));
   }
   function longLasting(g, bud) {
     const ps = recommend({ g, bud, conc: ['Parfum', 'Extrait', 'Elixir'], fams: ['amber', 'woody', 'gourmand', 'leather'] });
@@ -220,10 +220,10 @@
   function layering(t) {
     const named = findProduct(t);
     const rest = t.replace(/\b(layer\w*|ideas?|combine|mix|pair\w*|with|for|the|a|an|what|can|i|my|me|some|give|please|how|to|do|you|it|of|on|and)\b/g, ' ').replace(/[^a-z ]/g, ' ').trim();
-    if (!named && rest.length > 2) return bot(`I couldn’t find “${esc(rest)}” in our catalogue, so I can’t suggest a partner for it. Tell me another perfume you own, or try the Layering Lab with anything on our shelves.`, ['Find my signature scent'], '<p><a class="btn sm solid" href="studio.html#layering">Open the Layering Lab</a></p>');
+    if (!named && rest.length > 2) return bot(`I couldn’t find “${esc(rest)}” in our catalogue, so I can’t suggest a partner for it. Tell me another perfume you own.`, ['Find my signature scent']);
     const p = named || (ctx.recos[0] && FN.byId.get(ctx.recos[0]));
     if (p && p.f) { const l = FN.layerWith(p); if (l) return bot(`Try <b>${esc(p.n)}</b> with <b>${esc(l.b)} ${esc(l.n)}</b>: ${esc(FN.families[p.f].name.toLowerCase())} and ${esc(FN.families[l.f].name.toLowerCase())} are a classic pairing. Apply the richer one first, then the lighter on top.`, [], cards([p, l]) + `<p><a class="btn sm solid" href="studio.html?a=${encodeURIComponent(p.s)}&b=${encodeURIComponent(l.s)}#layering">Open in the Layering Lab</a></p>`); }
-    return bot('Layering works best with two scents that share a family or a note: florals with vanilla, citrus with woods, amber with spice. Start with the richer one. Tell me a perfume you own and I’ll suggest a partner, or try the Layering Lab.', [], '<p><a class="btn sm solid" href="studio.html#layering">Open the Layering Lab</a></p>');
+    return bot('Layering works best with two scents that share a family or a note: florals with vanilla, citrus with woods, amber with spice. Start with the richer one. Tell me a perfume you own and I’ll suggest a partner.', [], '<p><a class="btn sm solid" href="tips.html#layer">Layering tips</a></p>');
   }
   function track(t) {
     const m = t.match(/fn-?[a-z0-9]{4,8}/i);
@@ -247,14 +247,13 @@
   function handoff() { return bot('Of course. I’ll pass a summary of our chat to the boutique team on WhatsApp so you don’t have to repeat yourself.', [], `<p><a class="btn sm solid" href="${waLink()}" target="_blank" rel="noopener"><svg width="14" height="14" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>Open WhatsApp</a></p>`); }
 
   // Chip aliases
-  const ALIAS = { 'For her': 'gift for her', 'For him': 'gift for him', 'For anyone': 'gift for anyone', 'Feminine': 'for her', 'Masculine': 'for him', 'Either': 'unisex either', 'Show me more': '__more', 'Show bestsellers': 'bestsellers', 'Similar to this': '__similar', 'Gift it in the Studio': '__studio', 'Notify me': '__notify', 'Book a consultation': 'book consultation', 'Concentrations explained': 'difference between edt edp', 'Continue on WhatsApp': 'whatsapp', 'Sweet vanilla': 'vanilla sweet', 'Woody and oud': 'woody oud', 'Warm amber': 'amber warm', 'Ocean breeze': 'ocean aquatic', 'Fresh and citrus': 'fresh citrus', 'Fresh and clean': 'fresh clean', 'Sweet and cosy': 'sweet cosy', 'Woody and bold': 'woody bold', 'Florals': 'floral', 'Floral': 'floral', 'Find my signature scent': 'find my signature', 'A gift for someone': 'gift', 'Similar to a perfume I love': 'similar', 'Long-lasting picks': 'long-lasting', 'Layering ideas': 'layering', 'Track my order': 'track my order', 'Visit the boutique': 'visit the boutique' };
+  const ALIAS = { 'For her': 'gift for her', 'For him': 'gift for him', 'For anyone': 'gift for anyone', 'Feminine': 'for her', 'Masculine': 'for him', 'Either': 'unisex either', 'Show me more': '__more', 'Show bestsellers': 'bestsellers', 'Similar to this': '__similar', 'Notify me': '__notify', 'Book a consultation': 'book consultation', 'Concentrations explained': 'difference between edt edp', 'Continue on WhatsApp': 'whatsapp', 'Sweet vanilla': 'vanilla sweet', 'Woody and oud': 'woody oud', 'Warm amber': 'amber warm', 'Ocean breeze': 'ocean aquatic', 'Fresh and citrus': 'fresh citrus', 'Fresh and clean': 'fresh clean', 'Sweet and cosy': 'sweet cosy', 'Woody and bold': 'woody bold', 'Florals': 'floral', 'Floral': 'floral', 'Find my signature scent': 'find my signature', 'A gift for someone': 'gift', 'Similar to a perfume I love': 'similar', 'Long-lasting picks': 'long-lasting', 'Layering ideas': 'layering', 'Track my order': 'track my order', 'Visit the boutique': 'visit the boutique' };
   const _respond = respond;
   respond = function (text) {
     const a = ALIAS[text];
     if (a === '__more') { const ps = recommend({ g: ctx.g, fams: ctx.fam || [], bud: ctx.budget, exclude: ctx.recos, n: 3 }); if (!ps.length) return bot('That’s everything that matches in stock right now.', ['Continue on WhatsApp']); ctx.recos = ctx.recos.concat(ps.map(p => p.id)); saveCtx(); return bot('A few more:', ['Show me more', 'Continue on WhatsApp'], cards(ps)); }
     const last = ctx.recos && ctx.recos.length && FN.byId.get(ctx.recos[ctx.recos.length - 1]);
     if (a === '__similar' && last) return similarTo(FN.byId.get(ctx.recos[0]));
-    if (a === '__studio' && last) { location.href = 'studio.html?p=' + encodeURIComponent(FN.byId.get(ctx.recos[0]).s); return; }
     if (a === '__notify' && last) { FN.openNotify && FN.openNotify(ctx.recos[0]); return; }
     if (a && a.startsWith('gift for')) { ctx.flow = ctx.flow || 'gift-who'; }
     if (a && ['for her', 'for him', 'unisex either'].includes(a) && !ctx.flow) ctx.flow = 'sig-who';

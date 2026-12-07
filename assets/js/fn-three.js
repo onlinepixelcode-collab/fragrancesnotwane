@@ -63,7 +63,7 @@ function buildBottle({ liquid = 0xC9894E, level = 0.82, label = null } = {}) {
 function labelTexture({ brand = 'FRAGRANCES NOTWANE', name = 'Nº 01', meta = 'EAU DE PARFUM · 100 ML' }) {
   const c = document.createElement('canvas'); c.width = 760; c.height = 416; const x = c.getContext('2d');
   x.fillStyle = 'rgba(247,240,234,0.92)'; x.fillRect(0, 0, 760, 416);
-  x.strokeStyle = '#D49A85'; x.lineWidth = 3; x.strokeRect(18, 18, 724, 380); x.lineWidth = 1; x.strokeRect(30, 30, 700, 356);
+  x.strokeStyle = '#D9928F'; x.lineWidth = 3; x.strokeRect(18, 18, 724, 380); x.lineWidth = 1; x.strokeRect(30, 30, 700, 356);
   x.fillStyle = '#84683A'; x.textAlign = 'center'; x.font = '500 30px "IBM Plex Mono", monospace'; x.fillText(brand.toUpperCase().slice(0, 30), 380, 100);
   x.fillStyle = '#12100D'; x.font = 'italic 400 76px "Cormorant Garamond", Georgia, serif';
   const nm = name.length > 22 ? name.slice(0, 21) + '…' : name; x.fillText(nm, 380, 230);

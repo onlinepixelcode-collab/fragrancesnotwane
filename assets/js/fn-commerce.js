@@ -136,7 +136,7 @@
       const orders = LS.get('orders', []).filter(o => o.customer.email === u.email);
       const wish = FN.wish.ids().map(id => FN.byId.get(id)).filter(Boolean);
       const quiz = LS.get('quiz', null), studio = LS.get('studio', []), alerts = FN.notify.list();
-      $('#acc-stats').innerHTML = [[orders.length, 'Orders'], [wish.length, 'In your wardrobe'], [studio.length, 'Gift designs'], [alerts.length, 'Stock alerts']].map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('');
+      $('#acc-stats').innerHTML = [[orders.length, 'Orders'], [wish.length, 'In your wardrobe'], [alerts.length, 'Stock alerts']].map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('');
       $('#acc-orders').innerHTML = orders.length ? orders.map(o => `<li class="acc-o"><div><b>${esc(o.no)}</b><small>${new Date(o.at).toLocaleDateString('en-GB')} · ${o.items.reduce((s, i) => s + i.qty, 0)} items</small></div><span>${FN.money(o.total)}</span><a class="link-u" href="track.html?o=${encodeURIComponent(o.no)}&e=${encodeURIComponent(o.customer.email)}">Track</a></li>`).join('') : '<p class="muted">No orders yet. Orders placed with this email appear here.</p>';
       $('#acc-wish').innerHTML = wish.length ? `<div class="grid-p">${wish.map(p => FN.card(p, { rv: false })).join('')}</div>` : '<p class="muted">Tap the heart on any fragrance to save it here.</p>';
       $('#acc-quiz').innerHTML = quiz ? `<div class="grid-p">${quiz.ids.map((id, i) => { const p = FN.byId.get(id); return p ? `<div><span class="mono" style="color:var(--accent)">${quiz.pct[i]}% match</span>${FN.card(p, { rv: false })}</div>` : ''; }).join('')}</div><a class="link-u" href="quiz.html?${new URLSearchParams(quiz.ans)}">See full results</a>` : '<p class="muted">You haven’t taken the quiz yet. <a class="link-u" href="quiz.html">Find my signature</a></p>';
@@ -218,7 +218,6 @@
     if (location.hash) { const d = $(location.hash); if (d && d.tagName === 'DETAILS') d.open = true; }
     const ns = $('#nf-picks'); if (ns) ns.innerHTML = FN.pick(p => !p.x && p.nt, 4, 'pop').map(p => FN.card(p, { rv: false })).join('');
   };
-  FN.pages.journal = FN.pages.content;
   FN.pages.story = function () {
     FN.pages.content();
     const set = (sel, html) => { const el = $(sel); if (el) el.innerHTML = html; };

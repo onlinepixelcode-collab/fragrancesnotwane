@@ -17,7 +17,7 @@
     new:         { t: 'New <em>arrivals</em>', mono: 'Just unboxed', lede: 'The latest bottles to reach the boutique, newest first.', world: 'fresh', base: () => true, sort: 'new' },
     bestsellers: { t: 'Most <em>loved</em>', mono: 'Bestsellers', lede: 'The fragrances our customers return for, ranked by what sells most in the boutique online.', world: 'gourmand', base: p => p.pop > 0, sort: 'pop' },
     niche:       { t: 'The <em>niche</em> houses', mono: 'Rare & artisanal', lede: 'Independent perfumers and haute parfumerie: Xerjoff, Amouage, Creed, Memo Paris, Initio, Maison Francis Kurkdjian and more.', world: 'leather', base: p => p.ni },
-    sale:        { t: 'The Christmas <em>sale</em>', mono: 'Limited time', lede: 'Selected fragrances and gift sets at reduced prices while stock lasts.', world: 'spicy', base: p => p.r > 0 },
+    sale:        { t: 'Current <em>promotions</em>', mono: 'While stock lasts', lede: 'Selected fragrances and gift sets at reduced prices while stock lasts.', world: 'spicy', base: p => p.r > 0 },
     gifts:       { t: 'The art of <em>giving</em>', mono: 'Gifts', lede: 'Gift sets ready to wrap, and every fragrance in the boutique can be dressed in the Scent Studio.', world: 'floral', base: p => p.x },
   };
   FN.COLL = COLL;
@@ -326,25 +326,37 @@
     const variants = FN.variants(p);
     const label = `${p.b} ${p.n}${p.z ? ' ' + p.z + 'ml' : ''}`;
     const waText = encodeURIComponent(`Hello Fragrances Notwane, I'm interested in ${label} (${FN.money(p.p)}). Is it available?`);
-    $('#p-media').innerHTML = `<div class="p-plinth" id="p-plinth" data-cursor="Spray"><div class="p-glow"></div><img id="p-img" src="${FN.img(p, 900)}" srcset="${FN.img(p, 600)} 600w, ${FN.img(p, 900)} 900w, ${FN.img(p, 1400)} 1400w" sizes="(max-width: 860px) 92vw, 46vw" alt="${esc(label)}" width="900" height="900"><canvas id="p-mist" aria-hidden="true"></canvas></div>
-      <div class="p-media-act"><button class="btn sm" type="button" id="p-spray"><svg aria-hidden="true"><use href="#i-drop"/></svg>Spray</button><button class="btn sm" type="button" id="p-zoom" aria-haspopup="dialog">Zoom</button></div>`;
-    $('#p-info').innerHTML = `<a class="p-brand label" href="${FN.brandUrl(p.b)}">${esc(p.b)}</a>
-      <h1 class="h1 p-name">${esc(p.n)}</h1>
-      <p class="p-meta mono">${esc(FN.meta(p))}${p.g ? ' · ' + FN.gender[p.g] : ''}${fam ? ` · <a href="family.html?f=${p.f}">${fam.name}</a>` : ''}</p>
-      <div class="p-price">${FN.priceHTML(p)}${p.r ? `<span class="tag">Save ${FN.money(p.r - p.p)}</span>` : ''}</div>
-      ${variants.length > 1 ? `<div class="p-var"><span class="label">Size</span><div class="row" role="radiogroup" aria-label="Size">${variants.map(v => `<a class="chip${v.id === p.id ? ' on' : ''}" role="radio" aria-checked="${v.id === p.id}" href="${FN.url(v)}">${v.z ? v.z + ' ml' : 'One size'}${v.c && v.c !== p.c ? ' · ' + v.c : ''}<small class="muted">${FN.money(v.p)}</small></a>`).join('')}</div></div>` : ''}
-      <div class="p-buy">${p.k ? `<div class="qty" role="group" aria-label="Quantity"><button type="button" data-q="-1" aria-label="Decrease quantity">−</button><input id="p-qty" type="number" min="1" max="10" value="1" inputmode="numeric" aria-label="Quantity"><button type="button" data-q="1" aria-label="Increase quantity">+</button></div><button class="btn solid magnetic" type="button" id="p-add">Add to bag · ${FN.money(p.p)}</button>` : `<span class="tag oos-tag">Out of stock</span><button class="btn solid" type="button" data-notify="${p.id}">Notify me when it’s back</button>`}<button class="icon-btn p-wish" type="button" data-wish="${p.id}" aria-pressed="${FN.wish.has(p.id)}" aria-label="Save to wishlist"><svg><use href="#i-heart"/></svg></button></div>
-      <div class="p-alt row"><a class="btn sm" href="studio.html?p=${encodeURIComponent(p.s)}"><svg aria-hidden="true"><use href="#i-gift"/></svg>Gift it in the Studio</a><button class="btn sm" type="button" data-open-concierge data-ask="Similar to ${esc(p.b + ' ' + p.n)}"><svg aria-hidden="true"><use href="#i-drop"/></svg>Ask the Concierge</button><a class="btn sm" href="https://wa.me/${FN.cfg.wa}?text=${waText}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp us</a></div>
-      <ul class="p-assure">
+    $('#p-media').innerHTML = `<div class="pd-frame" id="p-plinth">
+        <img id="p-img" src="${FN.img(p, 900)}" srcset="${FN.img(p, 600)} 600w, ${FN.img(p, 900)} 900w, ${FN.img(p, 1400)} 1400w" sizes="(max-width: 860px) 92vw, 52vw" alt="${esc(label)}" width="900" height="900">
+        ${p.r ? `<span class="pd-flag">Sale</span>` : p.nw ? `<span class="pd-flag">New</span>` : ''}
+        <button class="pd-zoom" type="button" id="p-zoom" aria-haspopup="dialog" aria-label="Zoom image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M11 8v6M8 11h6"/></svg></button>
+      </div>`;
+    const tierRows = p.nt ? [['Top', 0], ['Heart', 1], ['Base', 2]].map(([t, i]) => `<div><dt>${t}</dt><dd>${p.nt[i].map(esc).join(', ')}</dd></div>`).join('') : '';
+    $('#p-info').innerHTML = `<div class="pd-head">
+        <a class="pd-brand" href="${FN.brandUrl(p.b)}">${esc(p.b)}</a>
+        <h1 class="pd-name">${esc(p.n)}</h1>
+        <p class="pd-meta">${esc(FN.meta(p))}${p.g ? ' · ' + FN.gender[p.g] : ''}</p>
+        ${fam ? `<a class="pd-fam" href="family.html?f=${p.f}"><i style="background:${FN.worldColor[p.f]}"></i>${fam.name}</a>` : ''}
+      </div>
+      <div class="pd-price">${FN.priceHTML(p)}${p.r ? `<span class="pd-save">Save ${FN.money(p.r - p.p)}</span>` : ''}</div>
+      ${variants.length > 1 ? `<div class="pd-var"><span class="pd-l">Size</span><div class="pd-sizes" role="radiogroup" aria-label="Size">${variants.map(v => `<a class="pd-size${v.id === p.id ? ' on' : ''}" role="radio" aria-checked="${v.id === p.id}" href="${FN.url(v)}"><b>${v.z ? v.z + ' ml' : 'One size'}</b><span>${v.c && v.c !== p.c ? esc(v.c) + ' · ' : ''}${FN.money(v.p)}</span></a>`).join('')}</div></div>` : ''}
+      <div class="p-buy pd-buy">${p.k ? `<div class="qty" role="group" aria-label="Quantity"><button type="button" data-q="-1" aria-label="Decrease quantity">−</button><input id="p-qty" type="number" min="1" max="10" value="1" inputmode="numeric" aria-label="Quantity"><button type="button" data-q="1" aria-label="Increase quantity">+</button></div><button class="pd-add" type="button" id="p-add">Add to bag</button>` : `<button class="pd-add" type="button" data-notify="${p.id}">Notify me when it’s back</button>`}<button class="pd-wish" type="button" data-wish="${p.id}" aria-pressed="${FN.wish.has(p.id)}" aria-label="Save to wishlist"><svg><use href="#i-heart"/></svg></button></div>
+      <a class="pd-wa" href="https://wa.me/26775209476?text=${waText}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Ask about this fragrance on WhatsApp</a>
+      <ul class="pd-assure">
         <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>100% authentic, sourced from authorised suppliers <span class="todo">client to confirm wording</span></span></li>
         <li><svg aria-hidden="true"><use href="#i-pin"/></svg><span>${p.k ? 'In stock online. Ask us on WhatsApp to try it or reserve it at The Fields Mall.' : 'Currently out of stock online. Ask us on WhatsApp about boutique availability.'}</span></li>
-        <li><svg aria-hidden="true"><use href="#i-gift"/></svg><span>Gift wrapping available at checkout <span class="todo">fee: client to confirm</span></span></li>
       </ul>
-      ${p.d ? `<div class="p-desc"><span class="label">About this fragrance</span><p>${esc(p.d)}</p></div>` : ''}`;
+      <div class="pd-acc">
+        ${p.d ? `<details open><summary>About this fragrance</summary><p>${esc(p.d)}</p></details>` : ''}
+        ${p.nt ? `<details><summary>Notes</summary><dl class="pd-notes">${tierRows}</dl></details>` : fam ? `<details><summary>Notes</summary><p>A ${esc(fam.name.toLowerCase())} fragrance. Typical notes of the family: ${fam.notes.map(esc).join(', ')}. The boutique is adding the full notes for this bottle.</p></details>` : ''}
+        <details><summary>How to wear it</summary><ul class="pd-tips"><li>Spray on pulse points (neck, wrists, inner elbows) from about 10–15 cm away.</li><li>Let it dry on its own. Rubbing your wrists together fades the top notes faster.</li><li>Moisturised skin holds scent longer, so apply after a shower or a light unscented lotion.</li><li>Store the bottle somewhere cool and dark, never in a hot car.</li></ul><p><a href="tips.html">More fragrance tips</a></p></details>
+        <details><summary>Collection &amp; returns</summary><p>Collect from the boutique at The Fields Mall, Gaborone, or ask us on WhatsApp about delivery. See our <a href="returns.html">returns policy</a>.</p></details>
+      </div>
+      <div class="pd-links"><button type="button" data-open-concierge data-ask="Similar to ${esc(p.b + ' ' + p.n)}">Find similar with the Concierge</button></div>`;
     // Qty + add
     const qIn = $('#p-qty');
     $$('[data-q]').forEach(b => b.addEventListener('click', () => { qIn.value = Math.max(1, Math.min(10, (+qIn.value || 1) + +b.dataset.q)); }));
-    const add = $('#p-add'); if (add) add.addEventListener('click', () => { FN.cart.add(p.id, +qIn.value || 1); spray(); });
+    const add = $('#p-add'); if (add) add.addEventListener('click', () => FN.cart.add(p.id, +qIn.value || 1));
     // Sticky mobile buy bar
     const sb = $('#p-sticky');
     if (sb) {
@@ -352,38 +364,13 @@
       const target = $('.p-buy');
       new IntersectionObserver(([e]) => sb.classList.toggle('on', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(target);
     }
-
-    // Tilt
-    const plinth = $('#p-plinth'), img = $('#p-img');
-    // Some store photos are tiny: never upscale past ~2.4x so they stay crisp
-    const fit = () => { if (img.naturalWidth && img.naturalWidth < 420) img.style.maxWidth = Math.round(img.naturalWidth * 2.4) + 'px'; };
+    // Some store photos are tiny: never upscale past ~2.2x so they stay crisp
+    const img = $('#p-img');
+    const fit = () => { if (img.naturalWidth && img.naturalWidth < 420) img.style.maxWidth = Math.round(img.naturalWidth * 2.2) + 'px'; };
     img.complete ? fit() : img.addEventListener('load', fit, { once: true });
-    if (FN.fine && !reduce()) {
-      plinth.addEventListener('pointermove', e => { const r = plinth.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; img.style.transform = `perspective(900px) rotateY(${x * 10}deg) rotateX(${-y * 8}deg) scale(1.03)`; plinth.style.setProperty('--gx', (x + .5) * 100 + '%'); plinth.style.setProperty('--gy', (y + .5) * 100 + '%'); });
-      plinth.addEventListener('pointerleave', () => { img.style.transform = ''; });
-    }
-    // Spray mist
-    const cv = $('#p-mist'); const ctx = cv.getContext('2d'); let parts = [], raf = 0;
-    const col = p.f ? FN.worldColor[p.f] : '#D49A85';
-    function spray(x, y) {
-      FN.sound.spray && FN.sound.spray();
-      if (reduce()) { plinth.animate([{ filter: 'brightness(1)' }, { filter: 'brightness(1.12)' }, { filter: 'brightness(1)' }], { duration: 600 }); return; }
-      const r = plinth.getBoundingClientRect(); const d = Math.min(devicePixelRatio, 2); cv.width = r.width * d; cv.height = r.height * d;
-      const ox = (x != null ? x : r.width * .5) * d, oy = (y != null ? y : r.height * .3) * d;
-      for (let i = 0; i < 220; i++) { const a = -Math.PI / 2 + (Math.random() - .5) * 1.6 + (x != null ? 0 : -0.6); const s = (2 + Math.random() * 7) * d; parts.push({ x: ox, y: oy, vx: Math.cos(a) * s, vy: Math.sin(a) * s, l: 1, r: (1 + Math.random() * 3.5) * d }); }
-      cancelAnimationFrame(raf); loop();
-    }
-    function loop() {
-      ctx.clearRect(0, 0, cv.width, cv.height);
-      const n = parseInt(col.slice(1), 16), rgb = `${n >> 16 & 255},${n >> 8 & 255},${n & 255}`;
-      parts.forEach(q => { q.x += q.vx; q.y += q.vy; q.vx *= .96; q.vy = q.vy * .96 + .02; q.l -= .012; ctx.fillStyle = `rgba(${rgb},${Math.max(0, q.l) * .55})`; ctx.beginPath(); ctx.arc(q.x, q.y, q.r * (2 - q.l), 0, 6.28); ctx.fill(); });
-      parts = parts.filter(q => q.l > 0); if (parts.length) raf = requestAnimationFrame(loop); else ctx.clearRect(0, 0, cv.width, cv.height);
-    }
-    plinth.addEventListener('click', e => { const r = plinth.getBoundingClientRect(); spray(e.clientX - r.left, e.clientY - r.top); });
-    $('#p-spray').addEventListener('click', () => spray());
     // Zoom
     $('#p-zoom').addEventListener('click', () => {
-      const m = $('#p-zoom-m'); $('#p-zoom-img').src = FN.img(p, 1600); $('#p-zoom-img').alt = label; FN.openPanel('#p-zoom-m', '[data-close-qv]');
+      $('#p-zoom-img').src = FN.img(p, 1600); $('#p-zoom-img').alt = label; FN.openPanel('#p-zoom-m', '[data-close-qv]');
     });
     const zw = $('#p-zoom-wrap');
     zw.addEventListener('pointermove', e => { const r = zw.getBoundingClientRect(); $('#p-zoom-img').style.transformOrigin = `${(e.clientX - r.left) / r.width * 100}% ${(e.clientY - r.top) / r.height * 100}%`; });
@@ -417,9 +404,9 @@
     // Moods + layering
     const lay = p.f ? FN.layerWith(p) : null;
     $('#p-more').innerHTML = `${fam ? `<div class="card rv p-moods"><span class="vial-label mono"><b>Nº 03</b> Wear it for</span><div class="row mt-s">${fam.mood.map(m => `<span class="tag">${m}</span>`).join('')}</div><p class="muted" style="margin-top:12px;font-size:.88rem">Moods of the ${esc(fam.name)} family.</p></div>` : ''}
-      ${lay ? `<div class="card rv p-layer"><span class="vial-label mono"><b>Nº 04</b> Layer it with</span><a class="p-layer-pair" href="studio.html?a=${encodeURIComponent(p.s)}&b=${encodeURIComponent(lay.s)}#layering"><img src="${FN.img(p, 300)}" alt="" aria-hidden="true"><span class="plus" aria-hidden="true">+</span><img src="${FN.img(lay, 300)}" alt="" aria-hidden="true"></a><p><b>${esc(lay.b)} ${esc(lay.n)}</b>, a ${esc(FN.families[lay.f].name.toLowerCase())} scent that pairs with ${esc(fam.name.toLowerCase())}. <a class="link-u" href="studio.html?a=${encodeURIComponent(p.s)}&b=${encodeURIComponent(lay.s)}#layering">Try it in the Layering Lab</a></p><p class="muted" style="font-size:.82rem">A suggestion based on fragrance families. Test on skin before committing.</p></div>` : ''}
+      ${lay ? `<div class="card rv p-layer"><span class="vial-label mono"><b>Nº 04</b> Layer it with</span><a class="p-layer-pair" href="${FN.url(lay)}"><img src="${FN.img(p, 300)}" alt="" aria-hidden="true"><span class="plus" aria-hidden="true">+</span><img src="${FN.img(lay, 300)}" alt="" aria-hidden="true"></a><p><b>${esc(lay.b)} ${esc(lay.n)}</b>, a ${esc(FN.families[lay.f].name.toLowerCase())} scent that pairs with ${esc(fam.name.toLowerCase())}. <a class="link-u" href="${FN.url(lay)}">Try it in the Layering Lab</a></p><p class="muted" style="font-size:.82rem">A suggestion based on fragrance families. Test on skin before committing.</p></div>` : ''}
       <div class="card rv p-help"><span class="vial-label mono"><b>Nº 05</b> Good to know</span>
-        <details class="acc"><summary>Delivery</summary><div class="acc-b"><p>Gaborone delivery, nationwide courier across Botswana, or free collection from The Fields Mall. <span class="todo">Fees and times: client to confirm</span> <a href="delivery.html">Delivery details</a></p></div></details>
+        <details class="acc"><summary>Delivery</summary><div class="acc-b"><p>Gaborone delivery, nationwide courier across Botswana, or free collection from The Fields Mall. <span class="todo">Fees and times: client to confirm</span></p></div></details>
         <details class="acc"><summary>Returns</summary><div class="acc-b"><p>For hygiene reasons fragrances can only be returned unopened and sealed. <a href="returns.html">Returns policy</a></p></div></details>
         <details class="acc"><summary>Concentrations explained</summary><div class="acc-b"><p><b>Eau de Toilette</b> is lighter and brighter. <b>Eau de Parfum</b> carries more perfume oil and usually wears longer. <b>Parfum</b>, <b>Extrait</b> and <b>Elixir</b> are the richest versions. How long any perfume lasts depends on the formula, your skin and the climate.</p></div></details>
       </div>`;

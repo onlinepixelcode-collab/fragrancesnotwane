@@ -352,14 +352,14 @@
     const mbMap = { home: 'home', shop: 'shop', studio: 'studio' };
     $$('[data-mb]').forEach(a => { if (a.dataset.mb === mbMap[page]) a.setAttribute('aria-current', 'page'); });
     // populate mega
-    const famUl = $('[data-mega-families]'); if (famUl) famUl.innerHTML = FN.famOrder.map(k => `<li><a href="family.html?f=${k}" data-fam-hover="${k}">${FN.families[k].name}</a></li>`).join('');
+    const famUl = $('[data-mega-families]'); if (famUl) famUl.innerHTML = FN.famOrder.map(k => `<li><a href="family.html?f=${k}" data-fam-hover="${k}"><i style="background:${FN.worldColor[k]}"></i>${FN.families[k].name}</a></li>`).join('');
     const brUl = $('[data-mega-brands]'); if (brUl) brUl.innerHTML = FN.brands.slice().sort((a, b) => b.c - a.c).slice(0, 16).sort((a, b) => a.n.localeCompare(b.n)).map(b => `<li><a href="${FN.brandUrl(b.n)}">${FN.esc(b.n)}</a></li>`).join('');
     const feat = $('[data-mega-feat]');
     const setFeat = k => {
       const pool = FN.products.filter(p => p.k && p.nt && p.f === k && !p.x).sort((a, b) => (a.pop || 999) - (b.pop || 999));
       const p = pool[0] || FN.products.find(p => p.k && p.pop); if (!p || !feat) return;
       feat.dataset.world = k; feat.setAttribute('href', FN.url(p));
-      feat.innerHTML = `<img src="${FN.img(p, 600)}" alt="" loading="lazy"><div><span class="label">${FN.families[k].name} world</span><h3 class="h3">${FN.esc(p.n)}</h3><span class="mono muted">${FN.esc(p.b)} · ${FN.money(p.p)}</span></div>`;
+      feat.innerHTML = `<span class="mf-img"><img src="${FN.img(p, 600)}" alt="" loading="lazy"></span><span class="mf-txt"><span class="mf-k">${FN.families[k].name} · Popular</span><b class="mf-n">${FN.esc(p.n)}</b><span class="mf-m">${FN.esc(p.b)} · ${FN.money(p.p)}</span><span class="mf-go">View fragrance</span></span>`;
     };
     setFeat('woody');
     document.addEventListener('mouseover', e => { const a = e.target.closest('[data-fam-hover]'); if (a) setFeat(a.dataset.famHover); });
