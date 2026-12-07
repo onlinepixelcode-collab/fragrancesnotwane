@@ -457,7 +457,9 @@
 
   function initLenis() {
     if (reduce || !window.Lenis) return;
-    const lenis = new Lenis({ duration: 1.15, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true, touchMultiplier: 1.3 });
+    const lenis = new Lenis({ duration: 1.15, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true, touchMultiplier: 1.3,
+      // panels (bag, menu, search, Scent Swipe, pop-ups) scroll on their own, by wheel and by touch, even while the page is paused behind them
+      prevent: node => node.matches && node.matches('.drawer, .modal, .mnav, #search, .cookie, [role=dialog], [aria-modal=true]') });
     FN.lenis = lenis;
     if (window.gsap && window.ScrollTrigger) { lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
     else { const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
