@@ -182,7 +182,9 @@
   function banner(key, C, all) {
     const hero = $('#c-hero'); if (!hero || !FN.moodUrl) return;
     hero.classList.add('c-hero2');
-    hero.insertAdjacentHTML('afterbegin', `<span class="c-photo" style="--img:url('${FN.moodUrl(MOOD[key] || 'stone', 1800)}')" aria-hidden="true"></span>`);
+    // the main store page has no photo behind the banner, just the rose gold glow
+    if (key === 'store') hero.classList.add('c-nophoto');
+    else hero.insertAdjacentHTML('afterbegin', `<span class="c-photo" style="--img:url('${FN.moodUrl(MOOD[key] || 'stone', 1800)}')" aria-hidden="true"></span>`);
     const wrap = $('.wrap', hero), grid = $('.phero-grid', hero);
     if (key !== 'bestsellers' && key !== 'new') {
       const seen = new Set();
