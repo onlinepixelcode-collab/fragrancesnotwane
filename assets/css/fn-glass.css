@@ -1623,3 +1623,14 @@ html:not([data-theme="light"]) .at-quiz { background: radial-gradient(80% 60% at
 @media (prefers-reduced-motion: reduce) { .gf-card { animation: none; } }
 /* concierge question label */
 .cg-qn { display: block; margin-bottom: 4px; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.gf-brand { display: flex; gap: 8px; margin-bottom: 4px; }
+.gf-brand input { flex: 1; min-width: 0; min-height: 44px; padding: 0 18px; border-radius: 99px; border: 1px solid var(--line); background: var(--bg); color: var(--h); font: inherit; }
+.gf-brand input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.gf-err { min-height: 1.2em; margin: 4px 0 8px; font-size: .85rem; color: var(--accent); }
+.gf-note { margin: 0; font-size: .88rem; color: var(--t); }
+
+/* Home banner: product info on a frosted glass panel */
+.sc-info { max-width: 380px; padding: 18px 20px 20px; border-radius: 22px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .16); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); box-shadow: 0 24px 50px -30px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .18); }
+[data-theme="light"] .sc-info { background: rgba(255, 255, 255, .55); border-color: rgba(255, 255, 255, .85); box-shadow: 0 24px 50px -28px rgba(120, 60, 66, .35), inset 0 1px 0 #fff; }
+.sc-info:empty { display: none; }
+@media (max-width: 900px) { .sc-info { max-width: none; } }

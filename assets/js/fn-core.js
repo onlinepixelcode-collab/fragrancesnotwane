@@ -548,6 +548,45 @@
   /* similarity + layering helpers (shared by shop, studio, concierge) */
   const PAIR = { floral: ['gourmand', 'woody', 'musk'], fresh: ['woody', 'aquatic', 'floral'], aquatic: ['fresh', 'woody'], woody: ['amber', 'fresh', 'spicy'], amber: ['woody', 'gourmand', 'floral'], gourmand: ['floral', 'amber', 'woody'], leather: ['woody', 'amber', 'spicy'], spicy: ['woody', 'amber', 'fresh'] };
   FN.PAIR = PAIR;
+  /* scent finder (home + concierge): men/women, style, brand, day/night */
+  FN.FINDER_Q = [
+    { k: 'g', q: 'Who is this <em>fragrance</em> for?', a: [['m', 'Men'], ['f', 'Women']] },
+    { k: 'style', q: 'What kind of scent do you <em>like?</em>', a: [['sweet', 'Sweet'], ['strong', 'Strong and bold'], ['fresh', 'Fresh and light'], ['floral', 'Floral'], ['woody', 'Woody and smoky']] },
+    { k: 'brand', q: 'Any <em>brand</em> in mind?', type: 'brand' },
+    { k: 'when', q: 'For the <em>day, night</em> or both?', a: [['day', 'Day'], ['night', 'Night'], ['both', 'Both']] },
+  ];
+  FN.findBrandName = t => {
+    const nm = v => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’'&.-]/g, ' ').replace(/\s+/g, ' ').trim();
+    const AL = { 'd g': 'Dolce & Gabbana', dg: 'Dolce & Gabbana', dolce: 'Dolce & Gabbana', armani: 'Giorgio Armani', jpg: 'Jean Paul Gaultier', gaultier: 'Jean Paul Gaultier', ch: 'Carolina Herrera', 'saint laurent': 'YSL', 'yves saint laurent': 'YSL', ck: 'Calvin Klein', boss: 'Hugo Boss', mfk: 'Maison Francis Kurkdjian' };
+    const s = nm(t); if (s.length < 2) return null;
+    if (AL[s] && FN.brands.some(x => x.n === AL[s])) return AL[s];
+    const bs = FN.brands.slice().sort((x, y) => y.n.length - x.n.length).map(x => [x, nm(x.n)]);
+    const hit = bs.find(x => x[1] === s) || bs.find(x => (' ' + s + ' ').includes(' ' + x[1] + ' ')) || bs.find(x => s.length > 2 && x[1].startsWith(s)) || bs.find(x => s.length > 3 && x[1].includes(s));
+    const b = hit && hit[0];
+    return b ? b.n : null;
+  };
+  FN.finderMatch = ans => {
+    const STYLE = { sweet: { gourmand: 5, amber: 3, floral: 1 }, strong: { woody: 3, amber: 3, leather: 3, spicy: 3 }, fresh: { fresh: 5, aquatic: 4 }, floral: { floral: 5, gourmand: 1 }, woody: { woody: 5, leather: 2, spicy: 2, amber: 1 } };
+    const WHEN = { day: { fresh: 2, aquatic: 2, floral: 1 }, night: { amber: 2, woody: 2, gourmand: 1, leather: 1, spicy: 1 }, both: {} };
+    const sc = {}; FN.famOrder.forEach(k => sc[k] = 0);
+    [STYLE[ans.style], WHEN[ans.when]].forEach(m => m && Object.entries(m).forEach(([f, v]) => sc[f] += v));
+    const max = Math.max(...Object.values(sc)) || 0;
+    const rich = ['EDP', 'Parfum', 'Extrait', 'Elixir'], light = ['EDT', 'Cologne', 'EDP'];
+    let cand = FN.products.filter(p => p.k && p.i && !p.x && p.f && (!ans.g || p.g === ans.g || p.g === 'u'));
+    let brandMiss = false;
+    if (ans.brand) { const nb = cand.filter(p => p.b === ans.brand); if (nb.length) cand = nb; else brandMiss = true; }
+    const seen = new Set();
+    const list = cand.map(p => {
+      let s = max ? sc[p.f] / max * 70 : 40;
+      if (p.nt) s += 6; if (p.pop) s += Math.max(0, 12 - p.pop / 6);
+      if ((ans.style === 'strong' || ans.when === 'night') && rich.includes(p.c)) s += 6;
+      if (ans.when === 'day' && light.includes(p.c)) s += 3;
+      if (ans.g && p.g === ans.g) s += 2;
+      return { p, s };
+    }).sort((x, y) => y.s - x.s).filter(o => { const k = o.p.b + o.p.n; if (seen.has(k)) return false; seen.add(k); return true; })
+      .slice(0, 3).map(o => ({ p: o.p, pct: Math.max(60, Math.min(98, Math.round(o.s))) }));
+    return { list, brandMiss };
+  };
   /* quiz questions + matcher (quiz page, home scent finder, concierge) */
   const Q = FN.QUIZ_Q = [
     { k: 'who', q: 'Who is this <em>fragrance</em> for?', a: [['f', 'Me, and I love feminine scents'], ['m', 'Me, and I love masculine scents'], ['u', 'Anyone: I don’t mind'], ['gift', 'It’s a gift for someone']] },

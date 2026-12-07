@@ -8,13 +8,8 @@ put it in `assets/img/products/`, then rebuild (`node tools/build-pages.js`).
 Best: transparent PNG or WebP, at least 1200 px tall, bottle only, front-on.
 A JPG on a plain white background also works.
 
-## Home banner slider (6) — most important, shown largest
-- Bvlgari Man Wood Essence 100ml — `wood-essence-100ml`
-- Versace Eros 200ml — `eros-200ml-2`
-- YSL Libre 90ml — `libre-90ml`
-- Giorgio Armani Sì 100ml — `si-100ml-2`
-- Xerjoff Alexandria II Parfum 100ml — `alexandria-ii-parfum-100ml`
-- Lancôme La Vie Est Belle 100ml — `la-vie-belle-100ml`
+## Home banner slider — DONE (Dec 7)
+La Vie Est Belle 100ml (first), Wood Essence, Libre, Sì, Alexandria II. Eros left out of the banner.
 
 ## Top 5 best sellers
 1. Gucci Oud Intense 90ml — `intense-oud-90ml`
