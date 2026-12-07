@@ -548,6 +548,36 @@
   /* similarity + layering helpers (shared by shop, studio, concierge) */
   const PAIR = { floral: ['gourmand', 'woody', 'musk'], fresh: ['woody', 'aquatic', 'floral'], aquatic: ['fresh', 'woody'], woody: ['amber', 'fresh', 'spicy'], amber: ['woody', 'gourmand', 'floral'], gourmand: ['floral', 'amber', 'woody'], leather: ['woody', 'amber', 'spicy'], spicy: ['woody', 'amber', 'fresh'] };
   FN.PAIR = PAIR;
+  /* quiz questions + matcher (quiz page, home scent finder, concierge) */
+  const Q = FN.QUIZ_Q = [
+    { k: 'who', q: 'Who is this <em>fragrance</em> for?', a: [['f', 'Me, and I love feminine scents'], ['m', 'Me, and I love masculine scents'], ['u', 'Anyone: I don’t mind'], ['gift', 'It’s a gift for someone']] },
+    { k: 'mem', q: 'Choose a <em>scent memory.</em>', a: [['floral', 'A garden in full bloom'], ['fresh', 'Lemons and fresh laundry'], ['aquatic', 'Wind off the ocean'], ['woody', 'Smoke from a wood fire'], ['gourmand', 'Vanilla, warm from the oven'], ['amber', 'Incense in a spice market']] },
+    { k: 'when', q: 'When will you <em>wear it?</em>', a: [['day', 'Every day, office to weekend'], ['night', 'Evenings and nights out'], ['occasion', 'Special occasions'], ['all', 'Day and night']] },
+    { k: 'season', q: 'Your favourite <em>season?</em>', a: [['hot', 'Hot Botswana summers'], ['cool', 'Cool winter evenings'], ['any', 'Every season']] },
+    { k: 'mood', q: 'How should it make you <em>feel?</em>', a: [['romantic', 'Romantic'], ['fresh', 'Clean and confident'], ['bold', 'Bold, impossible to ignore'], ['mystery', 'Mysterious'], ['cosy', 'Warm and cosy']] },
+    { k: 'budget', q: 'And your <em>budget?</em>', a: [['1000', 'Under P1,000'], ['2000', 'P1,000 – P2,000'], ['4000', 'P2,000 – P4,000'], ['0', 'No limit']] },
+  ];
+  const W = { // family weights per answer
+    mem: { floral: { floral: 5, gourmand: 1 }, fresh: { fresh: 5, aquatic: 1 }, aquatic: { aquatic: 5, fresh: 2 }, woody: { woody: 5, leather: 2, spicy: 1 }, gourmand: { gourmand: 5, amber: 2 }, amber: { amber: 5, spicy: 2, woody: 1 } },
+    when: { day: { fresh: 2, aquatic: 2, floral: 1 }, night: { amber: 2, woody: 2, gourmand: 1, leather: 1 }, occasion: { amber: 2, floral: 1, leather: 1, woody: 1 }, all: { woody: 1, floral: 1 } },
+    season: { hot: { fresh: 2, aquatic: 2, floral: 1 }, cool: { amber: 2, gourmand: 2, woody: 1, spicy: 1 }, any: {} },
+    mood: { romantic: { floral: 3, gourmand: 1 }, fresh: { fresh: 3, aquatic: 2 }, bold: { spicy: 2, leather: 2, woody: 2, amber: 1 }, mystery: { amber: 3, woody: 2, leather: 1 }, cosy: { gourmand: 3, amber: 2 } },
+  };
+  FN.quizMatch = function (ans) {
+    const sc = {}; FN.famOrder.forEach(k => sc[k] = 0);
+    ['mem', 'when', 'season', 'mood'].forEach(k => { const m = W[k][ans[k]] || {}; Object.entries(m).forEach(([f, v]) => sc[f] += v); });
+    const max = Math.max(...Object.values(sc)) || 1;
+    const g = ans.who; const bud = +ans.budget || 0; const lo = bud === 2000 ? 1000 : bud === 4000 ? 2000 : 0;
+    const conc = ans.when === 'night' || ans.when === 'occasion' ? ['EDP', 'Parfum', 'Extrait', 'Elixir'] : ans.when === 'day' ? ['EDT', 'EDP', 'Cologne'] : null;
+    const cand = FN.products.filter(p => p.k && p.i && !p.x && p.f && (g === 'gift' || g === 'u' ? true : (p.g === g || p.g === 'u')) && (!bud || p.p <= bud) && p.p >= lo);
+    const seen = new Set();
+    return cand.map(p => {
+      let s = sc[p.f] / max * 80;
+      if (p.nt) s += 8; if (p.pop) s += Math.max(0, 8 - p.pop / 8); if (conc && conc.includes(p.c)) s += 4;
+      return { p, s };
+    }).sort((a, b) => b.s - a.s).filter(o => { const k = o.p.b + o.p.n; if (seen.has(k)) return false; seen.add(k); return true; })
+      .slice(0, 3).map(o => ({ p: o.p, pct: Math.max(62, Math.min(98, Math.round(o.s))) }));
+  };
   FN.similar = (p, n = 8) => {
     const notes = new Set(FN.allNotes(p).map(x => x.toLowerCase()));
     const seen = new Set([p.b + p.n]);

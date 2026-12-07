@@ -1583,3 +1583,43 @@ html:not([data-theme="light"]) .at-quiz { background: radial-gradient(80% 60% at
 .cart-sum input { min-width: 0; }
 .fam-bar { min-height: 28px; }
 .at-stage { width: 100%; max-width: 440px; align-self: center; min-height: 0; aspect-ratio: 440 / 210; flex: none; }
+
+/* ===== Home scent finder ===== */
+.gf { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(18px, 3vw, 44px); padding: clamp(22px, 3.5vw, 52px); border-radius: 28px; background: var(--card); border: 1px solid var(--line); box-shadow: 0 40px 80px -60px rgba(90, 40, 46, .45); position: relative; isolation: isolate; overflow: hidden; }
+.gf::before { content: ""; position: absolute; inset: -30% auto auto -20%; width: 60%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--gold) 22%, transparent), transparent); z-index: -1; pointer-events: none; }
+.gf-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.gf-step { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.gf-h { font: 400 clamp(1.9rem, 3vw, 2.8rem)/1.05 var(--f-display, serif); margin: 14px 0 16px; color: var(--h); }
+.gf-prog { display: flex; gap: 6px; margin-bottom: 22px; }
+.gf-prog i { flex: 1; height: 3px; border-radius: 3px; background: var(--line); transition: background .4s; }
+.gf-prog i.on { background: var(--metal); }
+.gf-prog i.cur { background: color-mix(in srgb, var(--gold) 55%, transparent); }
+.gf-qt { font: 400 clamp(1.25rem, 1.8vw, 1.55rem)/1.2 var(--f-display, serif); color: var(--h); margin: 0 0 14px; }
+.gf-qt em { color: var(--accent); }
+.gf-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.gf-opt { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 99px; border: 1px solid var(--line); background: var(--bg); color: var(--h); font-size: .92rem; text-align: left; transition: border-color .25s, background .25s, transform .25s; }
+.gf-opt:hover { border-color: var(--gold); transform: translateY(-2px); }
+.gf-opt[aria-checked="true"] { background: var(--metal); color: #2A1418; border-color: transparent; }
+.gf-opt .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.gf-back, .gf-again { margin-top: 16px; min-height: 44px; padding: 0 4px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.gf-done { color: var(--t); margin: 0; }
+.gf-res { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.gf-k { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.gf-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.gf-card { display: flex; flex-direction: column; gap: 8px; padding: 10px 10px 14px; border-radius: 20px; border: 1px solid var(--line); background: var(--bg); color: var(--t); transition: transform .35s var(--ease, ease), border-color .3s; animation: gfIn .5s calc(var(--d) * 70ms) both cubic-bezier(.22,.8,.2,1); }
+.gf-card:hover { transform: translateY(-4px); border-color: var(--gold); }
+.gf-img { display: block; aspect-ratio: 1; border-radius: 14px; background: #fff; overflow: hidden; }
+.gf-img img { width: 100%; height: 100%; object-fit: contain; padding: 8%; }
+.gf-t { display: flex; flex-direction: column; gap: 2px; padding: 0 4px; }
+.gf-t .brand { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.gf-t b { color: var(--h); font-weight: 500; font-size: .92rem; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.gf-pct { align-self: flex-start; margin: 4px 0 2px; padding: 3px 9px; border-radius: 99px; background: color-mix(in srgb, var(--gold) 18%, transparent); color: var(--accent); font-size: .72rem; font-weight: 600; }
+.gf-t .price { font-size: .85rem; }
+.gf-end { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.gf-end .gf-again { margin-top: 0; }
+@keyframes gfIn { from { opacity: 0; transform: translateY(14px); } }
+@media (max-width: 980px) { .gf { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .gf-cards { grid-template-columns: 1fr; } .gf-card { flex-direction: row; align-items: center; } .gf-img { width: 84px; flex: none; } .gf-opt { flex: 1 1 100%; } }
+@media (prefers-reduced-motion: reduce) { .gf-card { animation: none; } }
+/* concierge question label */
+.cg-qn { display: block; margin-bottom: 4px; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
