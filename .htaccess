@@ -1,0 +1,41 @@
+# Fragrances Notwane demo · demo.pixelcode.co.za/fragrancesnotwane
+# Old WooCommerce URLs → new pages. Adjust RewriteBase if the site moves.
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /fragrancesnotwane/404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /fragrancesnotwane/
+RewriteRule ^shop/?$ store.html [R=301,L]
+RewriteRule ^cartpage/?$ cart.html [R=301,L]
+RewriteRule ^cart/?$ cart.html [R=301,L]
+RewriteRule ^checkout/?$ checkout.html [R=301,L]
+RewriteRule ^my-account/?.*$ account.html [R=301,L]
+RewriteRule ^tcs/?$ terms.html [R=301,L]
+RewriteRule ^contact(-us)?/?$ contact.html [R=301,L]
+RewriteRule ^about(-us)?/?$ story.html [R=301,L]
+RewriteRule ^product-category/(women|ladies|her)[^/]*/?$ her.html [R=301,L,NC]
+RewriteRule ^product-category/(men|gents|him)[^/]*/?$ him.html [R=301,L,NC]
+RewriteRule ^product-category/unisex[^/]*/?$ unisex.html [R=301,L,NC]
+RewriteRule ^product-category/.*$ store.html [R=301,L]
+# /product/<slug>/ → product page (the page looks the slug up in the catalogue and shows the 404 drop if it has gone)
+RewriteRule ^product/([^/]+)/?$ product.html?p=$1 [R=301,L,QSA]
+RewriteRule ^brand/([^/]+)/?$ brand.html?b=$1 [R=301,L,QSA]
+</IfModule>
+
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType text/css "access plus 30 days"
+ExpiresByType application/javascript "access plus 30 days"
+ExpiresByType image/svg+xml "access plus 30 days"
+ExpiresByType image/png "access plus 30 days"
+ExpiresByType image/webp "access plus 30 days"
+ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+
+<IfModule mod_headers.c>
+Header set X-Content-Type-Options "nosniff"
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+Header set X-Frame-Options "SAMEORIGIN"
+</IfModule>
