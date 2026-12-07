@@ -193,7 +193,7 @@
       { href: 'him.html', t: 'For <em>Him</em>', d: 'Woods, spice, leather and the sea.', mood: 'velvetBrown', q: p => p.g === 'm' },
       { href: 'unisex.html', t: '<em>Unisex</em>', d: 'Made to be shared.', mood: 'satinTeal', q: p => p.g === 'u' },
       { href: 'niche.html', t: '<em>Niche</em>', d: 'Rare houses, small batches.', mood: 'stone', q: p => p.ni },
-      { href: 'gifts.html', t: 'Gift <em>sets</em>', d: 'Ready to give.', mood: 'smoke', q: p => p.x },
+      { href: 'store.html?gift=1', t: 'Gift <em>sets</em>', d: 'Ready to give.', mood: 'smoke', q: p => p.x },
     ];
     const tl = $('#g-tiles');
     if (tl) {
