@@ -1803,3 +1803,14 @@ html .pill:hover *, html .pd-add:hover *, html .head .bag-btn:hover * { color: i
   .rk-n.sm { font-size: clamp(1.8rem, 2.4vw, 2.4rem); top: 12px; left: 14px; }
 }
 @media (min-width: 1101px) { .g-rank { height: clamp(440px, calc(100svh - 360px), 640px); } }
+/* Top 5 cards 2-5 on desktop: photo fills the card, details on a frosted strip at the bottom */
+@media (min-width: 1101px) {
+  .rk-list a { padding: 0; overflow: hidden; background: #fff; }
+  .rk-th { position: absolute; inset: 0; border-radius: inherit; }
+  .rk-th img { padding: 4px 8px 72px; transform: scale(1.12); transform-origin: 50% 40%; }
+  .rk-list a:hover .rk-th img { transform: scale(1.18); }
+  .rk-t { position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 1; padding: 8px 12px; border-radius: 14px; background: rgba(255, 255, 255, .72); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); border: 1px solid rgba(255, 255, 255, .8); gap: 1px; }
+  .rk-t .brand { font-size: .62rem; }
+  .rk-t b { font-size: .95rem; }
+  [data-theme="dark"] .rk-t { background: rgba(20, 16, 16, .7); border-color: rgba(255, 255, 255, .12); }
+}
