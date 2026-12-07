@@ -135,6 +135,8 @@
     });
     const frame = $('#sc-frame');
     let show = null, list = [], cur = 0, timer = 0, busyX = false;
+    // every bottle in the banner, whole and visible, as a row of glass tiles
+    const strip = () => { const n = $('#sc-next'); if (!n) return; n.innerHTML = `<div class="sc-strip" role="group" aria-label="All featured fragrances">${list.map((o, k) => `<button type="button" class="sc-tile${k === cur ? ' on' : ''}" data-go="${k}" aria-pressed="${k === cur}" aria-label="${FN.esc(o.p.b + ' ' + o.p.n)}"><img src="${FN.img(o.p, 200)}" alt=""></button>`).join('')}</div>`; };
     if (frame) {
       const word = $('#sc-word'), img = $('#sc-img'), link = $('#sc-bottle'), info = $('#sc-info'), next = $('#sc-next'), count = $('#sc-count');
       const short = p => { let n = p.n.replace(/\b(eau de (parfum|toilette|cologne)|parfum|edp|edt|extrait|intense|elixir|absolu|pour (homme|femme)|for (men|women))\b/gi, '').replace(/[^\p{L}\p{N}' ]+/gu, ' ').trim(); const w = n.split(/\s+/).filter(Boolean); n = w.length ? (w.join(' ').length <= 16 ? w.join(' ') : w.slice().sort((a, b) => b.length - a.length)[0]) : ''; return (n || p.b).toUpperCase(); };
@@ -144,14 +146,17 @@
       show = (i, dir = 1) => {
         if (!list.length) return;
         cur = (i + list.length) % list.length; const o = list[cur], p = o.p;
+        dir = dir || 1;
         const paint = () => {
-          img.src = o.src; img.classList.toggle('raw', !o.cut); link.href = FN.url(p); link.setAttribute('aria-label', `${p.b} ${p.n}: view details`);
+          img.src = o.src; img.classList.toggle('raw', !o.cut);
+          // same visual size for every bottle: slim bottles a little taller, wide ones shorter
+          const fitH = () => { const ar = img.naturalWidth / img.naturalHeight || .7; img.style.setProperty('--bh', (Math.min(78, 60 / Math.pow(ar, .3)) * ({ 'si-100ml-2': .86 }[p.s] || 1)).toFixed(1) + '%'); };
+          if (img.complete && img.naturalWidth) fitH(); else img.onload = fitH; link.href = FN.url(p); link.setAttribute('aria-label', `${p.b} ${p.n}: view details`);
           word.textContent = short(p); fit(); tint(p);
           const notes = p.nt ? p.nt[0].concat(p.nt[1]).slice(0, 3) : [];
           info.innerHTML = `<p><b>${FN.esc(p.b)} ${FN.esc(p.n)}</b> <span>– ${FN.esc(FN.meta(p))}${p.f ? ', ' + FN.esc(FN.families[p.f].name.toLowerCase()) : ''}${notes.length ? `, with ${FN.esc(notes.join(', ').toLowerCase())}` : ''}.</span></p>
-            <div class="sc-buy">${FN.priceHTML(p)}<button type="button" class="pill sm" data-add="${p.id}">Add to bag</button><a class="sc-link" href="${FN.url(p)}">Details</a></div>`;
-          const n = list[(cur + 1) % list.length].p;
-          next.innerHTML = `<button type="button" class="sc-thumb" data-sc="1" aria-label="Next: ${FN.esc(n.b + ' ' + n.n)}"><img src="${FN.img(n, 160)}" alt=""></button><p><b>Next · ${FN.esc(n.b)}</b><span>${FN.esc(n.n)}</span><span class="sc-soft">The Fields Mall · Gaborone</span></p>`;
+            <div class="sc-buy">${FN.priceHTML(p)}<button type="button" class="pill sm" data-add="${p.id}">Add to bag</button><a class="pill sm sc-det" href="${FN.url(p)}">Details</a></div>`;
+          strip();
           count.textContent = `${String(cur + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
         };
         if (reduce() || !img.src) { paint(); return; }
@@ -160,7 +165,7 @@
         out[0].onfinish = () => { paint(); out.forEach(a => a.cancel()); [img, word].forEach(el => el.animate([{ opacity: 0, transform: el === img ? `translate(${40 * dir}px, 20px) rotate(-6deg) scale(.96)` : `translateX(${60 * dir}px)` }, { opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.22,.8,.2,1)' })); busyX = false; };
       };
       const restart = () => { clearInterval(timer); if (!reduce() && list.length > 1) timer = setInterval(() => show(cur + 1), 4000); };
-      frame.addEventListener('click', e => { const b = e.target.closest('[data-sc]'); if (b) { show(cur + +b.dataset.sc, +b.dataset.sc); restart(); } });
+      frame.addEventListener('click', e => { const b = e.target.closest('[data-sc]'); if (b) { show(cur + +b.dataset.sc, +b.dataset.sc); restart(); } const g = e.target.closest('[data-go]'); if (g && +g.dataset.go !== cur) { const k = +g.dataset.go; show(k, k > cur ? 1 : -1); restart(); } });
       frame.addEventListener('pointerenter', () => clearInterval(timer)); frame.addEventListener('pointerleave', restart);
       frame.addEventListener('focusin', () => clearInterval(timer));
       frame.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const d = e.key === 'ArrowRight' ? 1 : -1; show(cur + d, d); } });
@@ -178,7 +183,7 @@
           if (!src && p !== alex && !must.has(p)) continue;
           list.push({ p, src: src || FN.img(p, 800), cut: !!src });
           if (list.length === 1) { show(0); frame.classList.add('ready'); }
-          else count.textContent = `${String(cur + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
+          else { count.textContent = `${String(cur + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`; strip(); }
           if (list.length === 2) { show(cur); restart(); }
         }
       })();
