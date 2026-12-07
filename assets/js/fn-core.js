@@ -234,7 +234,7 @@
   /* ---------------- Cart drawer ---------------- */
   FN.lineHTML = (i, compact) => {
     const p = FN.byId.get(i.id); if (!p) return '';
-    const gift = i.gift ? `<div class="mono" style="color:var(--accent);margin-top:4px"Gift wrap · ${FN.esc(i.gift.box)} box${i.gift.msg ? ' · card' : ''}</div>` : '';
+    const gift = i.gift ? `<div class="mono" style="color:var(--accent);margin-top:4px">Gift wrap · ${FN.esc(i.gift.box)} box${i.gift.msg ? ' · card' : ''}</div>` : '';
     return `<div class="line-item"><a class="ph" href="${FN.url(p)}"><img src="${FN.img(p, 200)}" alt="" loading="lazy"></a>
       <div><span class="label">${FN.esc(p.b)}</span><h4>${FN.esc(p.n)}</h4><span class="mono muted">${FN.esc(FN.meta(p))}</span>${gift}
         <div class="row" style="margin-top:8px;gap:14px"><div class="qty" role="group" aria-label="Quantity"><button type="button" aria-label="Decrease" data-q="${i.key}" data-d="-1">−</button><span>${i.qty}</span><button type="button" aria-label="Increase" data-q="${i.key}" data-d="1">+</button></div><button class="x" type="button" data-rm="${i.key}">Remove</button></div></div>
