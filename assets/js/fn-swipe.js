@@ -27,14 +27,14 @@
     return `<article class="sw-card${depth ? ' behind' : ''}" data-id="${p.id}" ${depth ? 'aria-hidden="true"' : `aria-label="${FN.esc(p.b + ' ' + p.n)}, ${FN.money(p.p)}"`}>
       <div class="sw-media"><img src="${FN.img(p, 600)}" alt="" draggable="false" width="600" height="600">
         ${liked ? '<span class="sw-liked" aria-label="In your Scent Wardrobe"><svg><use href="#i-heart"/></svg></span>' : ''}
-        <span class="sw-stamp s-next">Next</span><span class="sw-stamp s-prev">Back</span><span class="sw-stamp s-like">Like</span><span class="sw-stamp s-bag">Add to bag</span>
+        <span class="sw-stamp s-next">Next</span><span class="sw-stamp s-prev">Back</span><span class="sw-stamp s-like sw-ico" aria-hidden="true"><svg><use href="#i-heart"/></svg></span><span class="sw-stamp s-bag">Add to bag</span>
       </div>
       <div class="sw-info">
-        <div class="sw-row"><small>${FN.esc(p.b)}</small><span class="sw-n">${idx + (depth ? 2 : 1)} / ${deck.length}</span></div>
+        <div class="sw-row"><small>${FN.esc(p.b)}</small><span class="sw-n">${String(idx + (depth ? 2 : 1)).padStart(2, '0')} <i>/ ${deck.length}</i></span></div>
         <h3>${FN.esc(p.n)}</h3>
         <div class="sw-row"><span class="m">${FN.esc(FN.meta(p))}${p.g ? ' · ' + FN.gender[p.g] : ''}</span>${FN.priceHTML(p)}</div>
         ${notes.length ? `<div class="sw-notes">${notes.map(n => `<span>${FN.esc(n)}</span>`).join('')}</div>` : ''}
-        <a class="sw-more" href="${FN.url(p)}">View details</a>
+        <a class="sw-more" href="${FN.url(p)}">View details <span aria-hidden="true">→</span></a>
       </div>
     </article>`;
   }
@@ -46,7 +46,8 @@
     const had = d.contains(document.activeElement) || document.activeElement === document.body;
     d.innerHTML = (deck.length > 1 ? cardHTML(nxt, 1) : '') + cardHTML(cur, 0);
     if (had && $('#swipe').classList.contains('open')) d.focus({ preventScroll: true });
-    $('#sw-prev').disabled = idx === 0;
+    $('#sw-prev').disabled = idx === 0; const sl = $('.sw-side.s-l'); if (sl) sl.disabled = idx === 0;
+    const pg = $('#sw-prog'); if (pg) pg.style.width = ((idx + 1) / deck.length * 100) + '%';
     bindDrag($('.sw-card:not(.behind)', d));
   }
 

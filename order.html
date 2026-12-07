@@ -22,9 +22,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://i0.wp.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/fn.css?v=mxd84p2c">
-<link rel="stylesheet" href="assets/css/fn-pages.css?v=mxd84p2c">
-<link rel="stylesheet" href="assets/css/fn-glass.css?v=mxd84p2c">
+<link rel="stylesheet" href="assets/css/fn.css?v=mxd8ij03">
+<link rel="stylesheet" href="assets/css/fn-pages.css?v=mxd8ij03">
+<link rel="stylesheet" href="assets/css/fn-glass.css?v=mxd8ij03">
 <style>.seen .loader{display:none}</style>
 </head>
 <body data-page="order" data-formula="Formula · Your order">
@@ -288,15 +288,16 @@
 <div class="modal swipe" id="swipe" role="dialog" aria-modal="true" aria-labelledby="sw-title" aria-describedby="sw-help">
   <div class="modal-card sw-card-wrap frost">
     <div class="sw-head">
-      <div><span class="eyebrow">Scent Swipe</span><h2 class="sw-title" id="sw-title">Swipe the <em>shelves</em></h2></div>
+      <div><span class="eyebrow">Scent Swipe</span><span class="sw-prog" aria-hidden="true"><i id="sw-prog"></i></span><h2 class="sw-title" id="sw-title">Swipe the <em>shelves</em></h2></div>
       <button class="icon-btn" type="button" aria-label="Close Scent Swipe" data-close-qv><svg><use href="#i-close"/></svg></button>
     </div>
     <div class="sw-filters" role="group" aria-label="Shelf">
       <button type="button" data-sw-filter="all" aria-pressed="true">All</button><button type="button" data-sw-filter="f" aria-pressed="false">For Her</button><button type="button" data-sw-filter="m" aria-pressed="false">For Him</button><button type="button" data-sw-filter="u" aria-pressed="false">Unisex</button><button type="button" data-sw-filter="niche" aria-pressed="false">Niche</button>
     </div>
     <div class="sw-stage" data-lenis-prevent>
-      <span class="sw-hint h-up" aria-hidden="true">↑ Like</span><span class="sw-hint h-left" aria-hidden="true">← Next</span><span class="sw-hint h-right" aria-hidden="true">Back →</span><span class="sw-hint h-down" aria-hidden="true">↓ Add to bag</span>
+      <span class="sw-hint h-up sw-ico" aria-hidden="true">↑ <svg><use href="#i-heart"/></svg></span><button type="button" class="sw-side s-l" data-sw="prev" aria-label="Previous bottle" tabindex="-1"><svg><use href="#i-arrow-l"/></svg><span>Back</span></button><button type="button" class="sw-side s-r" data-sw="next" aria-label="Next bottle" tabindex="-1"><svg><use href="#i-arrow"/></svg><span>Next</span></button><span class="sw-hint h-down" aria-hidden="true">↓ Add to bag</span>
       <div class="sw-deck" id="sw-deck" tabindex="-1" aria-label="Fragrance cards"></div>
+      <div class="sw-flash" id="sw-flash" aria-hidden="true"></div>
     </div>
     <div class="sw-ctrl">
       <button type="button" class="sw-b" id="sw-prev" data-sw="prev" aria-label="Previous bottle"><svg><use href="#i-arrow-l"/></svg></button>
@@ -311,15 +312,15 @@
 <div class="toast frost" id="toast" role="status" aria-live="polite"></div>
 
 <script>window.FN_LOCAL_IMG={"alexandria-ii-parfum-100ml":"alexandria-ii-parfum-100ml.webp","la-vie-belle-100ml":"la-vie-belle-100ml.png","libre-90ml":"libre-90ml.png","si-100ml-2":"si-100ml-2.png","wood-essence-100ml":"wood-essence-100ml.png"};window.FN_BRAND_LOGO={"bvlgari":"bvlgari.svg","carolina-herrera":"carolina-herrera.svg","chanel":"chanel.svg","dolce-gabbana":"dolce-gabbana.svg","giorgio-armani":"giorgio-armani.png","givenchy":"givenchy.svg","guerlain":"guerlain.svg","hugo-boss":"hugo-boss.svg","jean-paul-gaultier":"jean-paul-gaultier.svg","jimmy-choo":"jimmy-choo.svg","lancome":"lancome.svg","paco-rabanne":"paco-rabanne.svg","tom-ford":"tom-ford.svg","versace":"versace.svg"};</script>
-<script src="assets/js/catalogue.js?v=mxd84p2c" defer></script>
+<script src="assets/js/catalogue.js?v=mxd8ij03" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="assets/js/fn-core.js?v=mxd84p2c" defer></script>
-<script src="assets/js/fn-pages.js?v=mxd84p2c" defer></script>
-<script src="assets/js/fn-shop.js?v=mxd84p2c" defer></script>
-<script src="assets/js/fn-commerce.js?v=mxd84p2c" defer></script>
-<script src="assets/js/fn-concierge.js?v=mxd84p2c" defer></script>
-<script src="assets/js/fn-swipe.js?v=mxd84p2c" defer></script>
+<script src="assets/js/fn-core.js?v=mxd8ij03" defer></script>
+<script src="assets/js/fn-pages.js?v=mxd8ij03" defer></script>
+<script src="assets/js/fn-shop.js?v=mxd8ij03" defer></script>
+<script src="assets/js/fn-commerce.js?v=mxd8ij03" defer></script>
+<script src="assets/js/fn-concierge.js?v=mxd8ij03" defer></script>
+<script src="assets/js/fn-swipe.js?v=mxd8ij03" defer></script>
 </body>
 </html>

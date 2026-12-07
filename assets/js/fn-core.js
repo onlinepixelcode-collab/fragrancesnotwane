@@ -146,8 +146,11 @@
   /* ---------------- Toast ---------------- */
   let toastT;
   FN.toast = (msg, ms = 3600) => {
+    const sw = $('#swipe.open #sw-flash');
+    if (sw) { sw.innerHTML = msg.replace(/<a [^>]*>.*?<\/a>/g, ''); sw.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => sw.classList.remove('on'), 2200); const l = $('#sw-live'); if (l) l.textContent = sw.textContent; return; }
     const t = $('#toast'); if (!t) return;
     t.innerHTML = msg; t.classList.add('on'); clearTimeout(toastT);
+    t.onclick = e => { if (!e.target.closest('a')) { t.classList.remove('on'); clearTimeout(toastT); } };
     toastT = setTimeout(() => t.classList.remove('on'), ms);
   };
 
