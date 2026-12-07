@@ -103,13 +103,19 @@
           const W = im.naturalWidth, H = im.naturalHeight, c = document.createElement('canvas'); c.width = W; c.height = H;
           const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0);
           const img = x.getImageData(0, 0, W, H), d = img.data, seen = new Uint8Array(W * H), st = [];
-          const bg = i => { const o = i * 4; return d[o] > 214 && d[o + 1] > 214 && d[o + 2] > 214 && Math.max(d[o], d[o + 1], d[o + 2]) - Math.min(d[o], d[o + 1], d[o + 2]) < 22; };
+          // only near-pure white counts as backdrop; clear glass is often almost as white
+          const bg = i => { const o = i * 4, mn = Math.min(d[o], d[o + 1], d[o + 2]); return mn > 244 && Math.max(d[o], d[o + 1], d[o + 2]) - mn < 12; };
           for (let i = 0; i < W; i++) st.push(i, (H - 1) * W + i);
           for (let j = 0; j < H; j++) st.push(j * W, j * W + W - 1);
           let bgN = 0;
           while (st.length) { const i = st.pop(); if (seen[i] || !bg(i)) continue; seen[i] = 1; bgN++; const xx = i % W, yy = (i / W) | 0; if (xx > 0) st.push(i - 1); if (xx < W - 1) st.push(i + 1); if (yy > 0) st.push(i - W); if (yy < H - 1) st.push(i + W); }
           const ink = 1 - bgN / (W * H);
-          if (ink < .12) { res(null); return; } // pale or busy photo: skip it
+          if (ink < .12 || ink > .8) { res(null); return; } // pale photo, or a backdrop that isn't white: skip it
+          // keep white glass inside the bottle: a removed pixel comes back when the bottle lies left, right
+          // and above it (so the white gap between a bottle and its box stays removed)
+          const L = new Int32Array(H).fill(W), R = new Int32Array(H).fill(-1), top = new Int32Array(W).fill(H);
+          for (let yy = 0; yy < H; yy++) for (let xx = 0; xx < W; xx++) if (!seen[yy * W + xx]) { if (xx < L[yy]) L[yy] = xx; R[yy] = xx; if (yy < top[xx]) top[xx] = yy; }
+          for (let yy = 0; yy < H; yy++) for (let xx = L[yy] + 1; xx < R[yy]; xx++) if (top[xx] < yy) seen[yy * W + xx] = 0;
           let x0 = W, y0 = H, x1 = 0, y1 = 0;
           for (let i = 0; i < W * H; i++) {
             const o = i * 4;
@@ -117,7 +123,7 @@
             const xx = i % W, yy = (i / W) | 0;
             // soften the edge: pixels next to removed background fade with their whiteness
             const nb = (xx > 0 && seen[i - 1]) || (xx < W - 1 && seen[i + 1]) || (yy > 0 && seen[i - W]) || (yy < H - 1 && seen[i + W]);
-            if (nb) { const w = (d[o] + d[o + 1] + d[o + 2]) / 765; d[o + 3] = Math.round(255 * Math.min(1, (1 - w) * 4 + .25)); }
+            if (nb) { const w = (d[o] + d[o + 1] + d[o + 2]) / 765; d[o + 3] = Math.round(255 * Math.min(1, (1 - w) * 4 + .35)); }
             if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (yy < y0) y0 = yy; if (yy > y1) y1 = yy;
           }
           x.putImageData(img, 0, 0);
