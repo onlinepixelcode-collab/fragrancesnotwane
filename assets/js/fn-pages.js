@@ -185,7 +185,41 @@
     const st = $('#g-stats');
     if (st) {
       const inStock = FN.products.filter(p => p.k).length, niche = FN.products.filter(p => p.k && p.ni).length;
-      st.innerHTML = [[FN.brands.length, 'perfume houses'], [inStock.toLocaleString('en-US'), 'fragrances in stock'], [niche, 'niche and exclusive scents']].map(s => `<div class="g-stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+      st.innerHTML = [[FN.brands.length, 'perfume houses'], [inStock, 'fragrances in stock'], [niche, 'niche and exclusive scents']].map(s => `<div class="g-stat"><b data-n="${s[0]}">${reduce() ? s[0].toLocaleString('en-US') : '0'}</b><span>${s[1]}</span></div>`).join('');
+      // count up once when the numbers come into view
+      if (!reduce() && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver(es => {
+          if (!es[0].isIntersecting) return; io.disconnect();
+          $$('[data-n]', st).forEach((el, k) => {
+            const n = +el.dataset.n, dur = 1600 + k * 250, t0 = performance.now();
+            const step = now => { const x = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - x, 4); el.textContent = Math.round(n * e).toLocaleString('en-US'); if (x < 1) requestAnimationFrame(step); };
+            requestAnimationFrame(step);
+          });
+        }, { threshold: .4 });
+        io.observe(st);
+      } else $$('[data-n]', st).forEach(el => el.textContent = (+el.dataset.n).toLocaleString('en-US'));
+    }
+    /* Statement: words light up one by one as it scrolls through the screen */
+    const stm = $('.g-statement');
+    if (stm && !reduce()) {
+      const walk = node => [...node.childNodes].forEach(c => {
+        if (c.nodeType === 3) { const frag = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) frag.append(w); else { const s = document.createElement('span'); s.className = 'sw-w'; s.textContent = w; frag.append(s); } }); c.replaceWith(frag); }
+        else if (c.nodeType === 1 && !c.classList.contains('g-ipill')) walk(c);
+      });
+      walk(stm);
+      const parts = $$('.sw-w, .g-ipill', stm);
+      stm.classList.add('sw-on');
+      let ticking = false;
+      const paint = () => {
+        ticking = false;
+        const r = stm.getBoundingClientRect(), vh = innerHeight;
+        // 0 when the top of the text reaches 85% of the screen, 1 when its bottom passes 45%
+        const p = Math.min(1, Math.max(0, (vh * .85 - r.top) / (vh * .3 + r.height)));
+        const lit = p * parts.length;
+        parts.forEach((el, k) => el.style.setProperty('--lit', Math.min(1, Math.max(0, lit - k)).toFixed(2)));
+      };
+      addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true });
+      addEventListener('resize', paint); paint();
     }
 
     /* Collection tiles */
